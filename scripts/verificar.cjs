@@ -23,7 +23,7 @@ function filesForRelease(){
     const here=fs.lstatSync(dir);
     assert(here.isDirectory()&&!here.isSymbolicLink(),dir);
     const rule=dir==='src'?/^[\w-]+\.(?:css|js|html|json)$/:
-      /^(?:index\.html|Trama-apertura\.html|Trama\.woff2|marca\.svg|Inter-OFL\.txt|style\.css|[\w-]+\.webp|[\w-]+\.[0-9a-f]{9}\.js)$/;
+      /^(?:_headers|index\.html|Trama-apertura\.html|Trama\.woff2|marca\.svg|Inter-OFL\.txt|style\.css|[\w-]+\.webp|[\w-]+\.[0-9a-f]{9}\.js)$/;
     for(const name of fs.readdirSync(dir).sort()){
       const file=dir+'/'+name;
       if(dir==='scripts'){assert(required.includes(file),'Revisar '+file);continue}
@@ -69,6 +69,10 @@ function verify({strict=false}={}){
   const index=read('dist/index.html');
   for(const policy of ["base-uri 'none'","object-src 'none'","form-action 'none'","connect-src 'self'","script-src 'self'",'name="referrer" content="no-referrer"'])assert(index.includes(policy),policy);
   for(const f of ['index.html','style.css','Trama-apertura.html','Inter-OFL.txt','Trama.woff2','marca.svg','origen13.webp','casos13.webp','archivo16.webp','movil16.webp'])has('dist/'+f);
+  has('dist/_headers');
+  const headers=read('dist/_headers');
+  for(const key of ['/*','X-Content-Type-Options: nosniff','Referrer-Policy: no-referrer','camera=()','microphone=()','geolocation=()', "frame-ancestors 'self'"])assert(headers.includes(key),key);
+  for(const key of ["worker-src 'none'","img-src 'self' data: blob:","media-src 'none'","font-src 'self' data:"])assert(index.includes(key),key);
   const entrada=read('dist/Trama-apertura.html');
   const plano=read('src/sala16.js').trim();
   for (const doc of [index,entrada]){
@@ -110,24 +114,73 @@ function verify({strict=false}={}){
     p.resize(400);assert.equal(canvas.width,1200);assert.equal(canvas.height,720);
     p.dispose();assert.equal(canvas.width,1);
   }
-  // Un teléfono en modo ligero, incluso con cuadros de 45 ms, conserva 3×.
-  {
-    let frame,img;
-    const canvas={getContext:()=>({setTransform(){}})};
-    const root={style:{},classList:{add(){},remove(){}}};
-    const dialog={style:{setProperty(){}},setAttribute(){},showModal(){},append(){},remove(){},clientWidth:390,clientHeight:844};
+  // Probar la apertura en teléfono, escritorio y las dos rutas de salida.
+  // No se ofrece requestAnimationFrame. La sala solo puede dibujarse al montar.
+  for(const [width,height,dpr,quiet,fail] of [
+    [390,844,3,false,false],[1366,768,1,false,false],[360,640,1,false,false],
+    [390,844,3,true,false],[390,844,3,false,true]
+  ]){
+    let img,calls=0,still=0,closed=false;
+    const noop=()=>{},animations=[],surfaces=[],timers=[],classes=new Set();
+    const root={style:{overflow:'auto'},classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)}};
+    function element(tag){
+      const el={
+        style:{cssText:''},clientWidth:width,clientHeight:height,
+        append:noop,remove:noop,replaceChildren:noop,setAttribute:noop,showModal:noop,
+        close(){closed=true},
+        getContext(){
+          return new Proxy({canvas:el,createLinearGradient:()=>({addColorStop:noop}),drawImage(){calls++}},
+            {get:(o,k)=>o[k]??noop});
+        },
+        animate(frames,opts){
+          const a={frames,...opts,cancel(){a.cancelled=true}};
+          animations.push(a);
+          return a;
+        }
+      };
+      if(tag==='canvas')surfaces.push(el);
+      return el;
+    }
+    const hd=width*dpr>900||height*dpr>900;
     const test={
-      document:{documentElement:root,createElement:n=>n==='canvas'?canvas:n==='dialog'?dialog:{remove(){}},head:{append(){}},body:{prepend(){}}},
-      window:{devicePixelRatio:3},navigator:{hardwareConcurrency:2,deviceMemory:2},
-      matchMedia:q=>({matches:!q.includes('reduced-motion')}),Image:class{constructor(){img=this}},
-      requestAnimationFrame:f=>{frame=f;return 1},cancelAnimationFrame(){},setTimeout(){},clearTimeout(){},
-      addEventListener(){},removeEventListener(){},camaraTrama(){}
+      document:{documentElement:root,createElement:element,createTextNode:noop,head:{append:noop},body:{prepend:noop}},
+      performance:{now:()=>10},window:{devicePixelRatio:dpr},Path2D:class{},
+      matchMedia:()=>({matches:quiet}),Image:class{constructor(){img=this;this.naturalWidth=hd?1672:1120;this.naturalHeight=hd?3344:2011}},
+      setTimeout(f,ms){timers.push({f,ms});return timers.length},clearTimeout:noop,
+      addEventListener:noop,removeEventListener:noop,camaraTrama(){still++}
     };
     vm.runInNewContext(read('src/apertura11.js')+';aperturaTrama("archivo16.webp")',test);
-    img.onload();
-    for(let ms=0;ms<3700;ms+=45)frame(ms);
-    assert.equal(canvas.width,1170);assert.equal(canvas.height,2532);
-    frame(5800);assert.equal(canvas.width,1);assert(!root.style.overflow);
+    assert(classes.has('intro13')&&root.style.overflow==='hidden');
+    if(fail)img.onerror();
+    else{
+      img.onload();
+      if(quiet){
+        assert.equal(still,1);assert.equal(animations.length,0);
+        assert.equal(surfaces[0].width,1170);assert.equal(surfaces[0].height,2532);
+        timers.find(t=>t.ms===760).f();
+      }else{
+        assert(calls>=30&&calls<60&&animations.length>25,'Revisar la preparación de los planos');
+        assert(surfaces.some(el=>el.width===1672&&el.height===1450));
+        for(const a of animations){
+          let prev=0;
+          for(const f of a.frames){
+            assert(Object.keys(f).every(key=>['offset','easing','transform','opacity'].includes(key)));
+            assert(!/NaN|Infinity/.test(f.transform));
+            if(f.offset!==undefined){assert(f.offset>=prev&&f.offset<=1);prev=f.offset}
+          }
+        }
+        const draws=calls;
+        const events=animations.filter(a=>a.onfinish).sort((a,b)=>a.delay+a.duration-b.delay-b.duration);
+        const last=events.pop();
+        assert(last.delay+last.duration<=4500);
+        for(const a of events)a.onfinish();
+        assert(!classes.has('intro13')&&!closed);
+        last.onfinish();
+        assert.equal(calls,draws);assert(animations.every(a=>a.cancelled));
+      }
+    }
+    assert(closed&&classes.has('siteVisible13')&&!classes.has('intro13'));
+    assert(surfaces.every(s=>s.width===1&&s.height===1));assert.equal(root.style.overflow,'auto');
   }
   const scripts=files.filter(p=>/^dist\/.*\.js$/.test(p));
   const main=scripts.find(p=>p.startsWith('dist/trama.'));
@@ -161,13 +214,28 @@ function verify({strict=false}={}){
   // Genera vistas y descargas de cada curso con y sin la imagen en memoria.
   const photoURL='proyectos.webp',location=new URL('https://trama.example/');
   const imagesData={[photoURL]:'data:image/webp;base64,'+fs.readFileSync('dist/'+photoURL).toString('base64')};
-  const lessonSample=vm.runInNewContext(read('dist/'+chunks.cursos)+';lessonSample',
+  const deps=read('src/puentes.js').split("let engine=")[0];
+  const {integridadTrama,scriptTrama}=vm.runInNewContext(deps+';({integridadTrama,scriptTrama})');
+  assert.equal(Object.keys(integridadTrama).length,6);
+  assert.throws(()=>scriptTrama('https://otro.example/externo.js'),/sin verificar/);
+  for(const [src,digest] of Object.entries(integridadTrama)){
+    assert(/^sha384-[A-Za-z0-9+/]{64}$/.test(digest));
+    assert(index.includes(src.slice(0,src.lastIndexOf('/')+1)));
+    const tag=scriptTrama(src);
+    for(const value of ['crossorigin="anonymous"','referrerpolicy="no-referrer"','integrity="'+digest+'"'])assert(tag.includes(value));
+  }
+  assert(code.includes('tag.integrity=huellaTrama(src)'));
+  const kit=vm.runInNewContext(deps+read('dist/'+chunks.integrar9)+';utilidades9',{location});
+  const sample=kit(['letras','scroll','plano','vidrio']);
+  assert.equal((sample.match(/integrity="sha384-/g)||[]).length,3);
+  const lessonSample=vm.runInNewContext(deps+read('dist/'+chunks.cursos)+';lessonSample',
     {photoURL,location,imagesData,URL,document:{baseURI:location.href}});
   for(const curso of cursos){
     for(const [preview,embed] of [[true,false],[false,true],[false,false]]){
       const html=lessonSample(curso.id,curso.value,preview,embed);
       assert(html.includes('<title>'+curso.subtitle+'</title>'));
       if(curso.id==='scroll')assert(html.includes((preview||embed)?imagesData[photoURL]:new URL(photoURL,location).href));
+      assert.equal((html.match(/integrity="sha384-/g)||[]).length,preview||curso.id==='3d'?0:curso.id==='scroll'?3:1);
       const inline=html.match(/<script>([\s\S]*?)<\/script>/);
       assert(inline,curso.id);
       new vm.Script(inline[1],{filename:curso.id+'.html'});

@@ -194,8 +194,19 @@ function verify({strict=false}={}){
     const ver=read(file).match(new RegExp(key+'@\\d+\\.\\d+\\.\\d+/dist/'))?.[0];
     assert(ver&&index.includes('https://cdn.jsdelivr.net/npm/'+ver),'Revisar versión de '+key+' en '+file);
   }
-  const {totales,fichas,colecciones,cursos,referencias,github}=JSON.parse(read('catalogo.json'));
+  const {totales,fichas,colecciones,cursos,referencias,github,inspiracion}=JSON.parse(read('catalogo.json'));
   const ids=new Set(fichas.map(f=>f.id));
+  const featured=inspiracion.flatMap(s=>s.ids);
+  const directories=inspiracion.flatMap(s=>s.links.map(l=>l.url));
+  assert.equal(new Set(inspiracion.map(s=>s.id)).size,inspiracion.length);
+  assert.equal(new Set(directories).size,directories.length);
+  assert.deepEqual(inspiracion.find(s=>s.id==='godly').links.slice(0,3).map(l=>l.label),['Trending','Websites','Posts']);
+  assert.deepEqual([...featured].sort(),fichas.filter(f=>f.id.endsWith('22')).map(f=>f.id).sort());
+  const inlineSources=Object.values(JSON.parse(code.match(/^const sources=(\{.*\});$/m)[1])).map(r=>r[1]);
+  for(const id of featured){
+    const card=fichas.find(f=>f.id===id);
+    assert(card.fuente===card.inspiracion&&inlineSources.includes(card.fuente),'Fuente ausente del inspector de '+id);
+  }
   assert(ids.has('sala16')&&ids.has('universo13'));
   assert(code.includes('#metodo/sala16')&&code.includes('Trama-apertura.html'));
   assert.equal(ids.size,totales.fichas);
@@ -204,7 +215,7 @@ function verify({strict=false}={}){
   assert.equal(totales.web,totales.sitios+totales.secciones+totales.efectos);
   const urls=new Set(referencias.map(r=>r.url));
   assert.equal(urls.size,referencias.length);
-  for(const url of [...urls,...github]){const target=new URL(url);assert(target.protocol==='https:'&&!target.username&&!target.password)}
+  for(const url of [...urls,...github,...directories]){const target=new URL(url);assert(target.protocol==='https:'&&!target.username&&!target.password)}
   for(const f of fichas){
     assert(f.titulo&&f.objetivo&&f.ejemplo&&f.pasos.length===3&&urls.has(f.fuente)&&f.ruta==='#metodo/'+f.id,f.id);
     if(f.imagen)has('dist/'+f.imagen);

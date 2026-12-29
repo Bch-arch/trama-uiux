@@ -28,6 +28,17 @@ function storyLead(id){
 function animationPrompt(id,value,accent){
  const m=methods[id],d=webFx[id],story=d?.story,k=story?chosenMotion(id):'',desc=story?d.sub.toLowerCase():categories[m.category].toLowerCase();
  const steps=steps9(id);
+ if(id==='sala16'){
+  const speed=Number(value)||100;
+  return [
+   'Crea una apertura cinematográfica para [mi marca] con GSAP 3 y Canvas. Usa fotos o renders propios, respeta la tipografía de mi sitio y aplica '+(accent||d.color)+' al punto de luz de la marca.',
+   'Prepara una puerta metálica dividida en dos hojas, una sala oscura con 15 monitores en tres filas, una consola y la silueta de quien la opera. Mantén a la persona en otra capa. Usa fotogramas de mis proyectos en cada monitor y escalona los cambios. Empaqueta los recursos en una textura para teléfono y otra para escritorio. Carga solo una.',
+   'Programa una única línea de tiempo a '+speed+' %. Abre la puerta desde los 0,32 s. Proyecta cada plano según su distancia a la cámara para pasar a la derecha del asiento. A los 2,42 s enciende el nombre de la marca en el monitor central. Acércate hasta cubrir la pantalla a los 4,58 s. Separa las mitades del título entre 5,04 y 5,65 s para revelar mi página, con el contenido oculto hasta ese momento.',
+   'Reproduce la entrada en cada carga sin esperar un clic. Cuando termine, elimina la capa, recupera el foco y el desplazamiento y cancela el bucle de animación. Si falla la imagen, muestra el sitio. Con movimiento reducido, presenta una toma fija breve.',
+   'Conserva el scroll nativo en iOS. En escritorio activa el scroll suave con Lenis después de la entrada y sincronízalo con ScrollTrigger si ya se usa en mi sitio. Verifica el centrado en vertical y horizontal. Entrega HTML, CSS y JavaScript, con instrucciones para cambiar la marca y las escenas.',
+   'Referencia — '+linkFor(id)
+  ].join('\n\n')
+ }
  const kind=story?(m.category==='site'?'el inicio de un sitio de ':'una sección web de '):'un componente de ';
  const input=scenes[id].range.split('|'),speed=Number(value)||100;
  const brief=['Diseña y programa '+kind+desc+' para [mi marca]. Usa «'+m.title+'» de Trama como referencia visual. Adapta las imágenes y el texto a [mi contenido]. Conserva la familia tipográfica, los tamaños, el interlineado y los pesos de mi sitio. Limita los estilos del efecto a su contenedor.'];

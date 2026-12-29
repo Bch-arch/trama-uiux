@@ -296,7 +296,7 @@ function openDetail(id){
  detail.innerHTML=`<div class="dialogTop"><h2 id="dTitle">${m.title}</h2>${saveBtn(id,'iconBtn')}<button class="iconBtn" data-close aria-label="Cerrar ficha" autofocus>${icon('close')}</button></div>
  <div class="dialogGrid"><div class="play"><div class="tabs" role="group" aria-label="Contenido"></div><div id="output"></div></div><section class="notes">
  <span class="tag motionNote">${story?stylesByName[chosenMotion(id)]:categories[m.category]}</span><p class="lead">${story?storyLead(id):m.goal}</p><h3>Cómo aplicarlo</h3><ol>${steps9(id).map(s=>'<li>'+html(s)+'</li>').join('')}</ol>
- ${id==='universo13'?'<a href="Trama-apertura.html" download="Trama-apertura.html" class="tButton" id="introHTML">'+icon('download',17)+' Descargar entrada de Trama</a>':''}
+ ${id==='sala16'?'<a href="Trama-apertura.html" download="Trama-apertura.html" class="tButton" id="introHTML">'+icon('download',17)+' Descargar entrada de Trama</a>':''}
  <details class="more9"><summary>Ejemplo y referencias</summary>${story?storyInfo(id):'<h3>Ejemplo práctico</h3><p>'+m.example+'</p>'}${sourceFor(id,m.ref)}${awardInfo(id)}
  <div class="creditBar"><button id="share">${icon('link',16)} Copiar enlace</button><button id="credit">${icon('copy',16)} Copiar crédito</button></div>
  ${stat?'<div class="popNote">La consulta «'+stat[1]+'» registra unas '+num(stat[0])+' búsquedas mensuales a nivel mundial según <a class="under" href="'+sources.trend[1]+'" target="_blank" rel="noopener noreferrer">The SEO Labs</a>.</div>':''}
@@ -467,7 +467,7 @@ document.addEventListener('click',e=>{
 info.onclose=()=>{document.body.append(messageEl);info.replaceChildren();if(['#github','#recursos','#integrar'].includes(location.hash)){history.replaceState(null,'','#web');if(state.page!=='web'||!grid.childElementCount)route()}};
 detail.oncancel=e=>{e.preventDefault();closeDetail()};
 document.addEventListener('keydown',e=>{
- if(detail.open||info.open||$('#cinema').open)return;
+ if(detail.open||info.open||$('#cinema').open||$('#aperturaTrama'))return;
  if(state.page!=='cursos'&&state.page!=='panel'&&(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')||(e.key==='/'&&e.target!==q))){e.preventDefault();searchOpen(true);return}
  if(e.key==='Escape'){
   if(!$('#options').hidden){sortOpen(false);$('#sort').focus()}
@@ -480,4 +480,13 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('hashchange',route);
 window.addEventListener('storage',e=>{if(e.key==='trama-saved'){saved.clear();for(const k of [read('saved',[])].flat())if(order.includes(k))saved.add(k);if(state.page==='guardados')render();else updateSaves()}});
 $('#cinema').onclose=dismissCinema;setupGallery();updateTheme();
-if(window.presentacion&&/^#(metodo|recursos|integrar|github)(\/|$)/.test(location.hash))window.presentacion.then(route);else route();
+if(window.presentacion&&/^#(metodo|recursos|integrar|github)(\/|$)/.test(location.hash)){
+ // Una visita a una ficha también necesita una galería bajo la última apertura.
+ const key=location.hash.split('/')[1];
+ if(location.hash.startsWith('#metodo/')&&order.includes(key)){
+  state.page=webFx[key]?'web':'general';
+  if(webFx[key])state.cat=webGroup(key);
+  acquire(key).catch(()=>{});
+ }
+ render();window.presentacion.then(route)
+}else route();

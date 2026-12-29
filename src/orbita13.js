@@ -4,7 +4,7 @@
  const head=$('.heading'),tools=$('#actions'),line=$('#filterLine');
  const scene=document.createElement('div');scene.className='orbita13';scene.setAttribute('aria-hidden','true');
  scene.innerHTML='<canvas></canvas>';head.prepend(scene);
- const effect=document.createElement('a');effect.href='#metodo/universo13';effect.className='contactLink';effect.setAttribute('aria-label','Cómo se creó la entrada de Trama');effect.title='Explorar la animación de entrada';head.append(effect);
+ const effect=document.createElement('a');effect.href='#metodo/sala16';effect.className='contactLink';effect.setAttribute('aria-label','Cómo se creó la entrada de Trama');effect.title='Explorar la animación de entrada';head.append(effect);
  const canvas=scene.firstChild,ctx=canvas.getContext('2d');
  let visible=false,job=0;
  // La cabecera es una estampa estática de la órbita. Solo se desplaza su contenedor.
@@ -13,7 +13,7 @@
   if(!visible||document.body.dataset.area!=='web')return;
   const W=scene.clientWidth,H=scene.clientHeight;
   if(!W||!H)return;
-  const d=Math.min(2,devicePixelRatio||1);
+  const d=Math.min(lightMode?1.2:2,devicePixelRatio||1,Math.sqrt(960000/(W*H)));
   if(canvas.width===Math.round(W*d)&&canvas.height===Math.round(H*d))return;
   canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);
   ctx.setTransform(d,0,0,d,0,0);
@@ -49,7 +49,7 @@
      ctx.fillStyle=light;ctx.fillRect(x-19,dy-19,38,38)
     }
    }
-   for(let i=0;i<Math.min(12500,W*7);i++){
+   for(let i=0;i<Math.min(lightMode?4300:12500,W*(lightMode?4.5:7));i++){
     const px=rand(),r=.19+px*.91,sp=rand(),k=delta()*(sp<.29?.078:sp<.73?.3:.89);
     const py=y(r,k)+delta()*H*.043+Math.sin(r*10+3*k)*H*.047;
     const z=.35+1.48*rand()**4;ctx.fillStyle=i%3?'#d5e0f2':'#f3d7b3';
@@ -68,7 +68,7 @@
  new IntersectionObserver(es=>{visible=es[0].isIntersecting;sync()}).observe(head);
  new ResizeObserver(()=>{if(!job)job=requestAnimationFrame(render)}).observe(scene);
  const watch=new MutationObserver(sync);watch.observe(document.body,{attributes:true,attributeFilter:['data-area']});
- for(const el of [$('#animate'),...$$('dialog')])watch.observe(el,{attributes:true,attributeFilter:['open','aria-label']});
+ for(const el of [$('#animate'),$('#lite'),...$$('dialog')])watch.observe(el,{attributes:true,attributeFilter:['open','aria-label','aria-pressed']});
  document.addEventListener('visibilitychange',sync);
  head.addEventListener('pointermove',ev=>{
   if(!visible||paused||ev.pointerType!=='mouse'||preferStill.matches)return;

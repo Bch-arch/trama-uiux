@@ -8,8 +8,16 @@
 <meta name="theme-color" content="#000000">
 <meta name="description" content="Prueba {{totalWeb}} animaciones web, elige el movimiento y copia el código o el prompt. Aprende GSAP, scroll suave y 3D con tres cursos prácticos en español.">
 <title>Animaciones web · Trama</title>
-<link rel="preload" as="image" href="origen13.webp" fetchpriority="high">
-<script>if(!location.hash||location.hash==="#web"){for(const file of ["burger","coleccion12"]){const img=document.createElement("link");img.rel="preload";img.as="image";img.href=file+".webp";document.head.append(img)}}</script>
+<script>{
+ const link=document.createElement('link');
+ link.rel='preload';link.as='image';link.fetchPriority='high';link.id='tramaSala';
+ const ahorro=navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType);
+ const modesto=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
+ const corto=matchMedia('(max-width: 700px), (max-height: 540px) and (pointer: coarse)').matches;
+ link.href=ahorro||corto||modesto&&innerWidth<=1366?'movil16.webp':'archivo16.webp';
+ document.head.append(link);
+}</script>
+<script>if(!location.hash||location.hash==="#web"){for(const file of (navigator.connection?.saveData?[]:["burger","coleccion12"])){const img=document.createElement("link");img.rel="preload";img.as="image";img.fetchPriority="low";img.href=file+".webp";document.head.append(img)}}</script>
 <link rel="icon" href="marca.svg">
 <link rel="preload" as="font" href="Inter.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -35,7 +43,7 @@
 </head>
 <body>
 <script>{{entrada11}}
-window.presentacion=aperturaTrama();</script>
+window.presentacion=aperturaTrama(document.getElementById('tramaSala').href);</script>
 <a href="#main" class="sr jump">Saltar al catálogo</a>
 <header id="header"><div class="wrap top">
 <a class="brand" href="#web" aria-label="Trama, ir al inicio"><img src="marca.svg" alt="" width="36" height="36">Trama</a>

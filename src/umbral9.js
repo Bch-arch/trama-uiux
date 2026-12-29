@@ -49,7 +49,7 @@
   if(focused&&!focused.contains(e.relatedTarget)){focused.style.removeProperty('--turnX');focused.style.removeProperty('--turnY');focused=null}
  });
  function addon(src,cb){
-  const tag=document.createElement('script');tag.src=src;tag.async=true;tag.onload=cb;tag.referrerPolicy='no-referrer';document.head.append(tag)
+  const tag=document.createElement('script');tag.fetchPriority='low';tag.src=src;tag.async=true;tag.onload=cb;tag.referrerPolicy='no-referrer';document.head.append(tag)
  }
  function scrolling(){
   if(lenis&&(!canMove()||document.querySelector('dialog[open]'))){lenis.destroy();lenis=null}
@@ -62,7 +62,7 @@
   window.addEventListener('hashchange',()=>{if(live===lenis)live.scrollTo(window.scrollY,{immediate:true})},{once:true})
  }
  function ready(){
-  if(preferStill.matches||navigator.connection?.saveData)return;
+  if(preferStill.matches||navigator.connection?.saveData||lightMode&&!matchMedia('(pointer:fine)').matches)return;
   addon('https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js',()=>{initTweens();if(window.gsap&&canMove()&&glyphs.length)gsap.from(glyphs,{opacity:.5,rotationX:-24,duration:.5,stagger:.024,ease:'power2.out'})});
   if(matchMedia('(pointer:fine)').matches)addon('https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js',scrolling)
  }
@@ -70,5 +70,10 @@
  document.addEventListener('visibilitychange',scrolling);
  // La apertura retira su dialog del documento. Activa el scroll también si Lenis ya llegó.
  window.presentacion?.then(scrolling);
- if(document.readyState==='complete')ready();else window.addEventListener('load',ready,{once:true});
+ function onLoad(){
+  Promise.resolve(window.presentacion).then(()=>{
+   if(window.requestIdleCallback)requestIdleCallback(ready,{timeout:1100});else setTimeout(ready,130)
+  })
+ }
+ if(document.readyState==='complete')onLoad();else window.addEventListener('load',onLoad,{once:true});
 })()

@@ -45,9 +45,9 @@ function createMotion(canvas,draw,color,speed=100,mini=false,lite=false){
  let t=draw.artURL?1.85:.78,tx=300,ty=180,x=300,y=180,manual=0,hit=0,hold=0,pressed=0,age=10,last=0;
  const narrow=window.innerWidth<680,low=(navigator.hardwareConcurrency||6)<=4;
  const density=window.devicePixelRatio||1;
- const dpi=mini?Math.min(lite?.87:1.36,Math.max(.76,(canvas.clientWidth||400)*Math.min(density,1.75)/600)):min(narrow||low?1.4:1.8,max(1,density));
+ const dpi=mini?Math.min(lite?.86:1.36,Math.max(lite?.52:.72,(canvas.clientWidth||400)*Math.min(density,lite?1.36:1.75)/600)):min(narrow||low?1.4:1.8,max(1,density));
  if(!c.roundRect)c.roundRect=function(x,y,w,h,r){const q=Math.min(Math.abs(w)/2,Math.abs(h)/2,Number(r)||0);this.moveTo(x+q,y);this.arcTo(x+w,y,x+w,y+h,q);this.arcTo(x+w,y+h,x,y+h,q);this.arcTo(x,y+h,x,y,q);this.arcTo(x,y,x+w,y,q);this.closePath()};
- canvas.width=round(600*dpi);canvas.height=round(360*dpi);c.scale(canvas.width/600,canvas.height/360);c.imageSmoothingQuality=mini?"medium":"high";
+ canvas.width=round(600*dpi);canvas.height=round(360*dpi);c.scale(canvas.width/600,canvas.height/360);c.imageSmoothingQuality=mini&&lite?"low":mini?"medium":"high";
  function rect(a,b,w,h,col,r=0){c.fillStyle=col;if(r&&c.roundRect){c.beginPath();c.roundRect(a,b,w,h,r);c.fill()}else c.fillRect(a,b,w,h)}
  function dot(a,b,r,col){if(r<=0)return;c.beginPath();c.arc(a,b,r,0,T);c.fillStyle=col;c.fill()}
  function ring(a,b,r,col,w=1,start=0,end=T){if(r<=0)return;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.arc(a,b,r,start,end);c.stroke()}

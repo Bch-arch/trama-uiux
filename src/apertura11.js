@@ -1,54 +1,92 @@
-
-// La pantalla permanece opaca hasta el último fotograma, incluso en el tema claro.
-function aperturaTrama(imagen='origen13.webp',nombre='Trama.'){
+// El fondo y los enlaces permanecen ocultos hasta que se abre el monitor.
+// Devuelve el control a la página incluso si falla la imagen o el contexto.
+function aperturaTrama(imagen,nombre='Trama.'){
  const root=document.documentElement,pantalla=document.createElement('dialog'),canvas=document.createElement('canvas');
+ const c=canvas.getContext('2d',{alpha:true});
+ if(!c)return Promise.resolve();
  const original=root.style.overflow;
  const safe=document.createElement('style');
- safe.textContent=`html.intro13,html.intro13 body{background:#030305!important;overflow:hidden!important}
+ safe.textContent=`html.intro13,html.intro13 body{background:#030405!important;overflow:hidden!important}
  html.intro13 body>*:not(#aperturaTrama),html.intro13 body:before,html.intro13 body:after{visibility:hidden!important}
- #aperturaTrama,#aperturaTrama::backdrop{background:#030305!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
- #aperturaTrama{display:block;position:fixed;inset:0;height:100%;width:100%;margin:0;padding:0;overflow:hidden;border:0;outline:0;max-width:none;max-height:none;border-radius:0;touch-action:none;z-index:2147483647;box-shadow:none;transform:none}
- #aperturaTrama canvas{display:block;width:100%;height:100%}`;
- pantalla.setAttribute('aria-label',nombre);pantalla.id='aperturaTrama';pantalla.append(canvas);
+ #aperturaTrama,#aperturaTrama::backdrop{background:transparent!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
+ html.intro13 #aperturaTrama{background:#030405!important}
+ #aperturaTrama{display:block;position:fixed;inset:0;height:100%;height:100dvh;width:100%;margin:0;padding:0;overflow:hidden;border:0;outline:0;max-width:none;max-height:none;border-radius:0;touch-action:none;z-index:2147483647;box-shadow:none;transform:none}
+ #aperturaTrama canvas{display:block;width:100%;height:100%;pointer-events:none}`;
+ pantalla.setAttribute('aria-label',nombre+' Sala de control');pantalla.id='aperturaTrama';pantalla.append(canvas);
  document.head.append(safe);root.classList.add('intro13');root.style.overflow='hidden';
  document.body.prepend(pantalla);pantalla.oncancel=e=>e.preventDefault();
  if(pantalla.showModal)pantalla.showModal();else pantalla.setAttribute('open','');
- const c=canvas.getContext('2d',{alpha:false}),foto=new Image();
- const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const cache={lite:innerWidth<600||(navigator.hardwareConcurrency||6)<=4||!!navigator.connection?.saveData};
- const duration=quiet?900:3650;
- let tick=0,closed=false,start=0,finish,W,H,timeout;
- const ready=new Promise(ok=>finish=ok),born=performance.now();
+ const foto=new Image(),quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const mobile=matchMedia('(max-width: 700px), (max-height: 540px) and (pointer: coarse)').matches;
+ const low=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||!!navigator.connection?.saveData;
+ const cache={lite:mobile||low};
+ // El presupuesto es de píxeles físicos. No se escala el trabajo con el DPR al cuadrado.
+ const base=mobile?(low?420000:680000):(low?880000:1560000);
+ let tick=0,closed=false,start=null,finish,W,H,timeout,opened=false,limit=base;
+ let slow=0,previous=0,adjustments=0,sizeJob=0,lastDraw=-1;
+ const ready=new Promise(ok=>finish=ok);
  function end(){
   if(closed)return;
-  closed=true;cancelAnimationFrame(tick);clearTimeout(timeout);removeEventListener('resize',resize);
-  foto.onload=null;foto.onerror=null;
+  closed=true;cancelAnimationFrame(tick);cancelAnimationFrame(sizeJob);clearTimeout(timeout);removeEventListener('resize',resize);
+  foto.onload=foto.onerror=null;
   root.style.overflow=original;root.classList.remove('intro13');
-  pantalla.close?.();pantalla.remove();safe.remove();
-  root.classList.add('siteVisible13');
-  finish()
+  pantalla.close?.();pantalla.remove();safe.remove();cache.image=null;canvas.width=1;
+  root.classList.add('siteVisible13');finish()
+ }
+ function size(){
+  W=Math.max(1,pantalla.clientWidth||innerWidth);H=Math.max(1,pantalla.clientHeight||innerHeight);
+  const d=Math.min(devicePixelRatio||1,low?1.25:2,Math.sqrt(limit/(W*H)));
+  const w=Math.max(1,Math.round(W*d)),h=Math.max(1,Math.round(H*d));
+  if(canvas.width!==w)canvas.width=w;
+  if(canvas.height!==h)canvas.height=h;
+  c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+ }
+ function paint(t){
+  lastDraw=t;
+  if(t>=4.71&&!opened){root.classList.remove('intro13');opened=true}
+  try{camaraTrama({c,cache,W,H,t,nombre,entrada:true})}catch(e){end()}
  }
  function resize(){
-  W=Math.max(1,pantalla.clientWidth||innerWidth);H=Math.max(1,pantalla.clientHeight||innerHeight);
-  const d=Math.min(devicePixelRatio||1,2,Math.sqrt((cache.lite?880000:2000000)/(W*H)));
-  canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
-  c.fillStyle='#030305';c.fillRect(0,0,W,H)
+  if(closed||sizeJob)return;
+  sizeJob=requestAnimationFrame(()=>{
+   sizeJob=0;
+   if(closed)return;
+   size();paint(quiet?3.09:start===null?0:Math.max(0,(performance.now()-start)/1000))
+  })
  }
  function draw(stamp){
   if(closed)return;
-  if(!start&&(cache.image||quiet||stamp-born>300))start=stamp;
-  const elapsed=Math.max(0,stamp-(start||stamp));if(elapsed>=duration){end();return}
-  try{universoTrama({c,cache,W,H,t:elapsed/1000,nombre,quiet,portada:true})}
-  catch(e){end();return}
-  if(!quiet)tick=requestAnimationFrame(draw)
+  if(start===null)start=stamp;
+  const elapsed=(stamp-start)/1000;
+  if(elapsed>=5.65){end();return}
+  // Conservar la duración aunque bajen los cuadros. Una pausa aislada no dispara el ahorro.
+  const delta=previous?stamp-previous:0;
+  previous=stamp;
+  if(adjustments<2&&elapsed<3.75&&delta>0&&delta<180){
+   slow=Math.max(0,slow+(delta>30?2:-1));
+   if(slow>=12){
+    adjustments++;slow=0;limit=base*(adjustments===1?.72:.52);
+    cache.lite=true;size()
+   }
+  }
+  // El título entre 4,58 y 4,81 s no cambia. En paneles de 90 Hz o más
+  // evitamos dibujar dos veces la misma posición de cámara a intervalos mínimos.
+  if(elapsed>=4.58&&elapsed<4.81&&lastDraw>=4.58){
+   if(elapsed>=4.71&&!opened){root.classList.remove('intro13');opened=true}
+  }else if(elapsed-lastDraw>=.009||elapsed===0)paint(elapsed);
+  if(!closed)tick=requestAnimationFrame(draw)
  }
- timeout=setTimeout(end,quiet?duration:duration+840);
- if(!quiet){
-  foto.onload=()=>{cache.image=foto};
-  foto.onerror=()=>{if(!start)start=performance.now()};
-  foto.src=imagen
- }
- resize();addEventListener('resize',resize,{passive:true});tick=requestAnimationFrame(draw);
- document.fonts?.load('650 60px Inter').then(()=>{if(quiet&&!closed)draw(performance.now())}).catch(()=>{});
+ timeout=setTimeout(end,quiet?1250:2400);
+ size();paint(0);
+ addEventListener('resize',resize,{passive:true});
+ foto.onload=()=>{
+  if(closed)return;
+  cache.image=foto;lastDraw=-1;clearTimeout(timeout);
+  timeout=setTimeout(end,quiet?850:6300);
+  if(quiet)paint(3.09);else tick=requestAnimationFrame(draw)
+ };
+ foto.onerror=end;foto.fetchPriority='high';foto.decoding='async';
+ foto.src=imagen||(mobile?'movil16.webp':'archivo16.webp');
+ document.fonts?.load('700 60px Inter').then(()=>{if(quiet&&!closed&&cache.image)paint(3.09)}).catch(()=>{});
  return ready
 }

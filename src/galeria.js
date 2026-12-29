@@ -3,11 +3,11 @@ const front='nucleus depthPass letterscape mapWorld inSpring astroRings silk dep
 const debuts=siteIds.filter(k=>k.endsWith('Autor'));
 const spotlight='papelRoto vueloPanel marcaTrazo cromoPortada dadosTres tornoBarro zorroGuia aletasTexto ridgePrint vidriera pieSello muroVertical movilGiro rostroBot huecoFotos vivo cambioFoco tendedero hilosLuz imanes giroBanco biblio filamento galPeonza retrato clima puntosPuente focosWeb viniloWeb ingredientes mapaTermico avatares galope galSqueeze liquida ondaFoto nieve3D arcos mapaMosaico disparo embudoGraf capitulosWeb reservarWeb historiaWeb flujoWeb conexionWeb estadoWeb cajaArchivo metalLab ticket consolaAgente pistaRecorte retener'.split(' ');
 const owns=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-const stars9='ingredientes ancla12 cristalRutas amplia12 shopAmbar prado9 rueda12 carga9 capas12 fugaClub indice12 forno9 universo13 tintaTipo burbujas altitudAutor texto12 menuUmbral9 ingredientes carga9 prado9 cristalRutas shopAmbar rally9 forno9 manos9 fugaClub abismo9 islaViaje9 retina9 wipePixel cueva9 helicoide9 cristalHogar altitudAutor carmesi9 aeroLab ritual9 folioLab broteRive tension9 depthPass menuUmbral9 pixelOrden origami9 depthGlass galCover lila9 inMask marco9 inSteps parallaxWell9 dataArea lenteDescubre9 irisLab papelRoto giroBanco satelitePanal9'.split(' ');
+const stars9='ingredientes ancla12 cristalRutas amplia12 shopAmbar prado9 rueda12 carga9 capas12 fugaClub indice12 forno9 sala16 universo13 tintaTipo burbujas altitudAutor texto12 menuUmbral9 ingredientes carga9 prado9 cristalRutas shopAmbar rally9 forno9 manos9 fugaClub abismo9 islaViaje9 retina9 wipePixel cueva9 helicoide9 cristalHogar altitudAutor carmesi9 aeroLab ritual9 folioLab broteRive tension9 depthPass menuUmbral9 pixelOrden origami9 depthGlass galCover lila9 inMask marco9 inSteps parallaxWell9 dataArea lenteDescubre9 irisLab papelRoto giroBanco satelitePanal9'.split(' ');
 const webIds=[...new Set([...stars9,...siteIds,...spotlight,...scoutOrder,'espejoAutor','umbralAutor',...blockIds,...front,...Object.keys(webFx)])].filter(id=>owns(webFx,id));
 order.unshift(...webIds);
 studioCollections();
-const freshIds=webIds.filter(id=>id.endsWith('12')||id.endsWith('9')||id.startsWith('cristal')||siteIds.slice(0,12).includes(id)||methods[id].category.startsWith('lab')&&id!=='galSqueeze');
+const freshIds=webIds.filter(id=>id==='sala16'||id.endsWith('12')||id.endsWith('9')||id.startsWith('cristal')||siteIds.slice(0,12).includes(id)||methods[id].category.startsWith('lab')&&id!=='galSqueeze');
 recent.unshift(...freshIds);
 collections.elegidos=['Selección web','Seis formas de dar movimiento a un sitio. Prueba los gestos y abre el código para adaptar cada una.', 'ancla12 amplia12 rueda12 capas12 indice12 texto12'.split(' ')];
 collections.novedades=['Novedades','Nuevas portadas, efectos para fotos y controles animados.',freshIds];
@@ -21,7 +21,7 @@ collections.panel[2].unshift(...collections.cristal[2].filter(k=>methods[k].cate
 const priorityUX=[...new Set([...'prototype interview ab encuentro13 drag heat wire contrast journey filterChip sorting steps usability system funnel click bulkPick heuristic'.split(' '),...generalIds])].filter(id=>generalIds.includes(id));
 generalIds.splice(0,generalIds.length,...priorityUX);
 for(const [key,ids] of Object.entries({
- efectos:'universo13 particleText galPeonza horizonZoom lensTrail mapWorld depthBook rueda12',panel:'carga9 cristalHogar cristalTiempo arcos mixtoPanel',detalles:'retener outSwipe micPay firmar privateSum filtroVivo9',estilo:'aeroLab especimenAutor retina9'
+ efectos:'sala16 universo13 particleText galPeonza horizonZoom lensTrail mapWorld depthBook rueda12',panel:'carga9 cristalHogar cristalTiempo arcos mixtoPanel',detalles:'retener outSwipe micPay firmar privateSum filtroVivo9',estilo:'aeroLab especimenAutor retina9'
 })){
  const c=collections[key];c[2]=[...new Set([...ids.split(' '),...c[2]])].filter(k=>methods[k]);
 }
@@ -68,8 +68,8 @@ function wake(){
  if(fxRAF||document.hidden||!onScreen.size||document.querySelector('dialog[open]')||paused&&!pinned)return;
  fxRAF=requestAnimationFrame(advanceGallery)
 }
-let thinFrame=false,busy=0,quiet=0,prevStamp=0;
-const modestDevice=(navigator.hardwareConcurrency||6)<=4||(navigator.deviceMemory||8)<=3||!!navigator.connection?.saveData;
+let thinFrame=false,busy=0,quiet=0,prevStamp=0,turn=0;
+const modestDevice=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||!!navigator.connection?.saveData||matchMedia('(pointer: coarse) and (max-width: 700px)').matches;
 let lightMode=modestDevice;
 function applyLite(){
  document.documentElement.classList.toggle('lite',lightMode);
@@ -81,14 +81,27 @@ function advanceGallery(t){
  fxRAF=0;if(document.hidden||document.querySelector('dialog[open]'))return;
  const start=performance.now(),elapsed=prevStamp?t-prevStamp:0;
  let moving=0;
+ // Se reparte el trabajo entre vistas reales, manteniendo la tarjeta elegida en primer lugar.
+ const visibles=[];
  for(const el of onScreen){
   const p=players.get(el);
   if(!p||p.native||el===playingInline||paused&&el!==pinned)continue;
-  moving++;
-  const gap=el===pinned?14:(thinFrame||lightMode?30:14);
-  if(p.stamp&&t-p.stamp<gap)continue;
-  p.stamp=t;p.advance(t)
+  if(el===pinned){
+   if(!p.stamp||t-p.stamp>=14){p.stamp=t;p.advance(t)}
+   moving++;
+  }else visibles.push(p)
  }
+ const n=visibles.length,limited=thinFrame||lightMode;
+ let drawn=0;
+ // Si se agota el tiempo de este cuadro, el siguiente empieza en la primera vista pendiente.
+ const budget=limited?6:10;
+ for(let j=0;j<n;j++){
+  const p=visibles[turn%n];turn=(turn+1)%n;
+  if(p.stamp&&t-p.stamp<(limited?30:14))continue;
+  p.stamp=t;p.advance(t);drawn++;
+  if(performance.now()-start>=budget||limited&&elapsed<23&&drawn>=Math.ceil(n/2))break
+ }
+ moving+=n;
  prevStamp=t;
  if(performance.now()-start>12||elapsed>24&&elapsed<120){busy++;quiet=0}
  else{busy=Math.max(0,busy-1);quiet++}
@@ -106,7 +119,7 @@ function stopInline(){
  root?.querySelector('iframe.live')?.remove();root?.classList.remove('testing');const prev=playingInline;playingInline=null;if(!paused&&players.has(prev))allowMotion(prev,players.get(prev))
 }
 function clearGallery(){
- for(const t of resting.values())clearTimeout(t);resting.clear();ahead.disconnect();watching.disconnect();onScreen.clear();for(const p of players.values())p.dispose?.();players.clear();stopInline();clearPin();cancelAnimationFrame(fxRAF);fxRAF=0
+ for(const t of resting.values())clearTimeout(t);resting.clear();turn=0;prevStamp=0;ahead.disconnect();watching.disconnect();onScreen.clear();for(const p of players.values())p.dispose?.();players.clear();stopInline();clearPin();cancelAnimationFrame(fxRAF);fxRAF=0
 }
 function toggleLabel(){
  const b=$('#animate'),s=paused?'Reproducir galería':'Pausar galería';

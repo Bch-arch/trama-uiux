@@ -49,7 +49,10 @@
   if(focused&&!focused.contains(e.relatedTarget)){focused.style.removeProperty('--turnX');focused.style.removeProperty('--turnY');focused=null}
  });
  function addon(src,cb){
-  const tag=document.createElement('script');tag.fetchPriority='low';tag.src=src;tag.async=true;tag.onload=cb;tag.referrerPolicy='no-referrer';document.head.append(tag)
+  const tag=document.createElement('script');tag.fetchPriority='low';
+  tag.integrity=huellaTrama(src);tag.crossOrigin='anonymous';tag.referrerPolicy='no-referrer';
+  tag.async=true;tag.onload=cb;tag.src=src;
+  document.head.append(tag)
  }
  function scrolling(){
   if(lenis&&(!canMove()||document.querySelector('dialog[open]'))){lenis.destroy();lenis=null}
@@ -62,9 +65,9 @@
   window.addEventListener('hashchange',()=>{if(live===lenis)live.scrollTo(window.scrollY,{immediate:true})},{once:true})
  }
  function ready(){
-  if(preferStill.matches||navigator.connection?.saveData||lightMode&&!matchMedia('(pointer:fine)').matches)return;
+  if(preferStill.matches||navigator.connection?.saveData||!matchMedia('(pointer:fine)').matches)return;
   addon('https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js',()=>{initTweens();if(window.gsap&&canMove()&&glyphs.length)gsap.from(glyphs,{opacity:.5,rotationX:-24,duration:.5,stagger:.024,ease:'power2.out'})});
-  if(matchMedia('(pointer:fine)').matches)addon('https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js',scrolling)
+  addon('https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js',scrolling)
  }
  const mo=new MutationObserver(scrolling);for(const el of [$('#animate'),...$$('dialog')])mo.observe(el,{attributes:true,attributeFilter:['open','aria-label']});
  document.addEventListener('visibilitychange',scrolling);

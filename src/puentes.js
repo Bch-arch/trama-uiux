@@ -1,4 +1,24 @@
 "use strict";
+// La misma lista protege la web, las prácticas y las descargas. Comparar
+// cada archivo con el paquete npm de la versión exacta antes de actualizar.
+const integridadTrama=Object.freeze({
+ "https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js": "sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f",
+ "https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js": "sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j",
+ "https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollSmoother.min.js": "sha384-/C2cDDwGB0jhhPHLe5DWCnoH9+EU9xX+NC+dk0kDNn6HwMNznOW3/ToIBgU+PCzg",
+ "https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js": "sha384-RQrdVij4tV17GVCNldm7ZbzebBRU7iihAQXwoA4F85FcNnzI8ONL7CQz4U/GWj1D",
+ "https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css": "sha384-kbvAmC9zTF/bItyokOLFBOFcefR5Q+Yk7b4uBaKl8HeG7r9tG+VK7QAvB5vdv1Pw",
+ "https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js": "sha384-nBgsjHMooWkZSws+BwZCIUfFVZTogsEqtZPFOlTYB/0EAQ2VEKdgw1WsP9A90HER"
+});
+function huellaTrama(url){
+ if(!Object.prototype.hasOwnProperty.call(integridadTrama,url))throw Error('Biblioteca sin verificar');
+ return integridadTrama[url]
+}
+function atributosTrama(url){
+ return ' integrity="'+huellaTrama(url)+'" crossorigin="anonymous" referrerpolicy="no-referrer"'
+}
+function scriptTrama(url){
+ return '<script'+atributosTrama(url)+' src="'+url+'"></script>'
+}
 let engine='native';
 const engineNames={native:'HTML',gsap:'GSAP',motion:'Motion',scroll:'Scroll suave'};
 const engineHints={
@@ -90,7 +110,7 @@ function librarySource(id,value,which){
  if(which==='scroll'){
   deps.push(gsapBase+'ScrollTrigger.min.js',lenis+'.min.js');
   const css='body{display:block;min-height:'+Math.round(100+15000/value)+'dvh}main.box{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%)}aside{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);font:14px system-ui;background:#111c;border-radius:30px;color:white;padding:8px 16px;text-align:center;pointer-events:none}';
-  source=source.split('<script>')[0].replace('</style>',css+'</style>\n<link rel="stylesheet" href="'+lenis+'.css">').replace('Pulsa espacio para pausar o Intro para reiniciar.','Desplázate o pulsa Intro para avanzar.')+'<aside>Desliza para avanzar ↓</aside>\n<script>\n'+storyScroll.toString()+'\nstoryScroll(document.querySelector(".scene"));\n</script></body></html>';
+  source=source.split('<script>')[0].replace('</style>',css+'</style>\n<link rel="stylesheet"'+atributosTrama(lenis+'.css')+' href="'+lenis+'.css">').replace('Pulsa espacio para pausar o Intro para reiniciar.','Desplázate o pulsa Intro para avanzar.')+'<aside>Desliza para avanzar ↓</aside>\n<script>\n'+storyScroll.toString()+'\nstoryScroll(document.querySelector(".scene"));\n</script></body></html>';
  }else{
   const driver=which==='motion'?motionDriver:gsapDriver;
   const adapter=driver.toString().replace(driver.name,'makeDriver')+'\n';
@@ -104,7 +124,7 @@ function librarySource(id,value,which){
    source=source.replace(runWeb.toString(),()=>adapter+loop)
   }
  }
- const scripts=deps.map(url=>'<script referrerpolicy="no-referrer" src="'+url+'"></script>').join('\n');
+ const scripts=deps.map(scriptTrama).join('\n');
  return source.replace('<title>',scripts+'\n<title>')
 }
 function tryLabel(){return engine==='scroll'?'Probar scroll suave':'Probar con '+engineNames[engine]}

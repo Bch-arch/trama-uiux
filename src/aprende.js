@@ -41,7 +41,7 @@ const lessonOrder=['gsap','scroll','3d'];
 function lessonSample(key,value,preview=false,embed=false){
  const l=lessonsData[key],url='https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/';
  const plugins=key==='gsap'?['gsap']:key==='scroll'?['gsap','ScrollTrigger','ScrollSmoother']:[];
- const external=preview?'':plugins.map(p=>'<script referrerpolicy="no-referrer" src="'+url+p+'.min.js"></script>').join('\n');
+ const external=preview?'':plugins.map(p=>scriptTrama(url+p+'.min.js')).join('\n');
  let css='',body='',code='';
  if(key==='gsap'){
   css=`body{display:grid;place-items:center;min-height:100vh;background:#c0fc58;color:#172809;overflow:hidden}

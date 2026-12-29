@@ -91,7 +91,7 @@ function utilidades9(keys){
  if(has('plano'))css.push('@media(prefers-reduced-motion:reduce){[data-plano],[data-plano] [data-relieve]{transition:none;transform:none}}');
  return ['<!-- Trama · '+location.origin+'/\n'+refs.join('\n')+'\nPega este bloque una vez antes de cerrar body. Omite las librerías que ya importaste. -->',
   css.length?'<style>\n'+css.join('\n')+'\n</style>':'',
-  ...scripts.map(p=>'<script referrerpolicy="no-referrer" src="https://cdn.jsdelivr.net/npm/'+p+'"><\/script>'),
+  ...scripts.map(p=>scriptTrama('https://cdn.jsdelivr.net/npm/'+p)),
   actions.length?'<script>\nif(!matchMedia("(prefers-reduced-motion: reduce)").matches){\n'+actions.join('\n')+'\n}\n<\/script>':''].filter(Boolean).join('\n')
 }
 function prueba9(keys,photo,font){

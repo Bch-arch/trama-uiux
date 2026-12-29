@@ -101,7 +101,7 @@ function cssPreview(el,shadow,id){
  function replay(){
   control(true);if(stage.getAnimations)for(const a of stage.getAnimations({subtree:true})){a.currentTime=0}
  }
- if(paused)control(false);
+ if(paused||document.hidden||document.querySelector('dialog[open]'))control(false);
  if((f.story||paused)&&stage.getAnimations){
   const at=paused?1100:480+((siteIds.indexOf(id)+blockIds.indexOf(id)+1)*5%9)*178;
   for(const a of stage.getAnimations({subtree:true}))a.currentTime=at
@@ -114,6 +114,7 @@ function allowMotion(el,p){
  else p.resume?.()
 }
 function syncMotion(){for(const [el,p] of players)allowMotion(el,p);wake()}
+window.presentacion?.then(syncMotion);
 const modalsWatch=new MutationObserver(syncMotion);
 document.querySelectorAll('dialog').forEach(d=>modalsWatch.observe(d,{attributes:true,attributeFilter:['open']}));
 

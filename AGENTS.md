@@ -16,6 +16,10 @@ La versión `13.2.0` añade [Inspiración](https://trama-uiux.rarefoal32.chatgpt
 
 La web compilada contiene 291 ejemplos web y 18 fichas generales. La entrada cuenta como un solo efecto. La antigua galaxia sigue siendo reutilizable en `#metodo/universo13`. Para ofrecer nuevas ideas, da prioridad a problemas reales de interacción y conserva una única ficha cuando las variantes solo cambien la presentación.
 
+### Si falla una descarga
+
+La pantalla de recuperación de `src/index.html` espera a que termine la entrada. El navegador solo reintenta el módulo principal si falló su descarga. Si tarda, no lo ejecuta dos veces. Al persistir el fallo, ofrece una recarga explícita y conserva la ruta. Si se modifica el empaquetado, comprueba que el primer script diferido siga apuntando al módulo local y prueba una desconexión.
+
 ### Cómo mantener la apertura
 
 El navegador recorta los planos una vez a partir de la textura. La animación usa la API Web Animations para cambiar únicamente la transformación y la opacidad. Así evita redibujar toda la pantalla en cada cuadro. La marca es texto real. Las vistas de la galería mantienen la densidad de la pantalla y esperan detrás de la puerta en pausa. `src/galeria.js` reparte el trabajo entre las fichas visibles y da prioridad a la elegida.

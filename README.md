@@ -8,7 +8,7 @@ Trama reúne ejemplos de diseño y animación web en español. Tocá una escena 
 
 ## Sala de control
 
-[Abrí la sala y su código](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/sala16) o descargá [Trama-apertura.html](dist/Trama-apertura.html) para probar la entrada sin conexión. La versión web adapta el detalle de la escena al dispositivo y da prioridad a la vista previa que tocás.
+[Abrí la sala y su código](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/sala16) o descargá [Trama-apertura.html](dist/Trama-apertura.html) para probar la entrada sin conexión. La apertura y las vistas de Canvas se dibujan según la densidad de la pantalla. El modo ligero conserva esa nitidez y reparte el trabajo entre las animaciones visibles. La que tocás tiene prioridad.
 
 Las puertas se abren hacia una sala con 15 monitores. Cada pantalla usa fotogramas de una animación del catálogo. La cámara pasa junto al operador y atraviesa el monitor central. Para estudiar el efecto, tocá la cabecera de **Animaciones web** o buscá **Sala de control de Trama**. La ficha incluye el código, un prompt específico y la descarga del HTML con sus recursos integrados.
 

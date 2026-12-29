@@ -12,28 +12,30 @@ Trama es una biblioteca en español de ejemplos de UI, UX y movimiento para gent
 
 ## Estado de la entrega del 29 de diciembre de 2026
 
-La versión `13.1.0` incorpora la sala de control, su [ficha reutilizable](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/sala16), la portada y las mejoras de rendimiento. Queda pendiente conectar y comprobar el dominio de Cloudflare. Antes de sincronizar, compara con la rama que se esté usando y conserva cualquier cambio posterior.
+La versión `13.1.1` incorpora la sala de control, su [ficha reutilizable](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/sala16), la portada y las mejoras de rendimiento. Queda pendiente conectar y comprobar el dominio de Cloudflare. Antes de sincronizar, compara con la rama que se esté usando y conserva cualquier cambio posterior.
 
 La web compilada contiene 274 ejemplos web y 18 fichas generales. La entrada cuenta como un solo efecto. La antigua galaxia sigue siendo reutilizable en `#metodo/universo13`. Para ofrecer nuevas ideas, da prioridad a problemas reales de interacción y conserva una única ficha cuando las variantes solo cambien la presentación.
 
 ### Cómo mantener la apertura
 
-Al inicio se limita el número de píxeles del lienzo según el dispositivo. Si se acumulan cuadros lentos, la resolución baja hasta dos veces mientras la duración se mantiene. En la galería, `src/galeria.js` reparte las vistas visibles entre cuadros y atiende primero la seleccionada. Comprueba la entrada en vista vertical y apaisada, el giro del teléfono, el movimiento reducido y el fallo de carga de la imagen.
+La entrada usa los píxeles físicos de la pantalla, con un límite de 4 194 304 píxeles para equipos grandes y 4096 por eje. Ante una sucesión de cuadros lentos se simplifican reflejos y partículas sin reducir resolución. La viñeta de la apertura se compone en CSS. En la galería, `src/galeria.js` reparte las vistas visibles entre cuadros y atiende primero la seleccionada. Comprueba la entrada en vista vertical y apaisada, el giro del teléfono, el movimiento reducido y el fallo de carga de la imagen.
 
 
 - `src/sala16.js` contiene el dibujo y la proyección. La misma función se serializa en la galería, el HTML de ejemplo y el arranque. Mantén sus cálculos dentro de la función. El valor de `t` se expresa en segundos.
 - `src/apertura11.js` controla el diálogo, la pantalla completa, el cambio de tamaño, el modo de movimiento reducido y la salida en caso de error. En la apertura real, la animación reproduce una sola pasada de 5,65 s por carga. El cambio entre secciones no la repite. La ficha sí permite pausar y repetir.
 - `src/turno16.js` registra la ficha. El texto del prompt está en `src/prompts.js`. La cabecera enlaza la ficha en `src/orbita13.js`. El HTML descargable se arma en `build.cjs`. Para cambiar la identidad de esa descarga, edita el valor de `marca` y el enlace del botón de salida.
 - La puerta empieza a abrirse a los 0,32 s. La pantalla central cambia a los 2,42 s. La cámara llega al título a los 4,58 s. El sitio se prepara detrás del lienzo opaco y se ve recién al separar el título a los 5,04 s. Conserva el canal alfa del lienzo en la entrada real y el fondo propio de la demostración en el inspector.
-- La aplicación selecciona una sola textura WebP al cargar, `movil16.webp` en pantallas de hasta 700 px de ancho, pantallas táctiles bajas, redes 2G, ahorro de datos y equipos modestos de hasta 1366 px de ancho. Usa `archivo16.webp` en los demás casos. El archivo del teléfono mide 1120 × 2011 y el grande 1672 × 3002. Los conserva el directorio `dist/`. Los videos de demostración se generan aparte, no se envían al abrir el sitio. La animación no depende de un reproductor de video, de una API ni de acceso a las cámaras del dispositivo.
+- La aplicación carga una sola textura. Elige `archivo16.webp` (1672 × 3344) en teléfonos de alta densidad y pantallas grandes. Solo usa `movil16.webp` (1120 × 2011) hasta 900 píxeles físicos de lado mayor, o 1120 si hay ahorro de datos o conexión 2G. Ambas residen en `dist/`. Los videos de demostración se generan aparte, no se envían al abrir el sitio. La animación no depende de un reproductor de video, de una API ni de acceso a las cámaras del dispositivo.
 
 ### Distribución de las texturas
 
-Usa coordenadas de la versión de 1672 × 3002. Para otras dimensiones, el dibujo normaliza cada eje por separado. La puerta y la sala miden 1672 × 941 y empiezan en las filas 0 y 941. El operador está recortado sobre transparencia desde (1008, 1888), en un cuadro de 664 × 664.
+La base de la composición usa coordenadas de 1672 × 3002. El archivo grande tiene una extensión hasta la fila 3343. Para otras dimensiones, el dibujo normaliza cada eje por separado. La puerta y la sala miden 1672 × 941 y empiezan en las filas 0 y 941. El operador está recortado sobre transparencia desde (1008, 1888), en un cuadro de 664 × 664.
 
 Las dos planchas de 15 escenas empiezan en las filas 1882 y 2242. Cada una lleva cinco columnas de 200 × 120. El orden original es `prado9, ancla12, cristalRutas, shopAmbar, indice12, altitudAutor, ingredientes, carga9, amplia12, forno9, texto12, retina9, rueda12, capas12, carmesi9`. El arreglo `channels` decide qué monitor usa cada escena. El monitor 08 ocupa el centro.
 
 La fila 2602 inicia cuatro filas de ocho celdas de 166 × 100. Contienen cuatro estados consecutivos de cada uno de estos ocho ejemplos, en orden de lectura, `ingredientes, ancla12, forno9, rueda12, amplia12, cristalRutas, indice12, altitudAutor`. Si sustituyes una escena, usa capturas del propio catálogo sin controles. Conserva la relación 5 a 3 y deja el borde exterior libre de texto. Actualiza ambas texturas, comprueba su peso y recompila.
+
+En la versión grande, el canal central proyecta tres fotos de `coleccion12.webp` (celdas 3, 8 y 6) en vez de ampliar las miniaturas. Las fotos de 512 × 341 empiezan en (0, 3002), (512, 3002) y (1024, 3002). El canal superior usa las celdas 0 y 1 de esa colección en (1336, 2602) y (1336, 2802), a 336 × 200. Los rótulos de esos canales se dibujan en Canvas. La versión pequeña y las copias anteriores usan la secuencia de miniaturas.
 
 ### Comprobaciones de esta copia
 

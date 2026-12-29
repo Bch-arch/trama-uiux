@@ -685,6 +685,42 @@ window.presentacion=aperturaTrama(document.getElementById('tramaSala').href);</s
     <div id="view" role="group" aria-label="Vista"><button id="grid" aria-label="Cuadrícula" title="Cuadrícula" data-icon="grid"></button><button id="list" aria-label="Lista" title="Lista" data-icon="list"></button></div>
   </div>
 </div>
+<section id="inicioRed" hidden style="padding:32px 0;text-align:center">
+ <p role="status" aria-live="polite">Cargando la galería…</p>
+ <button type="button" class="tButton" hidden>Volver a cargar</button>
+</section>
+<script>
+(()=>{
+ const first=document.querySelector('script[defer][src]'),panel=document.getElementById('inicioRed');
+ const button=panel.querySelector('button'),status=panel.querySelector('p');
+ const loaded=()=>document.body.hasAttribute('data-area');
+ let stop=false;
+ function check(){
+  if(loaded()){panel.remove();return}
+  panel.hidden=false;
+  if(stop){button.hidden=false;status.textContent='No se pudo abrir la galería. Comprueba tu conexión.'}
+ }
+ function failed(){stop=true;check()}
+ button.onclick=()=>location.reload();
+ // Solo se repite una descarga fallida. Una conexión lenta no debe ejecutar dos copias.
+ first.addEventListener('error',()=>{
+  const second=document.createElement('script'),url=new URL(first.src);
+  if(url.origin!==location.origin)return failed();
+  url.searchParams.set('reintento','1');
+  second.src=url.href;second.onerror=failed;second.onload=check;
+  document.head.append(second);
+ },{once:true});
+ first.addEventListener('load',check,{once:true});
+ Promise.resolve(window.presentacion).then(()=>{
+  check();
+  if(panel.isConnected){
+   const watch=new MutationObserver(()=>{if(loaded()){watch.disconnect();panel.remove()}});
+   watch.observe(document.body,{attributes:true,attributeFilter:['data-area']});
+   setTimeout(()=>{watch.disconnect();if(panel.isConnected)failed()},9000)
+  }
+ })
+})();
+</script>
 <section id="inspire22" aria-label="Referencias de diseño"></section>
 <div id="intro" hidden></div>
 <div id="filterLine"><div id="filters" role="group" aria-label="Filtrar por categoría"></div><a href="#coleccion/premios" id="awLink" aria-label="Técnicas de sitios premiados"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2a6 6 0 0 0 5 6m9-8h4v2a6 6 0 0 1-5 6m-4 1v6m-5 1h10"/></svg><span>Premiados</span></a><a href="#coleccion/videos" id="reelsLink"></a></div>

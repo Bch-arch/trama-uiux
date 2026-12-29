@@ -58,7 +58,7 @@ const watching=new IntersectionObserver(entries=>{
     players.get(el)?.pause?.();
     if(webFx[el.dataset.art]&&el.shadowRoot&&!resting.has(el)){
      resting.set(el,setTimeout(()=>unmount(el),lightMode?540:940));
-     if(resting.size>(lightMode?3:6))unmount(resting.keys().next().value)
+     if(resting.size>(lightMode?2:4))unmount(resting.keys().next().value)
     }
   }
  }
@@ -138,10 +138,10 @@ function setupGallery(){
   for(const el of onScreen){
    if(!webFx[el.dataset.art]||!el.shadowRoot)continue;
    if(webFx[el.dataset.art].css){el.toggleAttribute('data-eco',lightMode);continue}
-   const t=players.get(el)?.time;players.delete(el);el.shadowRoot.replaceChildren();paint(el);
+   const t=players.get(el)?.time;players.get(el)?.dispose?.();players.delete(el);el.shadowRoot.replaceChildren();paint(el);
    if(t)players.get(el)?.seek?.(t)
   }
-  notice(lightMode?'Modo ligero activo · Menor consumo':'Calidad normal');wake()
+  notice(lightMode?'Modo ligero activo · Menor consumo':'Modo ligero desactivado');wake()
  };
  paused=preferStill.matches||read('pause',false);
  $('#animate').onclick=()=>{toggleAll(!paused);keep('pause',paused)};
@@ -196,7 +196,7 @@ function buildPreview(el,shadow,id){
  if(webFx[id]){
    shadow.innerHTML='<canvas style="width:100%;height:100%;display:block"></canvas>';
    const f=webFx[id],p=createMotion(shadow.querySelector('canvas'),f.draw,colors[id]||f.color,100,true,lightMode);
-   players.set(el,p);p.drawNow();return true
+   players.set(el,p);resizer.observe(el);p.drawNow();return true
  }
  return false
 }

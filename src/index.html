@@ -12,9 +12,9 @@
  const link=document.createElement('link');
  link.rel='preload';link.as='image';link.fetchPriority='high';link.id='tramaSala';
  const ahorro=navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType);
- const modesto=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
- const corto=matchMedia('(max-width: 700px), (max-height: 540px) and (pointer: coarse)').matches;
- link.href=ahorro||corto||modesto&&innerWidth<=1366?'movil16.webp':'archivo16.webp';
+ // La densidad física decide el recurso, incluso en modo ligero.
+ const lado=Math.max(innerWidth,innerHeight)*Math.max(1,window.devicePixelRatio||1);
+ link.href=lado<=900||(ahorro&&lado<=1120)?'movil16.webp':'archivo16.webp';
  document.head.append(link);
 }</script>
 <script>if(!location.hash||location.hash==="#web"){for(const file of (navigator.connection?.saveData?[]:["burger","coleccion12"])){const img=document.createElement("link");img.rel="preload";img.as="image";img.fetchPriority="low";img.href=file+".webp";document.head.append(img)}}</script>

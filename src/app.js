@@ -73,7 +73,7 @@ function promptFor(id){
 const art=(id,cls='')=>`<div class="art ${cls}" data-art="${id}" inert aria-hidden="true"></div>`;
 function sizeArt(el,w,h){
  let stage=el.shadowRoot?.querySelector('.scene');
- if(!stage)return;
+ if(!stage){players.get(el)?.resize?.(w);return}
  const scale=Math.max(w/600,h/360);
  stage.style.transform='translate('+((w-600*scale)/2)+'px,'+((h-360*scale)/2)+'px) scale('+scale+')';
 }

@@ -37,17 +37,28 @@ function createMotion(canvas,draw,color,speed=100,mini=false,lite=false){
  const clamp=(v,l=0,h=1)=>max(l,min(h,v)),fract=v=>v-floor(v),smooth=v=>clamp(v)**2*(3-2*clamp(v)),mix=(a,b,f)=>a+(b-a)*f;
  function rnd(i){let n=Math.imul((i*1153+95819)|0,0x45d9f3b);n=Math.imul(n^n>>>16,0x45d9f3b);return ((n^n>>>16)>>>0)/4294967296}
  const cache={lite};
+ let disposed=false;
  if(draw.artURL){
   const img=new Image();
-  img.onload=()=>{cache.image=img;if(canvas.isConnected)drawNow()};
+  img.onload=()=>{if(disposed)return;cache.image=img;if(canvas.isConnected)drawNow()};
   img.src=draw.artURL
  }
  let t=draw.artURL?1.85:.78,tx=300,ty=180,x=300,y=180,manual=0,hit=0,hold=0,pressed=0,age=10,last=0;
- const narrow=window.innerWidth<680,low=(navigator.hardwareConcurrency||6)<=4;
- const density=window.devicePixelRatio||1;
- const dpi=mini?Math.min(lite?.86:1.36,Math.max(lite?.52:.72,(canvas.clientWidth||400)*Math.min(density,lite?1.36:1.75)/600)):min(narrow||low?1.4:1.8,max(1,density));
+ // Medidas reales de la tarjeta o del inspector. El modo ligero reduce
+ // las partículas y la frecuencia de las vistas secundarias, nunca la densidad.
+ function resize(width){
+  if(!(width>0))return false;
+  const w=min(mini?1440:2560,max(1,round(width*max(1,window.devicePixelRatio||1))));
+  const h=max(1,round(w*.6));
+  if(canvas.width===w&&canvas.height===h&&cache.sized)return false;
+  canvas.width=w;canvas.height=h;
+  c.setTransform(w/600,0,0,h/360,0,0);
+  c.imageSmoothingEnabled=true;
+  c.imageSmoothingQuality='medium';
+  cache.sized=true;return true
+ }
+ resize(canvas.clientWidth||600);
  if(!c.roundRect)c.roundRect=function(x,y,w,h,r){const q=Math.min(Math.abs(w)/2,Math.abs(h)/2,Number(r)||0);this.moveTo(x+q,y);this.arcTo(x+w,y,x+w,y+h,q);this.arcTo(x+w,y+h,x,y+h,q);this.arcTo(x,y+h,x,y,q);this.arcTo(x,y,x+w,y,q);this.closePath()};
- canvas.width=round(600*dpi);canvas.height=round(360*dpi);c.scale(canvas.width/600,canvas.height/360);c.imageSmoothingQuality=mini&&lite?"low":mini?"medium":"high";
  function rect(a,b,w,h,col,r=0){c.fillStyle=col;if(r&&c.roundRect){c.beginPath();c.roundRect(a,b,w,h,r);c.fill()}else c.fillRect(a,b,w,h)}
  function dot(a,b,r,col){if(r<=0)return;c.beginPath();c.arc(a,b,r,0,T);c.fillStyle=col;c.fill()}
  function ring(a,b,r,col,w=1,start=0,end=T){if(r<=0)return;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.arc(a,b,r,start,end);c.stroke()}
@@ -90,13 +101,14 @@ function createMotion(canvas,draw,color,speed=100,mini=false,lite=false){
  }
  function replay(ev){if(ev&&ev.clientX)point(ev);x=tx;y=ty;t=0;age=0;hit++;hold=0;drawNow(0)}
  function scrub(f){t=Math.max(0,f);hold=1.35;drawNow()}
- return {drawNow,replay,point,scrub,seek(v){t=v;drawNow()},get time(){return t},set speed(s){speed=s},set ink(i){color=i},set pressed(i){pressed=i},leave(){manual=0;pressed=0},advance(stamp){const dt=last?clamp((stamp-last)/1000,0,.075):0;last=stamp;drawNow(dt)}};
+ return {drawNow,replay,point,scrub,resize(w){if(resize(w))drawNow()},dispose(){disposed=true;canvas.width=canvas.height=1;cache.image=null},seek(v){t=v;drawNow()},get time(){return t},set speed(s){speed=s},set ink(i){color=i},set pressed(i){pressed=i},leave(){manual=0;pressed=0},advance(stamp){const dt=last?clamp((stamp-last)/1000,0,.075):0;last=stamp;drawNow(dt)}};
 }
 
 
 // El archivo exportado funciona sin bibliotecas ni conexión.
 function runWeb(canvas,effect,color,speed,scrollMode,onState=()=>{}){
  const player=createMotion(canvas,effect,color,speed),pref=matchMedia('(prefers-reduced-motion: reduce)');
+ new ResizeObserver(([entry])=>player.resize(entry.contentRect.width)).observe(canvas);
  let running=!pref.matches,visible=true,raf=0,origin=0,time=0,moved=false;
  const start=()=>{onState(running);cancelAnimationFrame(raf);if(running&&visible)raf=requestAnimationFrame(tick)};
  let previous=0;function tick(now){if(now-previous>=15){player.advance(now);previous=now}raf=requestAnimationFrame(tick)}

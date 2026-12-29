@@ -13,10 +13,10 @@
   if(!visible||document.body.dataset.area!=='web')return;
   const W=scene.clientWidth,H=scene.clientHeight;
   if(!W||!H)return;
-  const d=Math.min(lightMode?1.2:2,devicePixelRatio||1,Math.sqrt(960000/(W*H)));
+  const d=Math.min(devicePixelRatio||1,Math.max(1,Math.sqrt(2000000/(W*H))));
   if(canvas.width===Math.round(W*d)&&canvas.height===Math.round(H*d))return;
   canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);
-  ctx.setTransform(d,0,0,d,0,0);
+  ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
   let seed=18871;
   const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   const delta=()=>rand()+rand()+rand()-1.5;

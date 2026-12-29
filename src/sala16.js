@@ -9,7 +9,8 @@ function camaraTrama({c,t,cache,W=600,H=360,mini=false,u=0,v=0,ink='#ffd5a0',nom
  const I=cache.image,compact=mini||cache.lite;
  const asp=W/H,vertical=1-sm((asp-.54)/.7);
  const unit=max(W/1672,H/(941+460*vertical)),S=W/unit,R=H/unit;
- const ax=I?(I.naturalWidth||I.width)/1672:1,ay=I?(I.naturalHeight||I.height)/3002:1;
+ const height=I&&(I.naturalHeight||I.height),hd=height===3344;
+ const ax=I?(I.naturalWidth||I.width)/1672:1,ay=I?height/(hd?3344:3002):1;
  const box=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
  const band=(x,y,w,h,stops,v=false)=>{
   const g=c.createLinearGradient(x,y,x+(v?0:w),y+(v?h:0));
@@ -56,7 +57,7 @@ function camaraTrama({c,t,cache,W=600,H=360,mini=false,u=0,v=0,ink='#ffd5a0',nom
  const titleScale=ease(3.55,4.58),flap=ease(5.04,5.65);
  const shade=1-ease(3.1,4.14);
  function vignette(power){
-  if(power<=0)return;
+  if(cache.vignetteCSS||power<=0)return;
   c.save();c.scale(S*.71,R*.71);const g=c.createRadialGradient(0,0,.26,0,0,1.04);
   g.addColorStop(0,'#00000000');g.addColorStop(.59,'#00000032');g.addColorStop(1,'#000106e6');
   c.globalAlpha*=power;box(-1,-1,2,2,g);c.restore()
@@ -172,8 +173,56 @@ function camaraTrama({c,t,cache,W=600,H=360,mini=false,u=0,v=0,ink='#ffd5a0',nom
  // Los canales utilizan fotogramas de quince ejemplos del catálogo. La
  // alternancia es independiente de su reproducción en la galería.
  const channels=[0,3,1,2,4,5,6,12,8,13,10,9,14,11,7];
+ // El canal central se ve de cerca. Proyecta las fotos del carrusel
+ // sobre caras contiguas y compone sus títulos en la propia pantalla.
+ function cylinder(x,y,w,h){
+  c.save();crop(x,y,w,h);c.translate(x,y);c.scale(w/600,h/360);
+  box(0,0,600,360,'#111315');
+  const spin=ease(1.17,2.21),angle=PI/3;
+  const m=c.getTransform(),snap=v=>(Math.round(v*m.a+m.e)-m.e)/m.a;
+  for(let j=-1;j<3;j++){
+   const a=angle*(j-spin),ca=cos(a),sa=sin(a);
+   if(ca<.309)continue;
+   const X=320*sa,Z=320*ca-320;
+   const n=(j+3)%3;
+   // En una cara frontal basta una sola muestra de la fotografía original.
+   const pieces=abs(sa)<.012?1:Math.max(8,Math.round((mini?14:34)*ca));
+   let r=640/(640-Z-177*sa),left=300+(X-177*ca)*r;
+   for(let i=1;i<=pieces;i++){
+    const pos=354*i/pieces-177;
+    const rr=640/(640-Z+pos*sa),right=300+(X+pos*ca)*rr;
+    const dh=112*(r+rr),a0=snap(left),a1=snap(right);
+    if(right>0&&left<600&&a1>a0)
+     patch(n*512+4+504*(i-1)/pieces,3014,504/pieces,316,a0,183-dh*.5,a1-a0,dh);
+    r=rr;left=right
+   }
+  }
+  c.textAlign='left';c.textBaseline='middle';c.fillStyle='#f7f7f5';
+  c.font='600 23px Inter, Arial, sans-serif';c.fillText('Archivo visual',22,31);
+  c.textAlign='right';c.font='500 15px monospace';c.fillText('ESTUDIO   /   06',576,31);
+  c.textAlign='center';c.font='500 16px monospace';
+  for(let k=0;k<6;k++){
+   c.fillStyle=k===Math.round(spin)?'#d1f59c':'#a7a8aa';
+   c.fillText('0'+(k+1),175+k*50,332)
+  }
+  c.restore()
+ }
+ function campaign(x,y,w,h){
+  c.save();crop(x,y,w,h);c.translate(x,y);c.scale(w/600,h/360);
+  const scroll=ease(1.73,2.71)*600;
+  for(let k=0;k<2;k++)patch(1337,2603+k*200,334,198,k*600-scroll,0,601,360);
+  c.textBaseline='alphabetic';c.textAlign='left';c.fillStyle='#f2f4ff';
+  c.font='600 23px Inter, Arial, sans-serif';c.fillText('AZUL®',21,38);
+  c.textAlign='right';c.font='500 15px monospace';c.fillText('SPORT  /  STUDIO',579,36);
+  c.textAlign='left';c.font='700 99px Inter, Arial, sans-serif';c.fillStyle='#eff66f';
+  c.fillText('Element.',17,331);c.restore()
+ }
  function feed(i,x,y,w,h){
   const n=channels[i],sx=n%5*200+1,sy=1883+floor(n/5)*120;
+  if(hd&&(n===12||n===1)){
+   if(n===12)cylinder(x,y,w,h);else campaign(x,y,w,h);
+   return
+  }
   const time=n===12?t-.72:n===6?t-1.24:n===1?t-1.62:n===8?t-1.97:t-.89-((i*7+1)%13)*.121;
   const p=ease(.06,n===12?1.6:1.14,time),z=1+.031*(1+sin(t*1.89+n*.8));
   const ox=(w*z-w)*(.5+.42*sin(n+t)),oy=(h*z-h)*(.5+.4*cos(n+t*.7));
@@ -317,7 +366,13 @@ function camaraTrama({c,t,cache,W=600,H=360,mini=false,u=0,v=0,ink='#ffd5a0',nom
    if(opened>0&&(zoom*380+abs(centreY)<R/2+15||zoom*827<S/2+20||zoom*550+centreY<R/2+1))corridor();
    else box(-S/2,-R/2,S,R,black);
    if(t>.32){
-    studio();operator()
+    // No rasterizar la pared que todavía ocultan las hojas de la puerta.
+    if(opened<1&&D>1395){
+     const sc=F/(D-1394)*(1-.16*vertical),gap=384*opened*sc+1;
+     const sx=10-22*ease(0,1.15),sy=-6-17*ease(.2,1.12);
+     c.save();crop(sx-gap,sy-345*sc-1,gap*2,687*sc+2);
+     studio();operator();c.restore()
+    }else{studio();operator()}
    }
    doorway();vignette(shade*.89)
   }else box(-S/2-1,-R/2-1,S+2,R+2,black);

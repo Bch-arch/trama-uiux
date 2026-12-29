@@ -11,6 +11,7 @@ function aperturaTrama(imagen,nombre='Trama.'){
  #aperturaTrama,#aperturaTrama::backdrop{background:transparent!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
  html.intro13 #aperturaTrama{background:#030405!important}
  #aperturaTrama{display:block;position:fixed;inset:0;height:100%;height:100dvh;width:100%;margin:0;padding:0;overflow:hidden;border:0;outline:0;max-width:none;max-height:none;border-radius:0;touch-action:none;z-index:2147483647;box-shadow:none;transform:none}
+ #aperturaTrama:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--sombra,0);background:radial-gradient(ellipse 73.84% 73.84% at center,transparent 25%,#00000032 69.25%,#000106e6 100%)}
  #aperturaTrama canvas{display:block;width:100%;height:100%;pointer-events:none}`;
  pantalla.setAttribute('aria-label',nombre+' Sala de control');pantalla.id='aperturaTrama';pantalla.append(canvas);
  document.head.append(safe);root.classList.add('intro13');root.style.overflow='hidden';
@@ -19,23 +20,23 @@ function aperturaTrama(imagen,nombre='Trama.'){
  const foto=new Image(),quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const mobile=matchMedia('(max-width: 700px), (max-height: 540px) and (pointer: coarse)').matches;
  const low=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||!!navigator.connection?.saveData;
- const cache={lite:mobile||low};
- // El presupuesto es de píxeles físicos. No se escala el trabajo con el DPR al cuadrado.
- const base=mobile?(low?420000:680000):(low?880000:1560000);
- let tick=0,closed=false,start=null,finish,W,H,timeout,opened=false,limit=base;
- let slow=0,previous=0,adjustments=0,sizeJob=0,lastDraw=-1;
+ // La viñeta se compone en una capa estática. El dibujo conserva los píxeles del panel.
+ const cache={lite:mobile||low,vignetteCSS:true};
+ let tick=0,closed=false,start=null,finish,W,H,timeout,opened=false;
+ let slow=0,previous=0,sizeJob=0,lastDraw=-1,shadow=-1;
  const ready=new Promise(ok=>finish=ok);
  function end(){
   if(closed)return;
   closed=true;cancelAnimationFrame(tick);cancelAnimationFrame(sizeJob);clearTimeout(timeout);removeEventListener('resize',resize);
   foto.onload=foto.onerror=null;
   root.style.overflow=original;root.classList.remove('intro13');
-  pantalla.close?.();pantalla.remove();safe.remove();cache.image=null;canvas.width=1;
+  pantalla.close?.();pantalla.remove();safe.remove();cache.image=null;canvas.width=canvas.height=1;
   root.classList.add('siteVisible13');finish()
  }
  function size(){
   W=Math.max(1,pantalla.clientWidth||innerWidth);H=Math.max(1,pantalla.clientHeight||innerHeight);
-  const d=Math.min(devicePixelRatio||1,low?1.25:2,Math.sqrt(limit/(W*H)));
+  // Retina 3× también en teléfonos modestos. Protección para monitores ultragrandes.
+  const d=Math.min(Math.max(1,window.devicePixelRatio||1),Math.max(1,Math.sqrt(4194304/(W*H))),4096/Math.max(W,H));
   const w=Math.max(1,Math.round(W*d)),h=Math.max(1,Math.round(H*d));
   if(canvas.width!==w)canvas.width=w;
   if(canvas.height!==h)canvas.height=h;
@@ -43,6 +44,9 @@ function aperturaTrama(imagen,nombre='Trama.'){
  }
  function paint(t){
   lastDraw=t;
+  const fade=Math.max(0,Math.min(1,(t-3.1)/1.04));
+  const alpha=cache.image ? 0.89*(1-fade*fade*(3-2*fade)) : 0;
+  if(alpha!==shadow){pantalla.style.setProperty('--sombra',String(alpha));shadow=alpha}
   if(t>=4.71&&!opened){root.classList.remove('intro13');opened=true}
   try{camaraTrama({c,cache,W,H,t,nombre,entrada:true})}catch(e){end()}
  }
@@ -62,12 +66,9 @@ function aperturaTrama(imagen,nombre='Trama.'){
   // Conservar la duración aunque bajen los cuadros. Una pausa aislada no dispara el ahorro.
   const delta=previous?stamp-previous:0;
   previous=stamp;
-  if(adjustments<2&&elapsed<3.75&&delta>0&&delta<180){
+  if(elapsed<3.75&&delta>0&&delta<180){
    slow=Math.max(0,slow+(delta>30?2:-1));
-   if(slow>=12){
-    adjustments++;slow=0;limit=base*(adjustments===1?.72:.52);
-    cache.lite=true;size()
-   }
+   if(slow>=12)cache.lite=true
   }
   // El título entre 4,58 y 4,81 s no cambia. En paneles de 90 Hz o más
   // evitamos dibujar dos veces la misma posición de cámara a intervalos mínimos.
@@ -86,7 +87,7 @@ function aperturaTrama(imagen,nombre='Trama.'){
   if(quiet)paint(3.09);else tick=requestAnimationFrame(draw)
  };
  foto.onerror=end;foto.fetchPriority='high';foto.decoding='async';
- foto.src=imagen||(mobile?'movil16.webp':'archivo16.webp');
+ foto.src=imagen||'archivo16.webp';
  document.fonts?.load('700 60px Inter').then(()=>{if(quiet&&!closed&&cache.image)paint(3.09)}).catch(()=>{});
  return ready
 }

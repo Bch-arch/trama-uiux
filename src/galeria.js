@@ -3,11 +3,12 @@ const front='nucleus depthPass letterscape mapWorld inSpring astroRings silk dep
 const debuts=siteIds.filter(k=>k.endsWith('Autor'));
 const spotlight='papelRoto vueloPanel marcaTrazo cromoPortada dadosTres tornoBarro zorroGuia aletasTexto ridgePrint vidriera pieSello muroVertical movilGiro rostroBot huecoFotos vivo cambioFoco tendedero hilosLuz imanes giroBanco biblio filamento galPeonza retrato clima puntosPuente focosWeb viniloWeb ingredientes mapaTermico avatares galope galSqueeze liquida ondaFoto nieve3D arcos mapaMosaico disparo embudoGraf capitulosWeb reservarWeb historiaWeb flujoWeb conexionWeb estadoWeb cajaArchivo metalLab ticket consolaAgente pistaRecorte retener'.split(' ');
 const owns=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-const stars9='ingredientes ancla12 cristalRutas amplia12 shopAmbar prado9 rueda12 carga9 capas12 fugaClub indice12 forno9 sala16 universo13 tintaTipo burbujas altitudAutor texto12 menuUmbral9 ingredientes carga9 prado9 cristalRutas shopAmbar rally9 forno9 manos9 fugaClub abismo9 islaViaje9 retina9 wipePixel cueva9 helicoide9 cristalHogar altitudAutor carmesi9 aeroLab ritual9 folioLab broteRive tension9 depthPass menuUmbral9 pixelOrden origami9 depthGlass galCover lila9 inMask marco9 inSteps parallaxWell9 dataArea lenteDescubre9 irisLab papelRoto giroBanco satelitePanal9'.split(' ');
-const webIds=[...new Set([...stars9,...siteIds,...spotlight,...scoutOrder,'espejoAutor','umbralAutor',...blockIds,...front,...Object.keys(webFx)])].filter(id=>owns(webFx,id));
+const stars9='ingredientes ancla12 cristalRutas amplia12 escala22 shopAmbar prado9 rueda12 carga9 capas12 fugaClub indice12 forno9 sala16 microchipTaller22 cotaFria22 bitacora22 universo13 tintaTipo burbujas altitudAutor texto12 menuUmbral9 ingredientes carga9 prado9 cristalRutas shopAmbar rally9 forno9 manos9 fugaClub abismo9 islaViaje9 retina9 wipePixel cueva9 helicoide9 cristalHogar altitudAutor carmesi9 aeroLab ritual9 folioLab broteRive tension9 depthPass menuUmbral9 pixelOrden origami9 depthGlass galCover lila9 inMask marco9 inSteps parallaxWell9 dataArea lenteDescubre9 irisLab papelRoto giroBanco satelitePanal9'.split(' ');
+const webNew22=Object.keys(webFx).filter(id=>id.endsWith('22'));
+const webIds=[...new Set([...stars9,...webNew22,...siteIds,...spotlight,...scoutOrder,'espejoAutor','umbralAutor',...blockIds,...front,...Object.keys(webFx)])].filter(id=>owns(webFx,id));
 order.unshift(...webIds);
 studioCollections();
-const freshIds=webIds.filter(id=>id==='sala16'||id.endsWith('12')||id.endsWith('9')||id.startsWith('cristal')||siteIds.slice(0,12).includes(id)||methods[id].category.startsWith('lab')&&id!=='galSqueeze');
+const freshIds=webIds.filter(id=>id==='sala16'||id.endsWith('22')||id.endsWith('12')||id.endsWith('9')||id.startsWith('cristal')||siteIds.slice(0,12).includes(id)||methods[id].category.startsWith('lab')&&id!=='galSqueeze');
 recent.unshift(...freshIds);
 collections.elegidos=['Selección web','Seis formas de dar movimiento a un sitio. Prueba los gestos y abre el código para adaptar cada una.', 'ancla12 amplia12 rueda12 capas12 indice12 texto12'.split(' ')];
 collections.novedades=['Novedades','Nuevas portadas, efectos para fotos y controles animados.',freshIds];
@@ -205,14 +206,14 @@ function enhancePreview(el,shadow,id){
  const anim=previewGeneral(id,shadow,el);players.set(el,anim);if(paused)anim.pause()
 }
 function galleryCard(id,stats){
- const m=methods[id],label='Copiar '+target(id)+' · '+m.title,tag=state.collection==='premios'?'Ref. · '+awardList[id].name:['videos','scout'].includes(state.collection)?reelCredits[id]||'Charles Liu':stats&&demand[id]?num(demand[id][0])+' búsquedas/mes':guide(id)?'Plantilla':webFx[id]?webPlayTitle(id):'Código';
+ const m=methods[id],label='Copiar '+target(id)+' · '+m.title,tag=state.page==='inspiracion'?credit22(id):state.collection==='premios'?'Ref. · '+awardList[id].name:['videos','scout'].includes(state.collection)?reelCredits[id]||'Charles Liu':stats&&demand[id]?num(demand[id][0])+' búsquedas/mes':guide(id)?'Plantilla':webFx[id]?webPlayTitle(id):'Código';
  const inspect='Inspeccionar · '+m.title;
  return `<article class="card" data-item="${id}"><div class="player">${art(id)}
  <button class="playSurface" data-play="${id}" aria-label="Reproducir · ${m.title}" title="Reproducir aquí"><span class="replay">${icon('reset',16)}</span></button>
  <button data-live aria-label="Terminar prueba" title="Terminar prueba" hidden>${icon('close',16)}<span>En vivo</span></button>
  <button class="enlarge" data-expand="${id}" aria-label="Ampliar · ${m.title}" title="Ampliar">${icon('expand',18)}</button>
  </div><div class="cardInfo"><div><h2><button class="playTitle" data-repeat="${id}">${m.title}</button></h2>
- <div class="meta" title="${broadLabel(id)}">${webFx[id]?.story||['videos','scout','premios'].includes(state.collection)?'':broadLabel(id)+'<i></i>'}<span data-kind>${tag}</span></div><p class="cardDesc">${m.goal}</p></div>
+ <div class="meta" title="${broadLabel(id)}">${state.page==='inspiracion'||webFx[id]?.story||['videos','scout','premios'].includes(state.collection)?'':broadLabel(id)+'<i></i>'}<span data-kind>${tag}</span></div><p class="cardDesc">${m.goal}</p></div>
  <div class="cardButtons"><a class="inspect" href="#metodo/${id}" aria-label="${inspect}" title="${inspect}"><span>Inspeccionar</span></a><button class="code9" data-code-view="${id}" aria-label="Ver ${target(id)} · ${m.title}" title="Ver ${target(id)}">${icon(guide(id)?'pen':'code',18)}</button><button class="action copy" title="${label}" aria-label="${label}" data-copy="${id}">${icon('copy')}</button>${saveBtn(id)}</div></div></article>`
 }
 let reportStatus=null;

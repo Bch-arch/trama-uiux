@@ -39,7 +39,7 @@ function animationPrompt(id,value,accent){
    'Referencia — '+linkFor(id)
   ].join('\n\n')
  }
- const kind=story?(m.category==='site'?'el inicio de un sitio de ':'una sección web de '):'un componente de ';
+ const kind=id.endsWith('22')&&m.category==='site'?'la portada interactiva de un sitio de ':story?(m.category==='site'?'el inicio de un sitio de ':'una sección web de '):'un componente de ';
  const input=scenes[id].range.split('|'),speed=Number(value)||100;
  const brief=['Diseña y programa '+kind+desc+' para [mi marca]. Usa «'+m.title+'» de Trama como referencia visual. Adapta las imágenes y el texto a [mi contenido]. Conserva la familia tipográfica, los tamaños, el interlineado y los pesos de mi sitio. Limita los estilos del efecto a su contenedor.'];
  if(story){
@@ -52,5 +52,6 @@ function animationPrompt(id,value,accent){
  }else if(input.length>2)brief.push('Ajuste de la demostración — '+input[0]+' '+value+input[4]+'.');
  brief.push('Scroll suave y rendimiento\nRegistra ScrollTrigger. En escritorio sincroniza Lenis con gsap.ticker y ScrollTrigger.update. Si mi web ya usa Lenis o ScrollSmoother, reutiliza esa instancia y evita duplicar los bucles de animación. En iOS y pantallas táctiles conserva el desplazamiento nativo. '+(story&&storyAction[id]?'Anima la entrada de la sección con ScrollTrigger al llegar al 80 % de la ventana. El usuario controla los cambios internos.':!story?'Usa ScrollTrigger para activar la escena cuando sea visible y pausarla fuera de pantalla.':'')+' Prioriza transform y opacity. Con gsap.matchMedia adapta los tiempos al móvil. Con prefers-reduced-motion muestra todo el contenido sin animación y sin fijar la sección.');
  brief.push('Entrega HTML semántico, CSS responsive y JavaScript funcional con las importaciones exactas. Mantén navegación por teclado, foco visible y una alternativa legible si falla JavaScript. Limpia listeners, timelines y triggers al desmontar. Incluye instrucciones breves para integrarlo en mi sitio.\n\nReferencia — '+linkFor(id));
+ if(id.endsWith('22')&&sources[m.ref])brief.push('Inspiración visual · '+sources[m.ref].join(' · ')+'. Crea una implementación propia con contenido y recursos autorizados.');
  return brief.join('\n\n')
 }

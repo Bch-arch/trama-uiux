@@ -73,9 +73,21 @@ function runCSS(stage,speed,onState){
  new ResizeObserver(scale).observe(stage.parentElement);scale();
  new IntersectionObserver(a=>r.setVisible(a[0].isIntersecting)).observe(stage);
  const piece=stage.querySelector('.piece');
+ const readout=piece?.querySelector('[data-readout]'),initialText=readout?.textContent;
+ const values=Array.from(piece?.querySelectorAll('[data-values]')||[],el=>[el,el.textContent,el.dataset.values.split('|')]);
+ const defaults=Array.from(piece?.querySelectorAll('[aria-pressed]')||[],el=>[el,el.getAttribute('aria-pressed')]);
+ function restore(){
+  if(!piece)return;
+  delete piece.dataset.active;delete piece.dataset.favorite;piece.style.removeProperty('--index');
+  for(const b of piece.querySelectorAll('[data-choice],[data-flip]'))b.removeAttribute('aria-pressed');
+  for(const [el,initial] of defaults)el.setAttribute('aria-pressed',initial);
+  for(const [el,initial] of values)el.textContent=initial;
+  if(readout)readout.textContent=initialText
+ }
  let holdTimer;
  const choice=k=>{
   piece.dataset.active=k;
+  for(const [el,initial,choices] of values)el.textContent=choices[k]??initial;
   if(Number.isFinite(+k))piece.style.setProperty('--index',k);
   for(const b of piece.querySelectorAll('[data-choice]'))b.setAttribute('aria-pressed',String(b.dataset.choice===k))
  };
@@ -126,12 +138,14 @@ function runCSS(stage,speed,onState){
   if(swiped){swiped=false;return}
   const b=e.target.closest('button');
   if(!b){
-   if(piece){delete piece.dataset.active;for(const n of piece.querySelectorAll('[aria-pressed]'))n.removeAttribute('aria-pressed');const read=piece.querySelector('[data-readout]');if(read)read.textContent='Equipo'}
    r.reset();return
   }
   if(b.hasAttribute('data-choice')){
    choice(b.dataset.choice);
    const read=piece.querySelector('[data-readout]');if(read&&b.dataset.name)read.textContent=b.dataset.name;
+  }else if(b.hasAttribute('data-favorite')){
+   const liked=b.getAttribute('aria-pressed')!=='true';
+   b.setAttribute('aria-pressed',String(liked));piece.dataset.favorite=String(liked)
   }else if(b.hasAttribute('data-flip')){const showing=piece.dataset.active==='1'||(!piece.hasAttribute('data-active')&&((b.matches('.playbill')&&b.getBoundingClientRect().width&&parseFloat(getComputedStyle(b).clipPath.split('(')[1])<36)||(b.matches('.flavors')&&parseFloat(getComputedStyle(b.querySelector('.lime')).maskSize)>150)));choice(showing?'0':'1');b.setAttribute('aria-pressed',String(piece.dataset.active==='1'))}
  };
  const slider=piece?.querySelector('[data-slide]');
@@ -155,7 +169,7 @@ function runCSS(stage,speed,onState){
   hold.onkeydown=e=>{if(!e.repeat&&(e.key===' '||e.key==='Enter'))begin()};hold.onkeyup=cancel;
  }
  stage.onkeydown=e=>{if(e.target!==stage)return;if(e.key==='Enter')r.reset();else if(e.key===' '){e.preventDefault();r.play(!r.running)}};
- const reset=r.reset;r.reset=()=>{if(piece){delete piece.dataset.active;piece.style.removeProperty('--index');for(const b of piece.querySelectorAll('[data-choice],[data-flip]'))b.removeAttribute('aria-pressed')}reset()};
+ const reset=r.reset;r.reset=()=>{restore();reset()};
  q.onchange=()=>r.play(!q.matches);return r
 }
 function cssDocument(id,speed,color,embedded){

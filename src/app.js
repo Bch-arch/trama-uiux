@@ -115,6 +115,7 @@ function collCard([key,[name,desc,ids]]){
  return `<article class="card"><div class="mosaic">${ids.slice(0,3).map(id=>art(id)).join('')}</div><div class="cardInfo"><div><h2><a href="#coleccion/${key}">${name}</a></h2><p class="meta">${desc}</p></div><span class="qty">${ids.length}</span></div></article>`;
 }
 function scopeList(){
+ if(state.page==='inspiracion')return list22();
  if(state.page==='guardados')return [...saved].reverse();
  if(state.collection==='premios'&&awardMode)return collections.premios[2].filter(id=>awardList[id].kind===awardMode);
  if(state.collection)return collections[state.collection][2];
@@ -141,7 +142,7 @@ function render(){
  document.body.dataset.area=state.page;
  $('#lessons').hidden=true;$('#lessons').replaceChildren();
  const isCollections=state.page==='colecciones'&&!state.collection, group=collections[state.collection],stats=state.collection==='buscados'||state.sort==='pop';
- const heading=group?.[0]||(isCollections?'Colecciones':state.page==='guardados'?'Guardados':state.page==='web'?'Animaciones web':'Métodos de UI/UX');
+ const heading=state.page==='inspiracion'?'Inspiración':group?.[0]||(isCollections?'Colecciones':state.page==='guardados'?'Guardados':state.page==='web'?'Animaciones web':'Métodos de UI/UX');
  $('#title').textContent=heading;document.title=heading+' · Trama';
  $$('.menu a,.quick a').forEach(a=>{const active=a.hash==='#'+state.page;if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('#backrow').hidden=!group;$('#current').textContent=heading;
@@ -149,14 +150,16 @@ function render(){
  const emptySaved=state.page==='guardados'&&!saved.size;
  $('#actions').hidden=$('#filterLine').hidden=filters.hidden=isCollections||emptySaved;
  $('#filterLine').hidden=filters.hidden=!['web','general'].includes(state.page);
- const noFilters=isCollections||emptySaved;
+ const noFilters=isCollections||emptySaved||state.page==='inspiracion';
+ if(state.page==='inspiracion')inspire22();
  const intro=stats&&!isCollections&&!emptySaved?trendNote+' '+ref('trend'):group?group[1]+(group[3]?ref(group[3]):''):state.page==='guardados'&&!emptySaved?'Tus métodos se guardan en este navegador.':isCollections?'Explora los métodos según lo que quieres conseguir.':'';
  $('#intro').hidden=!intro;$('#intro').innerHTML=intro+relatedBar(state.collection);
  const total=state.page==='web'&&state.cat!=='all'&&owns(broadGroups,state.cat)&&!state.query;
  $('#count').textContent=isCollections?Object.keys(collections).length:total?list.length+' / '+webIds.length:state.page==='web'&&!state.query?list.length+' ejemplos':list.length;
  $('#count').title=total?list.length+' en '+broadGroups[state.cat].toLowerCase()+' de '+webIds.length+' animaciones web':'';
  const labels={...sorts};
- q.placeholder=state.page==='web'?'Buscar en toda la web…':'Buscar métodos...';
+ q.placeholder=state.page==='inspiracion'?'Buscar en la selección…':state.page==='web'?'Buscar en toda la web…':'Buscar métodos...';
+ if(state.page==='inspiracion'){delete labels.code;delete labels.new;delete labels.templates}
  if(state.page==='web'){delete labels.code;delete labels.new}
  if(state.collection==='buscados')delete labels.pop;
  if(state.collection==='novedades'){delete labels.new;labels.featured='Orden sugerido'}
@@ -297,7 +300,8 @@ function openDetail(id){
  <div class="dialogGrid"><div class="play"><div class="tabs" role="group" aria-label="Contenido"></div><div id="output"></div></div><section class="notes">
  <span class="tag motionNote">${story?stylesByName[chosenMotion(id)]:categories[m.category]}</span><p class="lead">${story?storyLead(id):m.goal}</p><h3>Cómo aplicarlo</h3><ol>${steps9(id).map(s=>'<li>'+html(s)+'</li>').join('')}</ol>
  ${id==='sala16'?'<a href="Trama-apertura.html" download="Trama-apertura.html" class="tButton" id="introHTML">'+icon('download',17)+' Descargar entrada de Trama</a>':''}
- <details class="more9"><summary>Ejemplo y referencias</summary>${story?storyInfo(id):'<h3>Ejemplo práctico</h3><p>'+m.example+'</p>'}${sourceFor(id,m.ref)}${awardInfo(id)}
+ ${id.endsWith('22')?'<div class="credit22">Inspirado en '+sourceFor(id,m.ref)+'</div>':''}
+ <details class="more9"><summary>Ejemplo y referencias</summary>${story?storyInfo(id):'<h3>Ejemplo práctico</h3><p>'+m.example+'</p>'}${id.endsWith('22')?'':sourceFor(id,m.ref)}${awardInfo(id)}
  <div class="creditBar"><button id="share">${icon('link',16)} Copiar enlace</button><button id="credit">${icon('copy',16)} Copiar crédito</button></div>
  ${stat?'<div class="popNote">La consulta «'+stat[1]+'» registra unas '+num(stat[0])+' búsquedas mensuales a nivel mundial según <a class="under" href="'+sources.trend[1]+'" target="_blank" rel="noopener noreferrer">The SEO Labs</a>.</div>':''}
  </details></section></div>`;
@@ -378,6 +382,18 @@ function route(){
  const closeOnly=detail.open;
  if(closeOnly){
   if($('.art',detail))resizer.unobserve($('.art',detail));detail.close();document.body.append(messageEl);$('#output').replaceChildren();detail.replaceChildren();current='';
+ }
+ if(page==='inspiracion'){
+  if(closeOnly&&state.page==='inspiracion'&&state.source===key){document.title='Inspiración · Trama';return}
+  const where=location.hash;
+  acquireChunk('inspiracion').then(()=>{
+   if(location.hash!==where)return;
+   state.page='inspiracion';state.source=key;state.collection='';resetFilters();searchOpen(false);
+   render();window.scrollTo(0,0)
+  },()=>{
+   if(location.hash!==where)return;
+   history.replaceState(null,'','#web');route();notice('Vuelve a abrir Inspiración cuando tengas conexión.')
+  });return;
  }
  if(page==='panel'){
   if(closeOnly&&state.page==='panel'&&$('#lessons .lamina')){document.title='Panel de diseño · Trama';return}

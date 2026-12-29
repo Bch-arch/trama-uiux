@@ -85,18 +85,49 @@ function verify({strict=false}={}){
   // La primera descarga escoge una sola textura. Probar también equipos modestos
   // y conexiones limitadas con una pantalla de escritorio.
   const preload=index.match(/<script>([\s\S]*?)<\/script>/)[1];
-  for(const [width,cores,ram,connection,expected] of [
-    [390,8,8,{},'movil16.webp'],[1366,2,8,{},'movil16.webp'],
-    [1280,8,4,{},'movil16.webp'],[1920,8,8,{saveData:true},'movil16.webp'],
-    [1440,8,8,{effectiveType:'2g'},'movil16.webp'],[1440,8,8,{},'archivo16.webp']
+  for(const [width,height,dpr,connection,expected] of [
+    [390,844,3,{},'archivo16.webp'],[844,390,3,{},'archivo16.webp'],
+    [375,667,2,{},'archivo16.webp'],[1366,768,1,{},'archivo16.webp'],
+    [390,844,3,{saveData:true},'archivo16.webp'],[360,640,1,{},'movil16.webp'],
+    [1024,600,1,{effectiveType:'2g'},'movil16.webp'],[1440,900,2,{},'archivo16.webp']
   ]){
     const images=[];
     vm.runInNewContext(preload,{
       document:{createElement:()=>({}),head:{append:link=>images.push(link.href)}},
-      innerWidth:width,matchMedia:()=>({matches:width<=700}),
-      navigator:{hardwareConcurrency:cores,deviceMemory:ram,connection}
+      innerWidth:width,innerHeight:height,window:{devicePixelRatio:dpr},
+      navigator:{hardwareConcurrency:2,deviceMemory:2,connection}
     });
-    assert.deepEqual(images,[expected],'Revisar precarga a '+width+' px');
+    assert.deepEqual(images,[expected],'Revisar precarga a '+width+' px y '+dpr+'×');
+  }
+  // El rendimiento del equipo nunca debe disminuir la resolución de la vista.
+  const motor=read('src/motor.js');
+  for(const mini of [true,false])for(const lite of [true,false]){
+    const ctx={setTransform(){},save(){},restore(){},fillRect(){}};
+    const canvas={clientWidth:360,getContext:()=>ctx};
+    const create=vm.runInNewContext(motor.slice(motor.indexOf('function createMotion('),motor.indexOf('function runWeb('))+';createMotion',{window:{devicePixelRatio:3}});
+    const p=create(canvas,()=>{},'#fff',100,mini,lite);
+    assert.equal(canvas.width,1080);assert.equal(canvas.height,648);
+    p.resize(400);assert.equal(canvas.width,1200);assert.equal(canvas.height,720);
+    p.dispose();assert.equal(canvas.width,1);
+  }
+  // Un teléfono en modo ligero, incluso con cuadros de 45 ms, conserva 3×.
+  {
+    let frame,img;
+    const canvas={getContext:()=>({setTransform(){}})};
+    const root={style:{},classList:{add(){},remove(){}}};
+    const dialog={style:{setProperty(){}},setAttribute(){},showModal(){},append(){},remove(){},clientWidth:390,clientHeight:844};
+    const test={
+      document:{documentElement:root,createElement:n=>n==='canvas'?canvas:n==='dialog'?dialog:{remove(){}},head:{append(){}},body:{prepend(){}}},
+      window:{devicePixelRatio:3},navigator:{hardwareConcurrency:2,deviceMemory:2},
+      matchMedia:q=>({matches:!q.includes('reduced-motion')}),Image:class{constructor(){img=this}},
+      requestAnimationFrame:f=>{frame=f;return 1},cancelAnimationFrame(){},setTimeout(){},clearTimeout(){},
+      addEventListener(){},removeEventListener(){},camaraTrama(){}
+    };
+    vm.runInNewContext(read('src/apertura11.js')+';aperturaTrama("archivo16.webp")',test);
+    img.onload();
+    for(let ms=0;ms<3700;ms+=45)frame(ms);
+    assert.equal(canvas.width,1170);assert.equal(canvas.height,2532);
+    frame(5800);assert.equal(canvas.width,1);assert(!root.style.overflow);
   }
   const scripts=files.filter(p=>/^dist\/.*\.js$/.test(p));
   const main=scripts.find(p=>p.startsWith('dist/trama.'));

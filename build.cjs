@@ -5,7 +5,7 @@ const js=f=>read(f+'.js')+'\n',base=js('visual').split('const demoBase=')[0],vis
 const packs9=['focos9','cristal9','patrones9','portadas9'];
 const source=['web1','web2','web3','web4','web5','web6','web7','web8','temas','tacto','taller','paseo','esculturas','impresion','opticas','kinetic9','ingenios9','manos9'];
 const root=js('catalogo')+js('referencias')+js('scout')+js('fuentes9')+base+js('motor')+js('movimiento')+js('gestos')+js('sitios')+js('vitrina')+js('muestras')+js('mas')+js('indicadores9')+js('series')+js('portales')+js('autor')+js('interacciones')+packs9.map(js).join(';\n')+js('relatos9')+js('rutas9');
-const talleres=js('taller12')+js('curados12')+js('universo13')+js('galaxia13')+js('casos13');
+const talleres=js('taller12')+js('curados12')+js('universo13')+js('galaxia13')+js('casos13')+js('sala16')+js('turno16');
 const generalFiles=['ux','estudio','paleta','secuencias','formularios11','interfaces12','general13'].filter(k=>fs.existsSync('src/'+k+'.js'));
 const full=vm.runInNewContext(root+source.map(js).join('\n')+talleres+'\n;({categories,order,webFx,methods,recent,demand,popular,collections,sources,scenes})');
 const {categories,order,webFx,methods,recent,demand,popular,collections,sources,scenes}=full;
@@ -58,7 +58,7 @@ for(const [id,d] of Object.entries(webFx)){
  assert.equal(typeof d.draw,'function',id);
  const m=methods[id],name=d.pack||m.category;
  lite[id]={color:d.color,chunk:name};
- (grouped[inline.includes(id)?'first':name]??=[]).push('FX('+json([id,m.category,m.title,d.color,m.terms,m.goal,m.steps.join('~'),m.example]).slice(1,-1)+','+d.draw.toString()+');'+(d.asset?'webFx.'+id+'.draw.artURL=webFx.'+id+'.asset='+json(d.asset)+';':''));
+ (grouped[inline.includes(id)?'first':name]??=[]).push('FX('+json([id,m.category,m.title,d.color,m.terms,m.goal,m.steps.join('~'),m.example]).slice(1,-1)+','+d.draw.toString()+');'+(d.asset?'webFx.'+id+'.draw.artURL=webFx.'+id+'.asset='+(id==='sala16'?'(document.getElementById("tramaSala")?.getAttribute("href")||"archivo16.webp")':json(d.asset))+';':''));
 }
 const chunk=(name,str)=>{
  new vm.Script(str,{filename:name});
@@ -138,31 +138,32 @@ assert.equal(catalog.collections.scout[2].length,20);assert.equal(catalog.collec
 console.log('Premiados',catalog.collections.premios[2].length,'Tool Scout',catalog.collections.scout[2].length);
 chunk('trama',bundle);
 write('style.css',read('style.css').replaceAll('Inter.woff2','Trama.woff2')+'\n'+read('galeria.css')+'\n'+read('temas.css').trimEnd()+'\n'+read('sitios.css').trimEnd()+'\n'+read('amplia.css').trimEnd()+'\n'+read('limpio9.css').trimEnd()+'\n');
-write('index.html',read('index.html').replace('{{entrada11}}',()=>js('universo13')+js('apertura11')).replaceAll('{{totalWeb}}',Object.keys(webFx).length).replaceAll('Inter.woff2','Trama.woff2').replace(/<script defer src="catalogo\.js">[\s\S]*?<link rel="stylesheet" href="galeria\.css">/,'<script defer src="'+files.trama+'"></script>'));
+write('index.html',read('index.html').replace('{{entrada11}}',()=>js('sala16')+js('apertura11')).replaceAll('{{totalWeb}}',Object.keys(webFx).length).replaceAll('Inter.woff2','Trama.woff2').replace(/<script defer src="catalogo\.js">[\s\S]*?<link rel="stylesheet" href="galeria\.css">/,'<script defer src="'+files.trama+'"></script>'));
 const size=f=>fs.statSync('dist/'+f).size;
 console.log('Inicial', ['index.html','marca.svg','Trama.woff2','style.css',files.trama].reduce((n,f)=>n+size(f),0),'bytes. General',size(files.general),'bytes. Bloques',Object.keys(files).length);
 {
- const hands="data:image/webp;base64,"+fs.readFileSync('dist/origen13.webp').toString('base64');
+ const sala="data:image/webp;base64,"+fs.readFileSync('dist/archivo16.webp').toString('base64');
  const font="data:font/woff2;base64,"+fs.readFileSync('dist/Trama.woff2').toString('base64');
  const file=`<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Apertura de Trama</title>
-<style>body{margin:0;background:#101115;color:#f3f4fb;font-family:Inter,Arial,sans-serif}main{display:grid;place-items:center;min-height:100vh}h1{font-size:clamp(2rem,7vw,7rem);letter-spacing:-.065em}</style>
+<style>body{margin:0;background:#101115;color:#f3f4fb;font-family:Inter,Arial,sans-serif}main{display:grid;place-items:center;min-height:100vh;text-align:center;background:radial-gradient(ellipse at top,#201f23,#070708 70%)}h1{font-size:clamp(3.4rem,11vw,9rem);line-height:1;letter-spacing:-.07em;margin:0 0 .43em}a{color:#101115;background:#f3eee8;font-weight:600;border-radius:100px;display:inline-block;padding:.92em 1.5em;text-decoration:none}a:hover{background:#ffd5a0}</style>
 </head><body>
 <script>
 /* Cambia el nombre entre comillas y reemplaza el contenido de main por tu página.
    El diálogo se retira solo. Si tu animación depende de la entrada, usa entrada.then(...).
-   Cambia cache.sources por las fuentes de tu proyecto. Implementación original de Trama. */
+   La imagen reúne puertas, sala, quince escenas y operador. Implementación original de Trama. */
 const marca = 'Trama.';
-${js('universo13')}
+${js('sala16')}
 ${js('apertura11')}
 
-const imagen = ${JSON.stringify(hands)};
+const imagen = ${JSON.stringify(sala)};
 if(window.FontFace){const fuente = new FontFace('Inter','url(${font})',{weight:'100 900'});document.fonts.add(fuente);}
 const entrada = aperturaTrama(imagen,marca);
+document.addEventListener("DOMContentLoaded",()=>{document.querySelector("main h1").textContent=marca});
 </script>
-<main><h1>Tu sitio web</h1></main>
+<main><div><h1>Trama.</h1><a href="https://trama-uiux.rarefoal32.chatgpt.site/#web" rel="noreferrer">Explorar la galería ↗</a></div></main>
 </body></html>`;
  new vm.Script(file.split('<script>')[1].split('</script>')[0]);
  write('Trama-apertura.html',file);

@@ -24,13 +24,13 @@ Si el nombre está ocupado, elegí uno disponible y sincronizá el campo `name` 
 ## Comprobación antes de cambiar enlaces
 
 - Abrí la raíz sin sesión y comprobá que se reproduce la apertura y luego aparece la galería.
-- Probá `/#web/sitios`, `/#general`, `/#metodo/universo13`, `/#metodo/encuentro13`, `/#curso/scroll` y `/#panel`.
+- Probá `/#web/sitios`, `/#general`, `/#metodo/sala16`, `/#metodo/universo13`, `/#metodo/encuentro13`, `/#curso/scroll` y `/#panel`.
 - Tocá una ficha, verificá la descarga del HTML y comprobá las imágenes en móvil y escritorio. Revisá que el inspector mantenga el enlace al origen correcto.
 - Si usás un dominio propio, añadilo en **Custom domains** del proyecto y seguí las instrucciones que corresponden a su DNS. Verificá el certificado HTTPS antes de anunciarlo.
 
 ## Cambiar el dominio de Trama
 
-Cuando tengas una URL de producción estable, reemplazá el dominio anterior en los enlaces del README, la guía para agentes, este documento y el campo **Website** del repositorio. Conservá cada ruta y el fragmento con su ID. La portada y la captura se enlazan desde Markdown. No llevan el dominio dibujado dentro de la imagen. Ejecutá `npm test`, revisá los cambios y comprobá los accesos después de publicarlos.
+Cuando tengas una URL de producción estable, reemplazá el dominio anterior en los enlaces del README, la guía para agentes, este documento, el enlace de salida que genera `build.cjs` y el campo **Website** del repositorio. Conservá cada ruta y el fragmento con su ID. La portada y la captura se enlazan desde Markdown. No llevan el dominio dibujado dentro de la imagen. Ejecutá `npm test`, revisá los cambios y comprobá los accesos después de publicarlos.
 
 Si el nuevo despliegue falla, mantené los enlaces anteriores. Para futuras actualizaciones, conservá una versión verificable, probá la vista previa de la rama y comprobá producción al integrar los cambios. La integración de Pages publica las actualizaciones de la rama conectada. El sitio anterior se administra por separado.
 

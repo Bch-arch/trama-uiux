@@ -1,10 +1,16 @@
-[![Trama · Biblioteca interactiva de UI, UX y animación web. Abrir los 291 ejemplos.](portada.jpg)](https://trama-uiux.rarefoal32.chatgpt.site/)
+[![Trama · Biblioteca interactiva de UI, UX y animación web. Abrir los 292 ejemplos.](portada.jpg)](https://trama-uiux.rarefoal32.chatgpt.site/)
 
 **[Entrar a Trama](https://trama-uiux.rarefoal32.chatgpt.site/)**　·　[Sitios](https://trama-uiux.rarefoal32.chatgpt.site/#web/sitios)　·　[Secciones](https://trama-uiux.rarefoal32.chatgpt.site/#web/secciones)　·　[Efectos](https://trama-uiux.rarefoal32.chatgpt.site/#web/efectos)　·　[General](https://trama-uiux.rarefoal32.chatgpt.site/#general)　·　[Panel](https://trama-uiux.rarefoal32.chatgpt.site/#panel)　·　[Cursos](https://trama-uiux.rarefoal32.chatgpt.site/#cursos)
 
 Trama reúne ejemplos de diseño y animación web en español. Tocá una escena para reproducirla. En **Inspeccionar** podés ver cómo funciona, copiar el código y adaptar el prompt. Las guías de UX incluyen plantillas para trabajar con datos reales.
 
 > **Para continuar el proyecto con otra IA**, empezá por [AGENTS.md](AGENTS.md). El [catálogo](catalogo.json) reúne cada ficha, sus pasos y sus fuentes. Todo se puede editar sin el historial del chat ni la cuenta original.
+
+## Sala de control
+
+[Abrí la sala y su código](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/sala16) o descargá [Trama-apertura.html](dist/Trama-apertura.html) para probar la entrada sin conexión. La versión web adapta el detalle de la escena al dispositivo y da prioridad a la vista previa que tocás.
+
+Las puertas se abren hacia una sala con 15 monitores. Cada pantalla usa fotogramas de una animación del catálogo. La cámara pasa junto al operador y atraviesa el monitor central. Para estudiar el efecto, tocá la cabecera de **Animaciones web** o buscá **Sala de control de Trama**. La ficha incluye el código, un prompt específico y la descarga del HTML con sus recursos integrados.
 
 ## Mirá la galería
 
@@ -14,14 +20,14 @@ Trama reúne ejemplos de diseño y animación web en español. Tocá una escena 
 
 | Sección | Contenido |
 | --- | --- |
-| Web | 273 ejemplos con código. Hay 51 sitios, 89 secciones y 133 efectos. |
+| Web | 274 ejemplos con código. Hay 51 sitios, 89 secciones y 134 efectos. |
 | General | 6 interfaces interactivas y 12 casos de UX con plantillas. |
 | Cursos | [GSAP](https://trama-uiux.rarefoal32.chatgpt.site/#curso/gsap), [scroll suave](https://trama-uiux.rarefoal32.chatgpt.site/#curso/scroll) y [3D](https://trama-uiux.rarefoal32.chatgpt.site/#curso/3d). |
 | Recursos | Referencias de diseño, bibliotecas y enlaces a proyectos de GitHub. |
 
-Son **291 fichas**. Las colecciones reúnen fichas del catálogo. Un ejemplo puede aparecer en varias selecciones y se cuenta una sola vez. Los cursos se cuentan aparte.
+Son **292 fichas**. Las colecciones reúnen fichas del catálogo. Un ejemplo puede aparecer en varias selecciones y se cuenta una sola vez. Los cursos se cuentan aparte.
 
-Para empezar, probá [la apertura de Trama](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/universo13), [la hamburguesa por capas](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/ingredientes), [los paneles translúcidos](https://trama-uiux.rarefoal32.chatgpt.site/#coleccion/cristal) o [la reunión en dos husos horarios](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/encuentro13).
+Para empezar, probá [la galaxia de Trama](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/universo13), [la hamburguesa por capas](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/ingredientes), [los paneles translúcidos](https://trama-uiux.rarefoal32.chatgpt.site/#coleccion/cristal) o [la reunión en dos husos horarios](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/encuentro13).
 
 ## Empezar
 
@@ -71,5 +77,7 @@ Consultá la [guía de Cloudflare Pages](CLOUDFLARE.md) para conectar GitHub y s
 Para alojar la web, configura el directorio público en `dist/` y usa HTTPS. Para desplegar una actualización comprueba la versión en vista previa, publica el contenido de `dist/` en el alojamiento elegido y prueba el enlace público. Un cambio en GitHub por sí solo no actualiza la URL de Trama. El acceso de escritura al alojamiento se gestiona por separado.
 
 ## Créditos
+
+El arte de la puerta, la sala y el operador se generó para esta apertura. Los monitores usan escenas de Trama. La tipografía Inter incluye su licencia en [Inter-OFL.txt](dist/Inter-OFL.txt).
 
 Los ejemplos explican técnicas con implementaciones de Trama. El inspector enlaza referencias externas cuando corresponde. Los números de las demostraciones de UX son ilustrativos. Mantené los créditos y revisá las condiciones de cada biblioteca, fotografía o marca al reutilizar recursos. La fuente Inter incluye [su licencia OFL](dist/Inter-OFL.txt). El proyecto no concede derechos sobre obras externas.

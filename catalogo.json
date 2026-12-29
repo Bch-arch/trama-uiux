@@ -1,12 +1,12 @@
 {
   "formato": 1,
   "totales": {
-    "fichas": 291,
-    "web": 273,
+    "fichas": 292,
+    "web": 274,
     "general": 18,
     "sitios": 51,
     "secciones": 89,
-    "efectos": 133,
+    "efectos": 134,
     "cursos": 3
   },
   "cursos": [
@@ -360,6 +360,24 @@
       "fuente": "https://www.awwwards.com/websites/food-drink/"
     },
     {
+      "id": "sala16",
+      "area": "web",
+      "titulo": "Sala de control de Trama",
+      "ruta": "#metodo/sala16",
+      "grupo": "fx",
+      "categoria": "Transiciones",
+      "tipo": "Canvas",
+      "objetivo": "Abre la puerta de la sala, pasa junto al operador y entra en la galería por el monitor central.",
+      "pasos": [
+        "Separa la puerta, los monitores y la persona en tres planos. En el HTML, cambia el valor de marca.",
+        "Mueve los planos cercanos más rápido. Recorta cada ejemplo en su monitor y escalona los cambios.",
+        "Acerca la cámara al monitor 08. Separa el título en dos, revela la página y retira el lienzo."
+      ],
+      "ejemplo": "En la entrada de Trama, quince monitores muestran ejemplos del propio catálogo. El monitor central se convierte en la puerta de la galería.",
+      "imagen": "archivo16.webp",
+      "fuente": "https://web.dev/articles/animations-guide"
+    },
+    {
       "id": "universo13",
       "area": "web",
       "titulo": "El origen de Trama",
@@ -373,7 +391,7 @@
         "Proyecta las estrellas en profundidad y dibuja las conexiones entre las seis fuentes. Mueve la cámara hacia el centro.",
         "Reúne los nodos, anima cada letra y retira la capa cuando el título haya desaparecido."
       ],
-      "ejemplo": "Al entrar en Trama se ve cómo distintas fuentes de diseño se reúnen en una biblioteca.",
+      "ejemplo": "La primera apertura de Trama mostraba cómo distintas fuentes de diseño se reúnen en una biblioteca.",
       "imagen": "origen13.webp",
       "fuente": "https://developer.mozilla.org/es/docs/Web/API/Window/requestAnimationFrame"
     },
@@ -5690,6 +5708,7 @@
         "capas12",
         "indice12",
         "forno9",
+        "sala16",
         "burbujas",
         "texto12",
         "menuUmbral9",
@@ -5859,6 +5878,7 @@
       "nombre": "Efectos interactivos",
       "objetivo": "Explora el movimiento, la luz y las respuestas al puntero usando ejemplos ajustables.",
       "ids": [
+        "sala16",
         "universo13",
         "particleText",
         "galPeonza",

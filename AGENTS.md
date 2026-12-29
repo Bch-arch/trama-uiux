@@ -10,6 +10,35 @@ Trama es una biblioteca en español de ejemplos de UI, UX y movimiento para gent
 - Al mantener el proyecto en otra cuenta se puede clonar la copia pública y trabajar en ella. La autorización para publicar en el repositorio original y la del alojamiento son independientes. Nunca pidas tokens por chat.
 - La próxima tarea de alojamiento es conectar Cloudflare Pages y verificar su URL. Sigue [CLOUDFLARE.md](CLOUDFLARE.md) y comprueba que la portada, la captura, el enlace Website y las rutas profundas apuntan al dominio de producción correcto. No des por hecho que existe una integración por la presencia de un archivo de configuración.
 
+## Estado de la entrega del 29 de diciembre de 2026
+
+La versión `13.1.0` incorpora la sala de control, su [ficha reutilizable](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/sala16), la portada y las mejoras de rendimiento. Queda pendiente conectar y comprobar el dominio de Cloudflare. Antes de sincronizar, compara con la rama que se esté usando y conserva cualquier cambio posterior.
+
+La web compilada contiene 274 ejemplos web y 18 fichas generales. La entrada cuenta como un solo efecto. La antigua galaxia sigue siendo reutilizable en `#metodo/universo13`. Para ofrecer nuevas ideas, da prioridad a problemas reales de interacción y conserva una única ficha cuando las variantes solo cambien la presentación.
+
+### Cómo mantener la apertura
+
+Al inicio se limita el número de píxeles del lienzo según el dispositivo. Si se acumulan cuadros lentos, la resolución baja hasta dos veces mientras la duración se mantiene. En la galería, `src/galeria.js` reparte las vistas visibles entre cuadros y atiende primero la seleccionada. Comprueba la entrada en vista vertical y apaisada, el giro del teléfono, el movimiento reducido y el fallo de carga de la imagen.
+
+
+- `src/sala16.js` contiene el dibujo y la proyección. La misma función se serializa en la galería, el HTML de ejemplo y el arranque. Mantén sus cálculos dentro de la función. El valor de `t` se expresa en segundos.
+- `src/apertura11.js` controla el diálogo, la pantalla completa, el cambio de tamaño, el modo de movimiento reducido y la salida en caso de error. En la apertura real, la animación reproduce una sola pasada de 5,65 s por carga. El cambio entre secciones no la repite. La ficha sí permite pausar y repetir.
+- `src/turno16.js` registra la ficha. El texto del prompt está en `src/prompts.js`. La cabecera enlaza la ficha en `src/orbita13.js`. El HTML descargable se arma en `build.cjs`. Para cambiar la identidad de esa descarga, edita el valor de `marca` y el enlace del botón de salida.
+- La puerta empieza a abrirse a los 0,32 s. La pantalla central cambia a los 2,42 s. La cámara llega al título a los 4,58 s. El sitio se prepara detrás del lienzo opaco y se ve recién al separar el título a los 5,04 s. Conserva el canal alfa del lienzo en la entrada real y el fondo propio de la demostración en el inspector.
+- La aplicación selecciona una sola textura WebP al cargar, `movil16.webp` en pantallas de hasta 700 px de ancho, pantallas táctiles bajas, redes 2G, ahorro de datos y equipos modestos de hasta 1366 px de ancho. Usa `archivo16.webp` en los demás casos. El archivo del teléfono mide 1120 × 2011 y el grande 1672 × 3002. Los conserva el directorio `dist/`. Los videos de demostración se generan aparte, no se envían al abrir el sitio. La animación no depende de un reproductor de video, de una API ni de acceso a las cámaras del dispositivo.
+
+### Distribución de las texturas
+
+Usa coordenadas de la versión de 1672 × 3002. Para otras dimensiones, el dibujo normaliza cada eje por separado. La puerta y la sala miden 1672 × 941 y empiezan en las filas 0 y 941. El operador está recortado sobre transparencia desde (1008, 1888), en un cuadro de 664 × 664.
+
+Las dos planchas de 15 escenas empiezan en las filas 1882 y 2242. Cada una lleva cinco columnas de 200 × 120. El orden original es `prado9, ancla12, cristalRutas, shopAmbar, indice12, altitudAutor, ingredientes, carga9, amplia12, forno9, texto12, retina9, rueda12, capas12, carmesi9`. El arreglo `channels` decide qué monitor usa cada escena. El monitor 08 ocupa el centro.
+
+La fila 2602 inicia cuatro filas de ocho celdas de 166 × 100. Contienen cuatro estados consecutivos de cada uno de estos ocho ejemplos, en orden de lectura, `ingredientes, ancla12, forno9, rueda12, amplia12, cristalRutas, indice12, altitudAutor`. Si sustituyes una escena, usa capturas del propio catálogo sin controles. Conserva la relación 5 a 3 y deja el borde exterior libre de texto. Actualiza ambas texturas, comprueba su peso y recompila.
+
+### Comprobaciones de esta copia
+
+Se revisaron 16 rutas a 320, 390 y 1366 píxeles en navegador, 292 fichas, 613 variantes, las salidas por fallo de imagen y movimiento reducido y los enlaces al inspector. Las pruebas de teléfono usaron anchos simulados. Falta comprobar la fluidez en Safari de iPhone físico y en un Android de gama baja. Mantén separadas las pruebas y los recursos de presentación de los archivos públicos.
+
 ## Primeros minutos
 
 1. Lee [README.md](README.md) y [SECURITY.md](SECURITY.md). Si trabajas con Git, comprueba el estado y conserva cualquier edición previa.
@@ -17,7 +46,7 @@ Trama es una biblioteca en español de ejemplos de UI, UX y movimiento para gent
 3. Lee los cambios recientes y ejecuta `npm test` desde la raíz de una copia de confianza. No se requiere instalación. Sirve `dist/` por HTTP. En un entorno administrado usa su mecanismo de vista previa.
 4. Para una actualización nueva, confirma los datos en documentación original o en la referencia proporcionada. Registra enlaces directos y créditos. Si solo viste una captura o no pudiste acceder a un video, describe ese límite sin inventar su contenido.
 
-La edición de partida tiene 291 fichas activas y tres cursos. El recuento posterior a cada cambio sale de `catalogo.json`. Las colecciones se solapan. Las variantes de motor, los enlaces a recursos y las propuestas de este documento quedan fuera de ese recuento.
+La edición de partida tiene 292 fichas activas y tres cursos. El recuento posterior a cada cambio sale de `catalogo.json`. Las colecciones se solapan. Las variantes de motor, los enlaces a recursos y las propuestas de este documento quedan fuera de ese recuento.
 
 ## Mapa de código
 
@@ -31,7 +60,7 @@ La edición de partida tiene 291 fichas activas y tres cursos. El recuento poste
 | Inspector, variantes y prompts | `src/puentes.js`, `src/prompts.js`, `src/integrar9.js` |
 | Créditos, bibliotecas y sitios premiados | `src/referencias.js`, `src/recursos.js`, `src/scout.js`, `src/indice.js`, `src/premios.js` |
 | Cursos y panel | `src/aprende.js`, `src/panel.js` |
-| Entrada y cabecera | `src/apertura11.js`, `src/orbita13.js`, `src/umbral9.js`, `src/limpio9.css` |
+| Entrada y cabecera | `src/sala16.js`, `src/turno16.js`, `src/apertura11.js`, `src/orbita13.js`, `src/umbral9.js`, `src/limpio9.css` |
 
 El compilador concatena módulos en orden, prepara el índice y separa grupos de carga diferida. `src/index.html` contiene marcadores que se sustituyen en `build.cjs`. Edita las fuentes y recompila. Los módulos compilados con hash cambian de nombre. Conserva los originales binarios en `dist/` y la licencia de la fuente. El repositorio contiene también trabajo histórico filtrado mediante `src/seleccion12.json`. Nunca restaures fichas retiradas para llegar a un número.
 
@@ -64,7 +93,7 @@ Estas ideas están pendientes de evaluación. Contrástalas con el inventario vi
 
 - Ejecuta `npm test`. Se validan títulos, objetivos, escenas, rutas, archivos, permisos de marcos y patrones frecuentes de secretos. Estas comprobaciones no detectan por sí solas todas las semejanzas visuales.
 - Compara la escena con sus vecinas a 320, 390 y 1366 px. Comprueba vista previa, respuesta táctil, teclado, inspector, código descargado, prompt y retorno a la posición previa. Revisa los datos de la plantilla si es UX. Si no dispones de dispositivo físico, indica qué probaste.
-- Prueba el primer fotograma, el final de la entrada y una apertura con enlace directo. La apertura muestra una sola mano, seis referencias y la galaxia antes de revelar Trama. La página debe permanecer totalmente oculta hasta el final. Conserva la alternativa con movimiento reducido.
+- Prueba el primer fotograma, el final de la entrada y una apertura con enlace directo. La apertura muestra una puerta, un operador de espaldas y la pared de monitores. La galería permanece oculta hasta que se abre el título. Conserva la alternativa con movimiento reducido.
 - Comprueba que la galería detiene el trabajo fuera de pantalla y que el sitio sigue siendo navegable sin la CDN. Revisa el panel, los tres cursos y al menos una interacción en cada sección modificada.
 - Regenera `catalogo.json` y `dist/` con la compilación. Actualiza cifras, créditos y decisiones en estos documentos. Revisa la diferencia final y excluye páginas de pruebas, secretos y datos de cuenta.
 - Para transferir el proyecto usa el exportador descrito en el README. Para cambiar el sitio en vivo necesitas una cuenta autorizada en su alojamiento. Verifica la URL de destino y la versión antes de publicar. Registra qué se probó, qué cambió y cualquier límite pendiente.

@@ -1,0 +1,13 @@
+{
+  "name": "trama-uiux",
+  "version": "13.0.0",
+  "private": true,
+  "description": "Galería interactiva de UI, UX y animación para la web",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node build.cjs && node scripts/verificar.cjs"
+  }
+}

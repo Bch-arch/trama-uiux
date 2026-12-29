@@ -12,9 +12,9 @@ Trama es una biblioteca en español de ejemplos de UI, UX y movimiento para gent
 
 ## Estado de la entrega del 29 de diciembre de 2026
 
-La versión `13.1.2` incorpora la sala de control, su [ficha reutilizable](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/sala16), la portada y las mejoras de rendimiento. Queda pendiente conectar y comprobar el dominio de Cloudflare. Antes de sincronizar, compara con la rama que se esté usando y conserva cualquier cambio posterior.
+La versión `13.2.0` añade [Inspiración](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion), 25 ejemplos con código y 66 enlaces de nueve fuentes. Retira ocho estudios visuales. Mantiene la sala de control, su [ficha reutilizable](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/sala16), la portada y las mejoras de rendimiento. Queda pendiente conectar y comprobar el dominio de Cloudflare. Antes de sincronizar, compara con la rama que se esté usando y conserva cualquier cambio posterior.
 
-La web compilada contiene 274 ejemplos web y 18 fichas generales. La entrada cuenta como un solo efecto. La antigua galaxia sigue siendo reutilizable en `#metodo/universo13`. Para ofrecer nuevas ideas, da prioridad a problemas reales de interacción y conserva una única ficha cuando las variantes solo cambien la presentación.
+La web compilada contiene 291 ejemplos web y 18 fichas generales. La entrada cuenta como un solo efecto. La antigua galaxia sigue siendo reutilizable en `#metodo/universo13`. Para ofrecer nuevas ideas, da prioridad a problemas reales de interacción y conserva una única ficha cuando las variantes solo cambien la presentación.
 
 ### Cómo mantener la apertura
 
@@ -38,7 +38,7 @@ En la versión grande, el canal central proyecta tres fotos de `coleccion12.webp
 
 ### Comprobaciones de esta copia
 
-Se revisaron 16 rutas a 320, 390 y 1366 píxeles en navegador, 292 fichas, 613 variantes, las salidas por fallo de imagen y movimiento reducido y los enlaces al inspector. Las pruebas de teléfono usaron anchos simulados. Falta comprobar la fluidez en Safari de iPhone físico y en un Android de gama baja. Mantén separadas las pruebas y los recursos de presentación de los archivos públicos.
+Se revisaron 29 rutas a 320, 390 y 1366 píxeles en navegador, 309 fichas, 651 variantes, las salidas por fallo de imagen y movimiento reducido y los enlaces al inspector. Las pruebas de teléfono usaron anchos simulados. Falta comprobar la fluidez en Safari de iPhone físico y en un Android de gama baja. Mantén separadas las pruebas y los recursos de presentación de los archivos públicos.
 
 ## Primeros minutos
 
@@ -47,7 +47,7 @@ Se revisaron 16 rutas a 320, 390 y 1366 píxeles en navegador, 292 fichas, 613 v
 3. Lee los cambios recientes y ejecuta `npm test` desde la raíz de una copia de confianza. No se requiere instalación. Sirve `dist/` por HTTP. En un entorno administrado usa su mecanismo de vista previa.
 4. Para una actualización nueva, confirma los datos en documentación original o en la referencia proporcionada. Registra enlaces directos y créditos. Si solo viste una captura o no pudiste acceder a un video, describe ese límite sin inventar su contenido.
 
-La edición de partida tiene 292 fichas activas y tres cursos. El recuento posterior a cada cambio sale de `catalogo.json`. Las colecciones se solapan. Las variantes de motor, los enlaces a recursos y las propuestas de este documento quedan fuera de ese recuento.
+La edición de partida tiene 309 fichas activas y tres cursos. El recuento posterior a cada cambio sale de `catalogo.json`. Las colecciones se solapan. Las variantes de motor, los enlaces a recursos y las propuestas de este documento quedan fuera de ese recuento.
 
 ## Mapa de código
 
@@ -55,6 +55,7 @@ La edición de partida tiene 292 fichas activas y tres cursos. El recuento poste
 | --- | --- |
 | Navegación, búsqueda, favoritos, diálogos y exportación | `src/app.js`, `src/index.html`, `src/carga.js` |
 | Orden, vistas previas y ahorro de recursos | `src/galeria.js`, `src/secuencias.js`, `src/galeria.css` |
+| Inspiración y directorio | `src/fuentes22.js`, `src/inspiracion22.js`, `src/inspiracion22.css` y los grupos `seleccion` en `build.cjs` |
 | Sitios y secciones | `src/sitios.js`, `src/movimiento.js`, `src/gestos.js` |
 | Canvas y animaciones compartidas | `src/motor.js`, `src/universo13.js`, `src/galaxia13.js` |
 | General | `src/catalogo.js`, `src/casos13.js`, `src/general13.js`, `src/interfaces12.js` |
@@ -64,6 +65,14 @@ La edición de partida tiene 292 fichas activas y tres cursos. El recuento poste
 | Entrada y cabecera | `src/sala16.js`, `src/turno16.js`, `src/apertura11.js`, `src/orbita13.js`, `src/umbral9.js`, `src/limpio9.css` |
 
 El compilador concatena módulos en orden, prepara el índice y separa grupos de carga diferida. `src/index.html` contiene marcadores que se sustituyen en `build.cjs`. Edita las fuentes y recompila. Los módulos compilados con hash cambian de nombre. Conserva los originales binarios en `dist/` y la licencia de la fuente. El repositorio contiene también trabajo histórico filtrado mediante `src/seleccion12.json`. Nunca restaures fichas retiradas para llegar a un número.
+
+### Mantener Inspiración
+
+- En `src/fuentes22.js`, `bases22` organiza los directorios y `seleccion22` define el orden editorial. La ruta `#inspiracion/<id>` guarda el filtro en el enlace. Cada ejemplo pertenece a un grupo y se cuenta una sola vez en la galería web.
+- Las demos están en `godly22`, `editorial22`, `gestos22`, `productos22`, `ripplix22` y `space22` dentro de `src/`. Añade las adaptaciones de esta serie con un ID que termine en `22` y una referencia HTTPS. Revisa que el enlace del inspector y el prompt coincidan. Para enlazar una biblioteca sin demo nueva, amplía la lista de destinos del grupo correspondiente.
+- Los enlaces externos abren el sitio de origen. Las fichas muestran implementaciones propias. No atribuyas el código de Trama al autor de una referencia ni conviertas el directorio en una copia de sus recursos.
+- El módulo `historias` difiere 41 portadas y secciones. Si cambian los límites de `src/sitios.js`, comprueba las aserciones de `build.cjs` y prueba el acceso directo a `#metodo/senda` con la caché vacía.
+- En esta revisión se ejecutó el HTML de las 25 fichas nuevas en el navegador, se activaron sus 55 controles y se probaron cuatro recorridos con flechas. La prueba de navegación también cubre las nueve fuentes. Al añadir controles, comprueba que la selección cambie el contenido y que al reiniciar se restablezca el estado original.
 
 ## Añadir una ficha
 

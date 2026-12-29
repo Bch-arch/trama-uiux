@@ -1,6 +1,6 @@
-[![Trama · Biblioteca interactiva de UI, UX y animación web. Abrir los 292 ejemplos.](portada.jpg)](https://trama-uiux.rarefoal32.chatgpt.site/)
+[![Trama · Biblioteca interactiva de UI, UX y animación web. Abrir los 309 ejemplos.](portada.jpg)](https://trama-uiux.rarefoal32.chatgpt.site/)
 
-**[Entrar a Trama](https://trama-uiux.rarefoal32.chatgpt.site/)**　·　[Sitios](https://trama-uiux.rarefoal32.chatgpt.site/#web/sitios)　·　[Secciones](https://trama-uiux.rarefoal32.chatgpt.site/#web/secciones)　·　[Efectos](https://trama-uiux.rarefoal32.chatgpt.site/#web/efectos)　·　[General](https://trama-uiux.rarefoal32.chatgpt.site/#general)　·　[Panel](https://trama-uiux.rarefoal32.chatgpt.site/#panel)　·　[Cursos](https://trama-uiux.rarefoal32.chatgpt.site/#cursos)
+**[Entrar a Trama](https://trama-uiux.rarefoal32.chatgpt.site/)**　·　[Inspiración](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion)　·　[Sitios](https://trama-uiux.rarefoal32.chatgpt.site/#web/sitios)　·　[Secciones](https://trama-uiux.rarefoal32.chatgpt.site/#web/secciones)　·　[Efectos](https://trama-uiux.rarefoal32.chatgpt.site/#web/efectos)　·　[General](https://trama-uiux.rarefoal32.chatgpt.site/#general)　·　[Panel](https://trama-uiux.rarefoal32.chatgpt.site/#panel)　·　[Cursos](https://trama-uiux.rarefoal32.chatgpt.site/#cursos)
 
 Trama reúne ejemplos de diseño y animación web en español. Tocá una escena para reproducirla. En **Inspeccionar** podés ver cómo funciona, copiar el código y adaptar el prompt. Las guías de UX incluyen plantillas para trabajar con datos reales.
 
@@ -20,14 +20,36 @@ Las puertas se abren hacia una sala con 15 monitores. Cada pantalla usa fotogram
 
 | Sección | Contenido |
 | --- | --- |
-| Web | 274 ejemplos con código. Hay 51 sitios, 89 secciones y 134 efectos. |
+| Web | 291 ejemplos con código. Hay 54 sitios, 102 secciones y 135 efectos. |
 | General | 6 interfaces interactivas y 12 casos de UX con plantillas. |
 | Cursos | [GSAP](https://trama-uiux.rarefoal32.chatgpt.site/#curso/gsap), [scroll suave](https://trama-uiux.rarefoal32.chatgpt.site/#curso/scroll) y [3D](https://trama-uiux.rarefoal32.chatgpt.site/#curso/3d). |
 | Recursos | Referencias de diseño, bibliotecas y enlaces a proyectos de GitHub. |
 
-Son **292 fichas**. Las colecciones reúnen fichas del catálogo. Un ejemplo puede aparecer en varias selecciones y se cuenta una sola vez. Los cursos se cuentan aparte.
+Son **309 fichas**. Las colecciones reúnen fichas del catálogo. Un ejemplo puede aparecer en varias selecciones y se cuenta una sola vez. Los cursos se cuentan aparte.
 
 Para empezar, probá [la galaxia de Trama](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/universo13), [la hamburguesa por capas](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/ingredientes), [los paneles translúcidos](https://trama-uiux.rarefoal32.chatgpt.site/#coleccion/cristal) o [la reunión en dos husos horarios](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/encuentro13).
+
+## Inspiración
+
+[Explorá las 25 demos de esta edición](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion). Elegí una biblioteca o tocá **Todas las bibliotecas** para ver los 66 enlaces a nueve fuentes. Godly incluye accesos a Trending, Websites y Posts. También podés consultar las secciones, las plantillas y los recursos del resto del directorio.
+
+Cada ficha de Trama propone una implementación propia, con código, tres pasos, un prompt y un enlace de referencia. Los catálogos externos se consultan en sus sitios y algunos requieren una cuenta. Las demos usan datos ilustrativos.
+
+| Fuente | Demos | Abrir la ficha |
+| --- | ---: | --- |
+| [Godly](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/godly) | 5 | [Una portada en dos pantallas](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/escala22) · [Flujo que explica su decisión](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/ramas22) · [Del guion al fotograma](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/guion22) · [Tarjeta y categorías de gasto](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/griffinCuenta22) · [Notas de proyecto con fuente](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/agentworkNotas22) |
+| [Shadcn Space](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/shadcn) | 3 | [Consumo del equipo](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/pulsoEquipo22) · [Suscripciones activas](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/tablaPlanes22) · [Entrega de factura](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/envioFactura22) |
+| [Ripplix](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/ripplix) | 4 | [Anatomía de un chip](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/microchipTaller22) · [Capital claro](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/capitalClara22) · [Índice con contexto](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/menuAtlas22) · [Valor por etapas](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/capitulosValor22) |
+| [Design Spells](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/spells) | 3 | [Bitácora con páginas 3D](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/bitacora22) · [Pase de colección](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/pase22) · [Selector de orbes](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/orbe22) |
+| [Prompt Motion Site](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/prompt) | 3 | [La montaña por delante](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/cotaFria22) · [Contraplano en diagonal](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/fueraCampo22) · [Elegir una sesión del taller](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/turnoArcilla22) |
+| [Refero](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/refero) | 2 | [Elegir montura de gafas](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/editorial22) · [Estado de vinculación](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/conexion22) |
+| [Recent](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/recent) | 2 | [Del plano al producto](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/plano22) · [Guardar al despegar la lámina](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/lamina22) |
+| [Codrops](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/codrops) | 2 | [Dos filas de contactos](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/contactos22) · [Contraforma de una escultura](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/contraforma22) |
+| [Motion](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/motion) | 1 | [Confirmación de copia](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/copiar22) |
+
+La versión 13.2.0 retiró ocho estudios con variantes visuales cercanas a otras fichas. El historial conserva Pliegues de melocotón, Iris de color, Laguna de luz, Luz desde el borde, Cuadrícula en fuga, Archivo en expansión, Corriente de glifos y Espiral de ondas.
+
+Para reducir el trabajo inicial, 41 portadas y secciones se cargan cuando se necesitan. Se conserva la resolución de las imágenes de la entrada.
 
 ## Empezar
 

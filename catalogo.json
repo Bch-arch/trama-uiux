@@ -1,12 +1,12 @@
 {
   "formato": 1,
   "totales": {
-    "fichas": 292,
-    "web": 274,
+    "fichas": 309,
+    "web": 291,
     "general": 18,
-    "sitios": 51,
-    "secciones": 89,
-    "efectos": 134,
+    "sitios": 54,
+    "secciones": 102,
+    "efectos": 135,
     "cursos": 3
   },
   "cursos": [
@@ -131,6 +131,369 @@
       "link": "Guía de perspectiva CSS"
     }
   ],
+  "inspiracion": [
+    {
+      "id": "godly",
+      "name": "Godly",
+      "ids": [
+        "escala22",
+        "ramas22",
+        "guion22",
+        "griffinCuenta22",
+        "agentworkNotas22"
+      ],
+      "links": [
+        {
+          "label": "Trending",
+          "url": "https://godly.design/"
+        },
+        {
+          "label": "Websites",
+          "url": "https://godly.design/websites/"
+        },
+        {
+          "label": "Posts",
+          "url": "https://godly.design/posts/"
+        },
+        {
+          "label": "Herramientas",
+          "url": "https://godly.design/tools/"
+        },
+        {
+          "label": "Recursos",
+          "url": "https://godly.design/resources/"
+        },
+        {
+          "label": "Ofertas",
+          "url": "https://godly.design/deals/"
+        },
+        {
+          "label": "Plantillas",
+          "url": "https://godly.design/templates/"
+        },
+        {
+          "label": "Apps",
+          "url": "https://godly.design/screenshots/"
+        },
+        {
+          "label": "Iconos de apps",
+          "url": "https://godly.design/icons/"
+        },
+        {
+          "label": "Logos",
+          "url": "https://godly.design/logos/"
+        },
+        {
+          "label": "Imágenes OG",
+          "url": "https://godly.design/og-images/"
+        },
+        {
+          "label": "Portadas",
+          "url": "https://godly.design/hero/"
+        },
+        {
+          "label": "Llamadas a la acción",
+          "url": "https://godly.design/cta/"
+        },
+        {
+          "label": "Pies de página",
+          "url": "https://godly.design/footer/"
+        },
+        {
+          "label": "Secciones",
+          "url": "https://godly.design/sections/"
+        }
+      ]
+    },
+    {
+      "id": "shadcn",
+      "name": "Shadcn Space",
+      "ids": [
+        "pulsoEquipo22",
+        "tablaPlanes22",
+        "envioFactura22"
+      ],
+      "links": [
+        {
+          "label": "Bloques",
+          "url": "https://shadcnspace.com/blocks"
+        },
+        {
+          "label": "Animados",
+          "url": "https://shadcnspace.com/animated-blocks"
+        },
+        {
+          "label": "Componentes",
+          "url": "https://shadcnspace.com/components"
+        },
+        {
+          "label": "Plantillas",
+          "url": "https://shadcnspace.com/templates"
+        },
+        {
+          "label": "Dashboard",
+          "url": "https://shadcnspace.com/admin-dashboard"
+        },
+        {
+          "label": "Páginas",
+          "url": "https://shadcnspace.com/pages"
+        },
+        {
+          "label": "Catálogo",
+          "url": "https://shadcnspace.com/"
+        }
+      ]
+    },
+    {
+      "id": "ripplix",
+      "name": "Ripplix",
+      "ids": [
+        "microchipTaller22",
+        "capitalClara22",
+        "menuAtlas22",
+        "capitulosValor22"
+      ],
+      "links": [
+        {
+          "label": "Explorar",
+          "url": "https://www.ripplix.com/"
+        },
+        {
+          "label": "Apps y sitios",
+          "url": "https://www.ripplix.com/all-apps"
+        },
+        {
+          "label": "Elementos",
+          "url": "https://www.ripplix.com/all-elements"
+        },
+        {
+          "label": "Sectores",
+          "url": "https://www.ripplix.com/all-industries"
+        },
+        {
+          "label": "Prompts",
+          "url": "https://www.ripplix.com/prompt-collection"
+        },
+        {
+          "label": "Prompts gratuitos",
+          "url": "https://www.ripplix.com/free-prompt"
+        },
+        {
+          "label": "Scroll",
+          "url": "https://www.ripplix.com/interaction/scroll-ui-animations"
+        },
+        {
+          "label": "Portadas",
+          "url": "https://www.ripplix.com/interaction/hero-ui-animations"
+        }
+      ]
+    },
+    {
+      "id": "spells",
+      "name": "Design Spells",
+      "ids": [
+        "bitacora22",
+        "pase22",
+        "orbe22"
+      ],
+      "links": [
+        {
+          "label": "Explorar",
+          "url": "https://designspells.com/"
+        },
+        {
+          "label": "Panel en vivo",
+          "url": "https://designspells.com/spells/real-time-dashboard-of-resend-s-emails-sent-over-the-bfcm-weekend"
+        },
+        {
+          "label": "Historial por gesto",
+          "url": "https://designspells.com/spells/swipe-and-hold-to-view-tab-history-and-navigate-back-on-dia"
+        },
+        {
+          "label": "Tarjeta sorpresa",
+          "url": "https://designspells.com/spells/christmas-card-and-gift-in-claude"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "name": "Prompt Motion Site",
+      "ids": [
+        "cotaFria22",
+        "fueraCampo22",
+        "turnoArcilla22"
+      ],
+      "links": [
+        {
+          "label": "Sitios y 3D",
+          "url": "https://promptmotionsite.com/"
+        },
+        {
+          "label": "Plantillas HTML",
+          "url": "https://promptmotionsite.com/html-templates"
+        },
+        {
+          "label": "UI Kit",
+          "url": "https://promptmotionsite.com/ui-kit"
+        },
+        {
+          "label": "Figma",
+          "url": "https://promptmotionsite.com/?col=templates&figma=true"
+        },
+        {
+          "label": "Guía",
+          "url": "https://promptmotionsite.com/guide"
+        },
+        {
+          "label": "Portafolios",
+          "url": "https://promptmotionsite.com/nature-portfolio"
+        },
+        {
+          "label": "Moda",
+          "url": "https://promptmotionsite.com/fox-couture-hero"
+        },
+        {
+          "label": "Video",
+          "url": "https://promptmotionsite.com/ltx-video"
+        }
+      ]
+    },
+    {
+      "id": "refero",
+      "name": "Refero",
+      "ids": [
+        "editorial22",
+        "conexion22"
+      ],
+      "links": [
+        {
+          "label": "Explorar",
+          "url": "https://refero.design/"
+        },
+        {
+          "label": "Interfaces web",
+          "url": "https://refero.design/apps"
+        },
+        {
+          "label": "Apps iOS",
+          "url": "https://refero.design/ios-apps"
+        },
+        {
+          "label": "Cómo funciona",
+          "url": "https://refero.design/how-it-works"
+        },
+        {
+          "label": "Diseño web",
+          "url": "https://refero.design/p/good-websites-design/"
+        }
+      ]
+    },
+    {
+      "id": "recent",
+      "name": "Recent",
+      "ids": [
+        "plano22",
+        "lamina22"
+      ],
+      "links": [
+        {
+          "label": "Publicaciones",
+          "url": "https://recent.design/"
+        },
+        {
+          "label": "Populares",
+          "url": "https://recent.design/?sort=popular"
+        },
+        {
+          "label": "Sitios",
+          "url": "https://recent.design/websites"
+        },
+        {
+          "label": "Lanzamientos",
+          "url": "https://recent.design/launch-videos"
+        },
+        {
+          "label": "Imágenes OG",
+          "url": "https://recent.design/og-images"
+        },
+        {
+          "label": "Capturas",
+          "url": "https://recent.design/app-store-screenshots"
+        },
+        {
+          "label": "Iconos",
+          "url": "https://recent.design/app-icons"
+        },
+        {
+          "label": "Herramientas",
+          "url": "https://recent.design/tools"
+        },
+        {
+          "label": "Habilidades",
+          "url": "https://recent.design/skills"
+        },
+        {
+          "label": "Empleo",
+          "url": "https://recent.design/jobs"
+        },
+        {
+          "label": "Sobre Recent",
+          "url": "https://recent.design/info"
+        }
+      ]
+    },
+    {
+      "id": "codrops",
+      "name": "Codrops",
+      "ids": [
+        "contactos22",
+        "contraforma22"
+      ],
+      "links": [
+        {
+          "label": "Artículos",
+          "url": "https://tympanus.net/codrops/"
+        },
+        {
+          "label": "Columnas y filas",
+          "url": "https://tympanus.net/codrops/2023/08/15/on-scroll-column-row-animations/"
+        },
+        {
+          "label": "Máscaras",
+          "url": "https://tympanus.net/codrops/2023/11/16/on-scroll-shape-morph-animations/"
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "name": "Motion",
+      "ids": [
+        "copiar22"
+      ],
+      "links": [
+        {
+          "label": "Ejemplos",
+          "url": "https://motion.dev/examples"
+        },
+        {
+          "label": "React",
+          "url": "https://motion.dev/docs/react"
+        },
+        {
+          "label": "JavaScript",
+          "url": "https://motion.dev/docs/quick-start"
+        },
+        {
+          "label": "Gestos",
+          "url": "https://motion.dev/examples/js-use-transform"
+        },
+        {
+          "label": "Pie de página",
+          "url": "https://motion.dev/examples/react-footer-reveal"
+        }
+      ]
+    }
+  ],
   "fichas": [
     {
       "id": "ingredientes",
@@ -212,6 +575,25 @@
       "ejemplo": "La ficha de una función de danza se abre sin perder la portada.",
       "imagen": "autor12.webp",
       "fuente": "https://motion.dev/examples/js-app-store-layout"
+    },
+    {
+      "id": "escala22",
+      "area": "web",
+      "titulo": "Una portada en dos pantallas",
+      "ruta": "#metodo/escala22",
+      "grupo": "sites",
+      "categoria": "Sitio web",
+      "tipo": "CSS",
+      "objetivo": "Convierte la maqueta de escritorio en una portada móvil reencuadrando la foto y el texto sin achicar toda la composición.",
+      "pasos": [
+        "Aísla la fotografía dentro de una ventana con recorte.",
+        "Acerca las máscaras laterales y conserva el punto focal de la montaña.",
+        "Reduce el menú a su icono y vuelve a componer el titular y el pie para móvil."
+      ],
+      "ejemplo": "Un estudio comprueba la portada de su revista de montaña en dos formatos antes de publicarla.",
+      "imagen": "andes.webp",
+      "fuente": "https://godly.design/website/localcan/",
+      "inspiracion": "https://godly.design/website/localcan/"
     },
     {
       "id": "shopAmbar",
@@ -376,6 +758,62 @@
       "ejemplo": "En la entrada de Trama, quince monitores muestran ejemplos del propio catálogo. El monitor central se convierte en la puerta de la galería.",
       "imagen": "archivo16.webp",
       "fuente": "https://web.dev/articles/animations-guide"
+    },
+    {
+      "id": "microchipTaller22",
+      "area": "web",
+      "titulo": "Anatomía de un chip",
+      "ruta": "#metodo/microchipTaller22",
+      "grupo": "blocks",
+      "categoria": "Sección web",
+      "tipo": "CSS",
+      "objetivo": "Muestra cómo cooperan el procesamiento, la memoria y la energía en un módulo de cómputo.",
+      "pasos": [
+        "Separa el encapsulado, la matriz y las conexiones en planos isométricos.",
+        "Al enfocar una capa, destaca su nombre y función.",
+        "Devuelve las piezas al eje común para leer el conjunto."
+      ],
+      "ejemplo": "Una ficha de hardware ayuda a entender qué aporta cada zona de un acelerador de IA.",
+      "fuente": "https://www.ripplix.com/library/hover-drone-ci-development-tools",
+      "inspiracion": "https://www.ripplix.com/library/hover-drone-ci-development-tools"
+    },
+    {
+      "id": "cotaFria22",
+      "area": "web",
+      "titulo": "La montaña por delante",
+      "ruta": "#metodo/cotaFria22",
+      "grupo": "blocks",
+      "categoria": "Portadas",
+      "tipo": "CSS",
+      "objetivo": "Haz emerger un titular por detrás de la silueta de una montaña y conserva el pie de foto en primer plano.",
+      "pasos": [
+        "Alinea dos copias de la fotografía y recorta la segunda siguiendo la arista.",
+        "Eleva el titular entre las dos capas y mantén inmóvil la arista.",
+        "Ajusta el contraste del texto con el cielo y comprueba la lectura en la posición de reposo."
+      ],
+      "ejemplo": "La portada de un reportaje muestra los glaciares de la cordillera al amanecer.",
+      "imagen": "andes.webp",
+      "fuente": "https://promptmotionsite.com/tana-elephant-sections",
+      "inspiracion": "https://promptmotionsite.com/tana-elephant-sections"
+    },
+    {
+      "id": "bitacora22",
+      "area": "web",
+      "titulo": "Bitácora con páginas 3D",
+      "ruta": "#metodo/bitacora22",
+      "grupo": "fx",
+      "categoria": "Tarjetas 3D",
+      "tipo": "CSS",
+      "objetivo": "Da vuelta a una sola hoja del diario para consultar dos etapas de un viaje con su fotografía y fecha.",
+      "pasos": [
+        "Alinea dos hojas dobles alrededor de un lomo fijo.",
+        "Oculta el reverso de cada cara y mueve el pliego sobre su borde izquierdo con perspectiva.",
+        "Conserva el punto de lectura al girar la hoja con un toque o con el teclado."
+      ],
+      "ejemplo": "Un itinerario de viaje pasa de la montaña a la costa sin sacar a la persona del relato.",
+      "imagen": "archivo011.webp",
+      "fuente": "https://designspells.com/spells/skeuomorphic-passport-with-flippable-pages-in-flighty",
+      "inspiracion": "https://designspells.com/spells/skeuomorphic-passport-with-flippable-pages-in-flighty"
     },
     {
       "id": "universo13",
@@ -1020,6 +1458,396 @@
       "imagen": "prisma.webp",
       "fuente": "https://motionin.design/",
       "inspiracion": "https://motionin.design/gallery/revolver"
+    },
+    {
+      "id": "ramas22",
+      "area": "web",
+      "titulo": "Flujo que explica su decisión",
+      "ruta": "#metodo/ramas22",
+      "grupo": "sites",
+      "categoria": "Sitio web",
+      "tipo": "CSS",
+      "objetivo": "Haz visible qué regla envía cada consulta a una persona diferente.",
+      "pasos": [
+        "Dibuja las dos conexiones con curvas SVG bajo los destinos.",
+        "Traza la rama elegida al cambiar la consulta y destaca solo a su responsable.",
+        "Permite probar ambas rutas desde el teclado sin mover los nodos."
+      ],
+      "ejemplo": "Un servicio clasifica solicitudes de cambio de fecha y peticiones de factura sin enviar nada.",
+      "fuente": "https://godly.design/website/gumloop/",
+      "inspiracion": "https://godly.design/website/gumloop/"
+    },
+    {
+      "id": "lamina22",
+      "area": "web",
+      "titulo": "Guardar al despegar la lámina",
+      "ruta": "#metodo/lamina22",
+      "grupo": "fx",
+      "categoria": "Controles",
+      "tipo": "CSS",
+      "objetivo": "Separa una lámina translúcida de un botón para revelar la confirmación en la misma posición.",
+      "pasos": [
+        "Construye el botón con el texto inicial y la confirmación en caras independientes.",
+        "Gira el borde de la película sobre el eje izquierdo y desplaza su reflejo.",
+        "Conserva la selección al pulsar y ofrece una segunda pulsación para deshacer."
+      ],
+      "ejemplo": "El marcador de una fotografía confirma el guardado sin interrumpir la lectura.",
+      "imagen": "archivo011.webp",
+      "fuente": "https://recent.design/i/y7fky88-save-button-film-peel",
+      "inspiracion": "https://recent.design/i/y7fky88-save-button-film-peel"
+    },
+    {
+      "id": "guion22",
+      "area": "web",
+      "titulo": "Del guion al fotograma",
+      "ruta": "#metodo/guion22",
+      "grupo": "blocks",
+      "categoria": "Sección web",
+      "tipo": "CSS",
+      "objetivo": "Explica el montaje de una campaña a partir de tres encuadres que se abren en el mismo visor.",
+      "pasos": [
+        "Conserva una tira de tres fotogramas debajo del visor.",
+        "Recorta la entrada de cada plano en vertical mientras la cinta marca el avance.",
+        "Deja elegir cualquier fotograma sin mover el texto de la interfaz."
+      ],
+      "ejemplo": "Un equipo de rodaje revisa los tres planos de un anuncio antes de publicar el corte final.",
+      "imagen": "coleccion12.webp",
+      "fuente": "https://godly.design/posts/",
+      "inspiracion": "https://godly.design/posts/"
+    },
+    {
+      "id": "plano22",
+      "area": "web",
+      "titulo": "Del plano al producto",
+      "ruta": "#metodo/plano22",
+      "grupo": "sites",
+      "categoria": "Sitio web",
+      "tipo": "CSS",
+      "objetivo": "Transforma la retícula de un prototipo en la pantalla de una app de fotografía deportiva.",
+      "pasos": [
+        "Usa el mismo encuadre para el boceto y su contenido final.",
+        "Al acercar el dispositivo, revela la foto en diagonal y desplaza las guías hacia los bordes.",
+        "Sincroniza el titular de la izquierda con la última etapa del recorrido."
+      ],
+      "ejemplo": "Un estudio presenta el antes y el después del diseño de una aplicación para correr.",
+      "imagen": "editorial11.webp",
+      "fuente": "https://recent.design/i/wjy5a5w-website-case-study-transition",
+      "inspiracion": "https://recent.design/i/wjy5a5w-website-case-study-transition"
+    },
+    {
+      "id": "turnoArcilla22",
+      "area": "web",
+      "titulo": "Elegir una sesión del taller",
+      "ruta": "#metodo/turnoArcilla22",
+      "grupo": "blocks",
+      "categoria": "Sección web",
+      "tipo": "CSS",
+      "objetivo": "Deja que una persona compare horarios de taller sin perder la fotografía ni el tipo de clase que está reservando.",
+      "pasos": [
+        "Fija la identidad y la fotografía del taller en una columna.",
+        "Ordena las sesiones por fecha y mueve el indicador al turno elegido.",
+        "Actualiza el nombre de la sesión al pulsar y conserva el foco en la opción elegida."
+      ],
+      "ejemplo": "Un taller de cerámica permite elegir horario para una primera sesión de torno.",
+      "imagen": "estampas11.webp",
+      "fuente": "https://promptmotionsite.com/aurora-onboard",
+      "inspiracion": "https://promptmotionsite.com/aurora-onboard"
+    },
+    {
+      "id": "fueraCampo22",
+      "area": "web",
+      "titulo": "Contraplano en diagonal",
+      "ruta": "#metodo/fueraCampo22",
+      "grupo": "blocks",
+      "categoria": "Scroll",
+      "tipo": "CSS",
+      "objetivo": "Conecta dos planos de una misma pieza audiovisual con una abertura oblicua y conserva su título.",
+      "pasos": [
+        "Alinea los planos en una ventana fija.",
+        "Desliza la abertura oblicua y compensa su desplazamiento dentro del plano entrante.",
+        "Cambia el pie de imagen cuando la abertura ya haya cruzado el centro."
+      ],
+      "ejemplo": "El micrositio de un estudio de cine alterna un plano de la pista y otro de las crestas.",
+      "imagen": "archivo011.webp",
+      "fuente": "https://promptmotionsite.com/scrollhaus-mirage",
+      "inspiracion": "https://promptmotionsite.com/scrollhaus-mirage"
+    },
+    {
+      "id": "contactos22",
+      "area": "web",
+      "titulo": "Dos filas de contactos",
+      "ruta": "#metodo/contactos22",
+      "grupo": "blocks",
+      "categoria": "Scroll",
+      "tipo": "CSS",
+      "objetivo": "Compara una serie de formas geométricas en dos filas que se desplazan en sentidos opuestos.",
+      "pasos": [
+        "Compón dos tiras del mismo ancho, cada una con su secuencia de planos.",
+        "Mueve las tiras en sentidos opuestos con un progreso compartido.",
+        "Fija el encabezado y los márgenes para que el gesto solo cambie las fotografías."
+      ],
+      "ejemplo": "Una exposición de fotografía empareja formas rectas y curvas en una mesa de contactos.",
+      "imagen": "prisma.webp",
+      "fuente": "https://tympanus.net/Development/OnScrollColumnsRows/",
+      "inspiracion": "https://tympanus.net/Development/OnScrollColumnsRows/"
+    },
+    {
+      "id": "contraforma22",
+      "area": "web",
+      "titulo": "Contraforma de una escultura",
+      "ruta": "#metodo/contraforma22",
+      "grupo": "blocks",
+      "categoria": "Sección web",
+      "tipo": "CSS",
+      "objetivo": "Presenta una sola escultura a través de tres siluetas que cambian el encuadre.",
+      "pasos": [
+        "Superpón tres recortes con el mismo registro de imagen.",
+        "Escala y atenúa cada recorte para conservar el centro durante el relevo.",
+        "Vincula los botones a formas fijas para comparar cuánto cambia la lectura."
+      ],
+      "ejemplo": "Una exposición de diseño muestra una escultura de papel en encuadres circular, romboidal y vertical.",
+      "imagen": "estampas11.webp",
+      "fuente": "https://tympanus.net/Development/OnScrollShapeMorph/",
+      "inspiracion": "https://tympanus.net/Development/OnScrollShapeMorph/"
+    },
+    {
+      "id": "pase22",
+      "area": "web",
+      "titulo": "Pase de colección",
+      "ruta": "#metodo/pase22",
+      "grupo": "blocks",
+      "categoria": "Tiendas",
+      "tipo": "CSS",
+      "objetivo": "Revela la cara posterior de un pase coleccionable con una inclinación breve y controlada.",
+      "pasos": [
+        "Mantén el pase en perspectiva y centra la insignia sobre su eje.",
+        "Inclina el plano y deja que la banda y el sello lleguen después.",
+        "Usa el botón para fijar o soltar la vista y conserva la lectura del número."
+      ],
+      "ejemplo": "Pase de una colección cultural con acceso de un día y número de serie.",
+      "fuente": "https://designspells.com/spells/ghost-pass-animation-on-aave",
+      "inspiracion": "https://designspells.com/spells/ghost-pass-animation-on-aave"
+    },
+    {
+      "id": "orbe22",
+      "area": "web",
+      "titulo": "Selector de orbes",
+      "ruta": "#metodo/orbe22",
+      "grupo": "fx",
+      "categoria": "Controles",
+      "tipo": "CSS",
+      "objetivo": "Permite comparar perfiles de voz con una señal visual de actividad y un nombre legible.",
+      "pasos": [
+        "Presenta las opciones alrededor de un único centro visual.",
+        "Al seleccionar un perfil, fija el halo y actualiza su etiqueta.",
+        "La onda es decorativa y no solicita micrófono ni reproduce audio."
+      ],
+      "ejemplo": "Selector visual de perfiles para una herramienta de voz.",
+      "fuente": "https://designspells.com/spells/orb-picker-in-elevenlabs",
+      "inspiracion": "https://designspells.com/spells/orb-picker-in-elevenlabs"
+    },
+    {
+      "id": "editorial22",
+      "area": "web",
+      "titulo": "Elegir montura de gafas",
+      "ruta": "#metodo/editorial22",
+      "grupo": "blocks",
+      "categoria": "Tiendas",
+      "tipo": "CSS",
+      "objetivo": "Da protagonismo a la montura y deja accesibles el modelo, el precio y la selección de talla.",
+      "pasos": [
+        "Mantén la foto del producto como ancla editorial.",
+        "Haz respirar la montura con una deriva corta de escala y posición.",
+        "Deja visible la talla elegida y el estado de guardado."
+      ],
+      "ejemplo": "Página editorial de unas gafas deportivas con elección de talla y guardado.",
+      "imagen": "coleccion12.webp",
+      "fuente": "https://refero.design/screens/e64a7413-87ec-4c29-bf0a-1bc767882e5e?app_id%5Bid%5D%5B%5D=212&source=search",
+      "inspiracion": "https://refero.design/screens/e64a7413-87ec-4c29-bf0a-1bc767882e5e?app_id%5Bid%5D%5B%5D=212&source=search"
+    },
+    {
+      "id": "conexion22",
+      "area": "web",
+      "titulo": "Estado de vinculación",
+      "ruta": "#metodo/conexion22",
+      "grupo": "fx",
+      "categoria": "Datos",
+      "tipo": "CSS",
+      "objetivo": "Explica el estado de una conexión bancaria y la fecha del último movimiento sincronizado.",
+      "pasos": [
+        "Muestra el banco y el permiso solicitado antes de iniciar.",
+        "Haz avanzar el indicador dentro de una pista estable.",
+        "Deja visible el resultado más reciente y una acción de actualización."
+      ],
+      "ejemplo": "Panel de conexión de cuenta con estado, permiso y hora de sincronización.",
+      "fuente": "https://refero.design/screens/19f7febe-8b8f-4dc8-9dcb-0886807c8ad2?source=screenshots-similar-app-24796b60-cea3-49f3-a22c-9eec731fcdf3",
+      "inspiracion": "https://refero.design/screens/19f7febe-8b8f-4dc8-9dcb-0886807c8ad2?source=screenshots-similar-app-24796b60-cea3-49f3-a22c-9eec731fcdf3"
+    },
+    {
+      "id": "copiar22",
+      "area": "web",
+      "titulo": "Confirmación de copia",
+      "ruta": "#metodo/copiar22",
+      "grupo": "fx",
+      "categoria": "Controles",
+      "tipo": "CSS",
+      "objetivo": "Previsualiza la confirmación visual de una copia junto a la línea seleccionada, sin acceder al portapapeles.",
+      "pasos": [
+        "Mantén el fragmento legible y destaca una sola línea.",
+        "Muestra una marca de confirmación en la vista previa.",
+        "Pulsa otra vez para volver al estado inicial."
+      ],
+      "ejemplo": "Vista previa local de confirmación de copia, sin modificar el portapapeles.",
+      "fuente": "https://motion.dev/examples/react-copy-button",
+      "inspiracion": "https://motion.dev/examples/react-copy-button"
+    },
+    {
+      "id": "capitalClara22",
+      "area": "web",
+      "titulo": "Capital claro",
+      "ruta": "#metodo/capitalClara22",
+      "grupo": "blocks",
+      "categoria": "Sección web",
+      "tipo": "CSS",
+      "objetivo": "Compara el rendimiento y el riesgo de tres carteras sin perder de vista el objetivo ni el plazo.",
+      "pasos": [
+        "Mantén fija la pregunta de inversión mientras cambian tres carteras.",
+        "Separa rendimiento, riesgo y plazo en cada opción.",
+        "Deja visible la cartera elegida y su horizonte antes de continuar."
+      ],
+      "ejemplo": "Un panel financiero permite comparar perfiles antes de elegir dónde distribuir un ahorro.",
+      "fuente": "https://www.ripplix.com/library/scroll-square-finance",
+      "inspiracion": "https://www.ripplix.com/library/scroll-square-finance"
+    },
+    {
+      "id": "capitulosValor22",
+      "area": "web",
+      "titulo": "Valor por etapas",
+      "ruta": "#metodo/capitulosValor22",
+      "grupo": "blocks",
+      "categoria": "Scroll",
+      "tipo": "CSS",
+      "objetivo": "Explica cómo cambia el valor de una inversión a lo largo de sus etapas, con el concepto y la evidencia visual juntos.",
+      "pasos": [
+        "Acumula los títulos de cada etapa en una columna fija.",
+        "Cambia la fotografía y la cifra al avanzar por la secuencia.",
+        "Mantén una frase breve que explique qué mueve cada resultado."
+      ],
+      "ejemplo": "Una cooperativa presenta el recorrido de una inversión desde la aportación hasta el impacto local.",
+      "imagen": "proyectos.webp",
+      "fuente": "https://www.ripplix.com/library/features-scroll-j-vers-marketing",
+      "inspiracion": "https://www.ripplix.com/library/features-scroll-j-vers-marketing"
+    },
+    {
+      "id": "menuAtlas22",
+      "area": "web",
+      "titulo": "Índice con contexto",
+      "ruta": "#metodo/menuAtlas22",
+      "grupo": "blocks",
+      "categoria": "Sección web",
+      "tipo": "CSS",
+      "objetivo": "Ayuda a explorar un estudio por tipo de trabajo y anticipa cada categoría con una imagen distinta.",
+      "pasos": [
+        "Agrupa los enlaces por disciplina y mantén un encabezado de categoría.",
+        "Al enfocar o elegir un enlace, cambia la imagen de contexto.",
+        "Conserva una acción clara para abrir todos los proyectos de esa disciplina."
+      ],
+      "ejemplo": "El menú de un estudio creativo permite encontrar proyectos de identidad, espacio o producto antes de entrar a cada caso.",
+      "imagen": "proyectos.webp",
+      "fuente": "https://www.ripplix.com/library/categories-hover-trawelt-corporatemp4",
+      "inspiracion": "https://www.ripplix.com/library/categories-hover-trawelt-corporatemp4"
+    },
+    {
+      "id": "pulsoEquipo22",
+      "area": "web",
+      "titulo": "Consumo del equipo",
+      "ruta": "#metodo/pulsoEquipo22",
+      "grupo": "fx",
+      "categoria": "Datos",
+      "tipo": "CSS",
+      "objetivo": "Permite localizar qué recurso se acerca a su límite y comparar el consumo del equipo en una sola vista.",
+      "pasos": [
+        "Compara almacenamiento, automatizaciones y miembros desde el mismo panel.",
+        "Muestra el límite junto al uso actual y deja un margen visible hasta el umbral.",
+        "Cambia el detalle seleccionado sin ocultar el resumen del equipo."
+      ],
+      "ejemplo": "Una persona administradora revisa el consumo antes de ampliar la capacidad del espacio de trabajo.",
+      "fuente": "https://shadcnspace.com/blocks/dashboard-ui/dashboard-shell",
+      "inspiracion": "https://shadcnspace.com/blocks/dashboard-ui/dashboard-shell"
+    },
+    {
+      "id": "tablaPlanes22",
+      "area": "web",
+      "titulo": "Suscripciones activas",
+      "ruta": "#metodo/tablaPlanes22",
+      "grupo": "fx",
+      "categoria": "Datos",
+      "tipo": "CSS",
+      "objetivo": "Ayuda a revisar el estado y la próxima renovación de cada servicio desde una tabla con detalle contextual.",
+      "pasos": [
+        "Ordena servicios por estado y fecha de renovación en columnas legibles.",
+        "Selecciona una fila para destacar el plan y abrir su resumen lateral.",
+        "Mantén el importe y la próxima fecha a la vista antes de gestionar el servicio."
+      ],
+      "ejemplo": "Una responsable de operaciones comprueba las suscripciones del equipo y detecta la siguiente renovación.",
+      "fuente": "https://shadcnspace.com/blog/build-data-tables-using-shadcn-ui-tanstack-table",
+      "inspiracion": "https://shadcnspace.com/blog/build-data-tables-using-shadcn-ui-tanstack-table"
+    },
+    {
+      "id": "envioFactura22",
+      "area": "web",
+      "titulo": "Entrega de factura",
+      "ruta": "#metodo/envioFactura22",
+      "grupo": "fx",
+      "categoria": "Controles",
+      "tipo": "CSS",
+      "objetivo": "Ayuda a elegir cómo entregar una factura y deja claro el destino y el formato antes de confirmarla.",
+      "pasos": [
+        "Presenta los canales de entrega como opciones visibles en un grupo compacto.",
+        "Actualiza el resumen con el destino y el tipo de archivo de la opción elegida.",
+        "Mantén el importe y el estado de preparación constantes durante el cambio."
+      ],
+      "ejemplo": "Una persona de administración prepara una factura para compartirla por el canal preferido del cliente.",
+      "fuente": "https://shadcnspace.com/components/button-group",
+      "inspiracion": "https://shadcnspace.com/components/button-group"
+    },
+    {
+      "id": "griffinCuenta22",
+      "area": "web",
+      "titulo": "Tarjeta y categorías de gasto",
+      "ruta": "#metodo/griffinCuenta22",
+      "grupo": "blocks",
+      "categoria": "Tiendas",
+      "tipo": "CSS",
+      "objetivo": "Presenta una cuenta integrada con tarjeta metálica y controles de gasto sin atribuirle saldos ni resultados reales.",
+      "pasos": [
+        "Ancla la identidad en una tarjeta con una fotografía editorial recortada.",
+        "Agrupa los controles de cuenta en una superficie secundaria clara.",
+        "Permite cambiar entre tarjeta, categorías y actividad de ejemplo."
+      ],
+      "ejemplo": "Interfaz conceptual de una cuenta bancaria integrada con controles de gasto y datos ilustrativos.",
+      "imagen": "proyectos.webp",
+      "fuente": "https://godly.design/website/griffin/",
+      "inspiracion": "https://godly.design/website/griffin/"
+    },
+    {
+      "id": "agentworkNotas22",
+      "area": "web",
+      "titulo": "Notas de proyecto con fuente",
+      "ruta": "#metodo/agentworkNotas22",
+      "grupo": "blocks",
+      "categoria": "Galerías",
+      "tipo": "CSS",
+      "objetivo": "Relaciona cada imagen de material con una nota breve y la ficha de muestra de la que procede.",
+      "pasos": [
+        "Presenta las imágenes como resultados visuales de una búsqueda de interiorismo.",
+        "Al tocar una muestra, enseña su fragmento y referencia local.",
+        "Mantén la cita junto a la imagen para que el contexto no se pierda."
+      ],
+      "ejemplo": "Panel de búsqueda visual para un proyecto de interiorismo con notas y procedencia de muestra.",
+      "imagen": "materia12.webp",
+      "fuente": "https://godly.design/website/agentwork/",
+      "inspiracion": "https://godly.design/website/agentwork/"
     },
     {
       "id": "corteLab",
@@ -4162,92 +4990,6 @@
       "inspiracion": "https://motionin.design/gallery/cipher"
     },
     {
-      "id": "durazno",
-      "area": "web",
-      "titulo": "Pliegues de melocotón",
-      "ruta": "#metodo/durazno",
-      "grupo": "fx",
-      "categoria": "Movimiento",
-      "tipo": "CSS",
-      "objetivo": "Cruza bandas cálidas que se pliegan en direcciones opuestas.",
-      "pasos": [
-        "Compón bandas con un degradado radial repetido.",
-        "Mueve el campo cálido en un solo plano.",
-        "Recorta el encuadre como una lámina editorial."
-      ],
-      "ejemplo": "Da calidez a una colección de diseño.",
-      "fuente": "https://www.affectui.com/"
-    },
-    {
-      "id": "irisColor",
-      "area": "web",
-      "titulo": "Iris de color",
-      "ruta": "#metodo/irisColor",
-      "grupo": "fx",
-      "categoria": "Movimiento",
-      "tipo": "CSS",
-      "objetivo": "Abre una pupila en el centro de un degradado de luz violeta.",
-      "pasos": [
-        "Fija los anillos en un mismo centro.",
-        "Anima un diafragma circular con pulsos suaves.",
-        "Mantén la pupila como punto de contraste."
-      ],
-      "ejemplo": "Enmarca el logotipo de un festival musical.",
-      "fuente": "https://www.affectui.com/",
-      "credito": "affectUI"
-    },
-    {
-      "id": "lagunaColor",
-      "area": "web",
-      "titulo": "Laguna de luz",
-      "ruta": "#metodo/lagunaColor",
-      "grupo": "fx",
-      "categoria": "Movimiento",
-      "tipo": "CSS",
-      "objetivo": "Cruza haces acuáticos de distinta anchura sobre un azul profundo.",
-      "pasos": [
-        "Coloca haces azulados en una diagonal.",
-        "Cruza bandas de distinta anchura con pausas.",
-        "Reserva un margen tipográfico junto al agua."
-      ],
-      "ejemplo": "Presenta una guía de deportes acuáticos.",
-      "fuente": "https://www.affectui.com/"
-    },
-    {
-      "id": "pisoLuz",
-      "area": "web",
-      "titulo": "Luz desde el borde",
-      "ruta": "#metodo/pisoLuz",
-      "grupo": "fx",
-      "categoria": "Movimiento",
-      "tipo": "CSS",
-      "objetivo": "Eleva los reflejos desde abajo y deja el centro para el titular.",
-      "pasos": [
-        "Ancla el resplandor bajo el borde.",
-        "Deja que la luz suba en capas lentamente.",
-        "Construye el titular como una marquesina nocturna."
-      ],
-      "ejemplo": "Ilumina la base de una invitación nocturna.",
-      "fuente": "https://www.affectui.com/"
-    },
-    {
-      "id": "lineasFondo",
-      "area": "web",
-      "titulo": "Cuadrícula en fuga",
-      "ruta": "#metodo/lineasFondo",
-      "grupo": "fx",
-      "categoria": "Movimiento",
-      "tipo": "CSS",
-      "objetivo": "Desplaza una perspectiva de líneas hacia el horizonte.",
-      "pasos": [
-        "Cruza dos patrones ortogonales.",
-        "Inclina la cuadrícula hacia un horizonte bajo.",
-        "Usa coordenadas pequeñas para sugerir un plano técnico."
-      ],
-      "ejemplo": "Da perspectiva a una interfaz de datos.",
-      "fuente": "https://www.affectui.com/"
-    },
-    {
       "id": "cargaReflejo",
       "area": "web",
       "titulo": "Esqueleto con reflejo",
@@ -4582,24 +5324,6 @@
       ],
       "ejemplo": "Un feed explica cuándo los datos nuevos ya están listos.",
       "fuente": "https://motion.dev/docs/react-layout-animations"
-    },
-    {
-      "id": "tirasFisheye9",
-      "area": "web",
-      "titulo": "Archivo en expansión",
-      "ruta": "#metodo/tirasFisheye9",
-      "grupo": "blocks",
-      "categoria": "Sección web",
-      "tipo": "CSS",
-      "objetivo": "Acomoda una galería de tiras y amplía la imagen enfocada con un efecto fisheye.",
-      "pasos": [
-        "Distribuye una serie de tiras en una línea de archivo.",
-        "Comprime las vecinas mientras una tira se ensancha y curva.",
-        "Devuelve el conjunto a su ritmo y enfoca la siguiente imagen."
-      ],
-      "ejemplo": "Un portafolio ofrece una mirada panorámica sin cambiar de página.",
-      "imagen": "campana.webp",
-      "fuente": "https://www.awwwards.com/websites/animation/"
     },
     {
       "id": "cierreContacto9",
@@ -5095,40 +5819,6 @@
       ],
       "ejemplo": "Una colección de moda pasa del índice de taller al retrato de la prenda.",
       "imagen": "editorial11.webp",
-      "fuente": "https://www.awwwards.com/websites/3d/"
-    },
-    {
-      "id": "glyphCurrent9",
-      "area": "web",
-      "titulo": "Corriente de glifos",
-      "ruta": "#metodo/glyphCurrent9",
-      "grupo": "fx",
-      "categoria": "Tipografía",
-      "tipo": "Canvas",
-      "objetivo": "Hacer que una palabra se curve como una cinta arrastrada por agua.",
-      "pasos": [
-        "Distribuye letras sobre una curva móvil.",
-        "Gira cada carácter según la tangente.",
-        "Desplaza la onda con el puntero."
-      ],
-      "ejemplo": "Una portada editorial convierte su título en una corriente tipográfica.",
-      "fuente": "https://www.awwwards.com/websites/3d/"
-    },
-    {
-      "id": "rippleSpiral9",
-      "area": "web",
-      "titulo": "Espiral de ondas",
-      "ruta": "#metodo/rippleSpiral9",
-      "grupo": "fx",
-      "categoria": "Fondos",
-      "tipo": "Canvas",
-      "objetivo": "Unir anillos de agua y una espiral en una superficie que respira.",
-      "pasos": [
-        "Traza anillos con amplitud creciente.",
-        "Desfasa cada onda hasta formar una espiral.",
-        "Desplaza el foco al puntero."
-      ],
-      "ejemplo": "Un micrositio de arte explora el eco de un gesto sobre agua abstracta.",
       "fuente": "https://www.awwwards.com/websites/3d/"
     },
     {
@@ -5702,6 +6392,7 @@
         "ancla12",
         "cristalRutas",
         "amplia12",
+        "escala22",
         "prado9",
         "rueda12",
         "carga9",
@@ -5709,6 +6400,9 @@
         "indice12",
         "forno9",
         "sala16",
+        "microchipTaller22",
+        "cotaFria22",
+        "bitacora22",
         "burbujas",
         "texto12",
         "menuUmbral9",
@@ -5734,6 +6428,27 @@
         "irisLab",
         "papelRoto",
         "giroBanco",
+        "ramas22",
+        "lamina22",
+        "guion22",
+        "plano22",
+        "turnoArcilla22",
+        "fueraCampo22",
+        "contactos22",
+        "contraforma22",
+        "pase22",
+        "orbe22",
+        "editorial22",
+        "conexion22",
+        "copiar22",
+        "capitalClara22",
+        "capitulosValor22",
+        "menuAtlas22",
+        "pulsoEquipo22",
+        "tablaPlanes22",
+        "envioFactura22",
+        "griffinCuenta22",
+        "agentworkNotas22",
         "corteLab",
         "cumbre",
         "taza",
@@ -5834,11 +6549,6 @@
         "mapaPixel",
         "pistaSalto",
         "bolsaAscii",
-        "durazno",
-        "irisColor",
-        "lagunaColor",
-        "pisoLuz",
-        "lineasFondo",
         "cargaReflejo",
         "pieMenu",
         "cristalEstadia",
@@ -5858,13 +6568,10 @@
         "iaFuente9",
         "deshacerEnvio9",
         "pullRefresh9",
-        "tirasFisheye9",
         "cierreContacto9",
         "tooltipOrbita9",
         "capitulosAcordeon9",
         "pleatOrbit9",
-        "glyphCurrent9",
-        "rippleSpiral9",
         "depthBloom9",
         "relojMecanico9",
         "pistonArmonico9",
@@ -6001,11 +6708,8 @@
         "huecoFotos",
         "giroBanco",
         "pulso",
-        "irisColor",
         "reticulas",
-        "durazno",
         "pieMenu",
-        "lagunaColor",
         "consolaAgente",
         "cargaReflejo",
         "hilosLuz",
@@ -6103,7 +6807,6 @@
         "rostroBot",
         "movilGiro",
         "reticulas",
-        "irisColor",
         "folioLab",
         "biblio",
         "cintaLab",
@@ -6269,11 +6972,6 @@
       "nombre": "affectUI",
       "objetivo": "Efectos para acompañar una espera, mostrar un resultado o presentar una acción. Ejemplos de Trama inspirados en el catálogo.",
       "ids": [
-        "durazno",
-        "pisoLuz",
-        "lineasFondo",
-        "irisColor",
-        "lagunaColor",
         "counterPop",
         "cargaReflejo",
         "inMask"
@@ -6296,11 +6994,6 @@
       "nombre": "Backgrounds Supply",
       "objetivo": "Prueba pliegues, anillos de luz y texturas en movimiento. Ejemplos de Trama inspirados en el catálogo.",
       "ids": [
-        "irisColor",
-        "lagunaColor",
-        "durazno",
-        "pisoLuz",
-        "lineasFondo",
         "moire",
         "silk",
         "puntosPuente"
@@ -6532,6 +7225,7 @@
         "carga9",
         "capas12",
         "forno9",
+        "bitacora22",
         "cueva9",
         "helicoide9",
         "folioLab",
@@ -7081,6 +7775,106 @@
     {
       "nombre": "GSAP · ScrollSmoother",
       "url": "https://gsap.com/docs/v3/Plugins/ScrollSmoother/"
+    },
+    {
+      "nombre": "Godly · LocalCan",
+      "url": "https://godly.design/website/localcan/"
+    },
+    {
+      "nombre": "Godly · Gumloop",
+      "url": "https://godly.design/website/gumloop/"
+    },
+    {
+      "nombre": "Recent · Button Film Peel",
+      "url": "https://recent.design/i/y7fky88-save-button-film-peel"
+    },
+    {
+      "nombre": "Godly · Posts",
+      "url": "https://godly.design/posts/"
+    },
+    {
+      "nombre": "Recent · Website Transition",
+      "url": "https://recent.design/i/wjy5a5w-website-case-study-transition"
+    },
+    {
+      "nombre": "Design Spells · Flighty",
+      "url": "https://designspells.com/spells/skeuomorphic-passport-with-flippable-pages-in-flighty"
+    },
+    {
+      "nombre": "Tana Elephant · Prompt Motion Site",
+      "url": "https://promptmotionsite.com/tana-elephant-sections"
+    },
+    {
+      "nombre": "Aurora Onboard · Prompt Motion Site",
+      "url": "https://promptmotionsite.com/aurora-onboard"
+    },
+    {
+      "nombre": "Mirage · Prompt Motion Site",
+      "url": "https://promptmotionsite.com/scrollhaus-mirage"
+    },
+    {
+      "nombre": "On-Scroll Column & Row Animations · Codrops",
+      "url": "https://tympanus.net/Development/OnScrollColumnsRows/"
+    },
+    {
+      "nombre": "On-Scroll Shape Morph · Codrops",
+      "url": "https://tympanus.net/Development/OnScrollShapeMorph/"
+    },
+    {
+      "nombre": "Design Spells · Ghost Pass en Aave",
+      "url": "https://designspells.com/spells/ghost-pass-animation-on-aave"
+    },
+    {
+      "nombre": "Design Spells · selector de orbes en ElevenLabs",
+      "url": "https://designspells.com/spells/orb-picker-in-elevenlabs"
+    },
+    {
+      "nombre": "Refero · SSENSE, animación de imagen principal",
+      "url": "https://refero.design/screens/e64a7413-87ec-4c29-bf0a-1bc767882e5e?app_id%5Bid%5D%5B%5D=212&source=search"
+    },
+    {
+      "nombre": "Refero · Revolut, estado de carga y conexión",
+      "url": "https://refero.design/screens/19f7febe-8b8f-4dc8-9dcb-0886807c8ad2?source=screenshots-similar-app-24796b60-cea3-49f3-a22c-9eec731fcdf3"
+    },
+    {
+      "nombre": "Motion · botón de copia animado",
+      "url": "https://motion.dev/examples/react-copy-button"
+    },
+    {
+      "nombre": "Ripplix · Finance Scroll Showcase",
+      "url": "https://www.ripplix.com/library/scroll-square-finance"
+    },
+    {
+      "nombre": "Ripplix · Features Scroll J Vers",
+      "url": "https://www.ripplix.com/library/features-scroll-j-vers-marketing"
+    },
+    {
+      "nombre": "Ripplix · Hover Drone CI",
+      "url": "https://www.ripplix.com/library/hover-drone-ci-development-tools"
+    },
+    {
+      "nombre": "Ripplix · Categories Hover Trawelt",
+      "url": "https://www.ripplix.com/library/categories-hover-trawelt-corporatemp4"
+    },
+    {
+      "nombre": "Shadcn Space · Dashboard Shell",
+      "url": "https://shadcnspace.com/blocks/dashboard-ui/dashboard-shell"
+    },
+    {
+      "nombre": "Shadcn Space · Data Tables / TanStack Table",
+      "url": "https://shadcnspace.com/blog/build-data-tables-using-shadcn-ui-tanstack-table"
+    },
+    {
+      "nombre": "Shadcn Space · Button Group",
+      "url": "https://shadcnspace.com/components/button-group"
+    },
+    {
+      "nombre": "Godly.design · Griffin",
+      "url": "https://godly.design/website/griffin/"
+    },
+    {
+      "nombre": "Godly.design · Agentwork",
+      "url": "https://godly.design/website/agentwork/"
     },
     {
       "nombre": "Codrops · Selección de demostraciones",

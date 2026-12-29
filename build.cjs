@@ -5,9 +5,10 @@ const js=f=>read(f+'.js')+'\n',base=js('visual').split('const demoBase=')[0],vis
 const packs9=['focos9','cristal9','patrones9','portadas9'];
 const source=['web1','web2','web3','web4','web5','web6','web7','web8','temas','tacto','taller','paseo','esculturas','impresion','opticas','kinetic9','ingenios9','manos9'];
 const root=js('catalogo')+js('referencias')+js('scout')+js('fuentes9')+base+js('motor')+js('movimiento')+js('gestos')+js('sitios')+js('vitrina')+js('muestras')+js('mas')+js('indicadores9')+js('series')+js('portales')+js('autor')+js('interacciones')+packs9.map(js).join(';\n')+js('relatos9')+js('rutas9');
-const talleres=js('taller12')+js('curados12')+js('universo13')+js('galaxia13')+js('casos13')+js('sala16')+js('turno16');
+const seleccion=['godly22','editorial22','gestos22','ripplix22','space22','productos22'];
+const talleres=seleccion.map(js).join('\n')+js('taller12')+js('curados12')+js('universo13')+js('galaxia13')+js('casos13')+js('sala16')+js('turno16');
 const generalFiles=['ux','estudio','paleta','secuencias','formularios11','interfaces12','general13'].filter(k=>fs.existsSync('src/'+k+'.js'));
-const full=vm.runInNewContext(root+source.map(js).join('\n')+talleres+'\n;({categories,order,webFx,methods,recent,demand,popular,collections,sources,scenes})');
+const full=vm.runInNewContext(root+source.map(js).join('\n')+talleres+'\n;({categories,order,webFx,methods,recent,demand,popular,collections,sources,scenes,siteIds,blockIds,scoutLinks})');
 const {categories,order,webFx,methods,recent,demand,popular,collections,sources,scenes}=full;
 // Una selección compartida para el índice, el buscador y los módulos que se publican.
 const retired=Object.values(JSON.parse(read('seleccion12.json'))).join(' ').trim().split(/\s+/);
@@ -44,9 +45,13 @@ const subset=lst=>lst.map(id=>{
  return row
 });
 const common=new Set('gsap css html codigo ui'.split(' '));
-const grouped={},lite={},inline=[],files={},story9={},cssByPack={};
+const grouped={},lite={},inline=[],files={},story9={},baseStories={},cssByPack={};
 for(const [id,d] of Object.entries(webFx)){
  if(d.css){if(d.story&&id.endsWith('9')){story9[id]=[d.motion,d.sub];lite[id]={color:d.color,chunk:d.asset==='mundos.webp'?'relatos9':'rutas9',preset:true}}
+ if(d.story&&!id.endsWith('9')){
+   baseStories[id]=[d.motion,d.sub];
+   lite[id]={color:d.color,chunk:'historias',preset:true};
+ }
  if(!d.story){
   const src=d.pack||(d.lab?'muestras':'gestos');
   const list=cssByPack[src]??=[];
@@ -87,11 +92,28 @@ const dataGeneral=order.map(id=>{
  return 'D('+json([id,d.bg,d.body,d.css,d.range]).slice(1,-1)+','+(d.js?.toString()||'null')+','+json(d.tip)+');'
 });
 chunk('general','"use strict";\nObject.assign(methods,'+json(detailed)+');\n'+vis.slice(0,vis.indexOf('const mist='))+'\n'+dataGeneral.join('\n')+'\n'+js('secuencias'));
+// Solo se mandan los títulos y movimientos de las portadas antes de que se acerquen al visor.
+const siteText=js('sitios');
+const startStory=siteText.indexOf('function registerStory(');
+const startScreens=siteText.indexOf('\n{\n const p=storyPhoto',startStory);
+const endScreens=siteText.indexOf('const broadGroups=');
+assert(startStory>0&&startScreens>startStory&&endScreens>startScreens);
+const galleryPatch=siteText.indexOf('// Dirección fotográfica');
+assert(galleryPatch>endScreens);
+const siteRuntime=siteText.slice(0,startScreens)+'\n'+siteText.slice(endScreens,galleryPatch);
+chunk('historias','(()=>{const siteIds=[],blockIds=[];\n'+siteText.slice(startStory,endScreens)+siteText.slice(galleryPatch)+js('vitrina')+js('portales')+js('autor')+'})();');
+const directory=vm.runInNewContext(js('fuentes22')+';({bases22,seleccion22})');
+const inspirationIds=directory.bases22.flatMap(s=>s.ids);
+const inspos22=Object.fromEntries(inspirationIds.map(id=>[id,sources[methods[id].ref]]));
+assert.deepEqual([...directory.seleccion22].sort(),[...inspirationIds].sort());
+assert.deepEqual([...inspirationIds].sort(),Object.keys(webFx).filter(k=>k.endsWith('22')).sort());
+for(const s of directory.bases22)for(const id of s.ids)methods[id].terms+=' '+s.name+' inspiracion';
+chunk('inspiracion',js('fuentes22')+decl({inspos22})+js('inspiracion22'));
 chunk('panel',js('panel'));
 chunk('integrar9',js('integrar9'));
 for(const k of ['relatos9','rutas9'])chunk(k,js(k));
 chunk('cursos',js('aprende'));
-const small=decl({canvasPacks:Object.keys(grouped),story9,categories,sources:Object.fromEntries(Object.entries(sources).filter(([k])=>!k.startsWith('ref')&&!js('scout').includes("['"+k+"',"))),order,fichas:subset([...order,...Object.keys(lite)]),recent,demand,popular,collections,files});
+const small=decl({canvasPacks:Object.keys(grouped),story9,baseStories,categories,sources:Object.fromEntries(Object.entries(sources).filter(([k])=>!Object.values(full.scoutLinks).includes(k)&&!js('scout').includes("['"+k+"',"))),order,fichas:subset([...order,...Object.keys(lite)]),recent,demand,popular,collections,files});
 const unpack=`function tramaCSS(prefix,rows){
  for(const [id,markup,style,background,frames,seconds,asset,transition,tip,example,steps,ref] of rows){
   const d=webFx[id];Object.assign(d,{css:true,markup,style:prefix+style,background,frames,seconds,asset,transition});
@@ -105,8 +127,9 @@ for(const [id,title,category,goal,terms,flag,chunk] of fichas)methods[id]={id,ti
 const loadLite=`for(const [id,,,,,color,chunk] of fichas)if(chunk)webFx[id]={color,chunk,preset:!canvasPacks.includes(chunk)};
 fichas.length=0;
 `;
-const lazyStory='for(const [id,[motion,sub]] of Object.entries(story9)){siteIds.push(id);Object.assign(webFx[id],{motion,sub,preset:true,story:true})}\\n'.replace('\\n','\n');
-const bundle='"use strict";\n'+small+unpack+js('scout')+base+js('motor')+js('movimiento')+loadLite+js('sitios')+js('vitrina')+js('portales')+js('autor')+lazyStory+js('carga')+js('premios')+js('indice')+js('recursos')+js('puentes')+js('galeria')+js('prompts')+decl({pasosBase:JSON.parse(read('pasosSitios9.json'))})+js('ayuda9')+js('app')+js('orbita13')+js('umbral9');
+const lazyStory='siteIds.push(...'+json(full.siteIds)+');blockIds.push(...'+json(full.blockIds)+');\n'+
+ 'for(const [id,[motion,sub]] of Object.entries({...baseStories,...story9}))Object.assign(webFx[id],{motion,sub,preset:true,story:true});\n';
+const bundle='"use strict";\n'+small+unpack+js('scout')+base+js('motor')+js('movimiento')+loadLite+siteRuntime+lazyStory+js('carga')+js('premios')+js('indice')+js('recursos')+js('puentes')+js('galeria')+js('prompts')+decl({pasosBase:JSON.parse(read('pasosSitios9.json'))})+js('ayuda9')+js('app')+js('orbita13')+js('umbral9');
 // Verificación independiente en cada compilación. También detecta pérdidas al reanudar.
 const catalog=vm.runInNewContext(bundle.replace(js('carga'),'').split('const preferStill=')[0]+';({methods,order,motionIDs,motionNames,webFx,collections,alexKeys,alexRepos})');
 const uniq=(items,where)=>assert.equal(items.length,new Set(items).size,'Duplicado en '+where);
@@ -133,11 +156,11 @@ uniq(detail.premios.map(e=>e[1]),'sitios premiados');
 assert.deepStrictEqual([...detail.scoutOrder].sort(),[...detail.scouts].flatMap(r=>r.slice(5,7)).sort());
 for(const id of detail.webIds)assert(categories[methods[id].category],id);
 
-assert.equal(Object.keys(story9).length,22);assert.equal(catalog.order.length,keys12.length);assert.equal(detail.webIds.length,Object.keys(webFx).length);assert.deepStrictEqual([...catalog.order].sort(),keys12.sort());
+assert.equal(Object.keys(story9).length,22);assert.equal(Object.keys(baseStories).length+Object.keys(story9).length,full.siteIds.length+full.blockIds.length);assert.equal(catalog.order.length,keys12.length);assert.equal(detail.webIds.length,Object.keys(webFx).length);assert.deepStrictEqual([...catalog.order].sort(),keys12.sort());
 assert.equal(catalog.collections.scout[2].length,20);assert.equal(catalog.collections.premios[2].length,detail.premios.length);
 console.log('Premiados',catalog.collections.premios[2].length,'Tool Scout',catalog.collections.scout[2].length);
 chunk('trama',bundle);
-write('style.css',read('style.css').replaceAll('Inter.woff2','Trama.woff2')+'\n'+read('galeria.css')+'\n'+read('temas.css').trimEnd()+'\n'+read('sitios.css').trimEnd()+'\n'+read('amplia.css').trimEnd()+'\n'+read('limpio9.css').trimEnd()+'\n');
+write('style.css',read('style.css').replaceAll('Inter.woff2','Trama.woff2')+'\n'+read('galeria.css')+'\n'+read('temas.css').trimEnd()+'\n'+read('sitios.css').trimEnd()+'\n'+read('amplia.css').trimEnd()+'\n'+read('limpio9.css').trimEnd()+'\n'+read('inspiracion22.css').trimEnd()+'\n');
 write('index.html',read('index.html').replace('{{entrada11}}',()=>js('sala16')+js('apertura11')).replaceAll('{{totalWeb}}',Object.keys(webFx).length).replaceAll('Inter.woff2','Trama.woff2').replace(/<script defer src="catalogo\.js">[\s\S]*?<link rel="stylesheet" href="galeria\.css">/,'<script defer src="'+files.trama+'"></script>'));
 const size=f=>fs.statSync('dist/'+f).size;
 console.log('Inicial', ['index.html','marca.svg','Trama.woff2','style.css',files.trama].reduce((n,f)=>n+size(f),0),'bytes. General',size(files.general),'bytes. Bloques',Object.keys(files).length);
@@ -184,7 +207,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelector("main h
    categoria:categories[m.category],tipo:fx?fx.css?'CSS':'Canvas':m.fields?'Plantilla UX':'UI interactiva',
    objetivo:m.goal,pasos:m.steps,ejemplo:m.example,campos:m.fields,imagen:archivo||undefined,
    fuente:sources[key][1],credito:detail.reelCredits[id]||undefined,
-   inspiracion:detail.originals[id]?detail.motionLink(id):undefined,premio:detail.awardList[id]};
+   inspiracion:inspos22[id]?.[1]||(detail.originals[id]?detail.motionLink(id):undefined),premio:detail.awardList[id]};
  });
  const referencias=Array.from(new Map(Object.values(sources).map(([nombre,url])=>[url,{nombre,url}])).values());
  const contenido={
@@ -192,7 +215,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelector("main h
    sitios:fichas.filter(f=>f.grupo==='sites').length,secciones:fichas.filter(f=>f.grupo==='blocks').length,
    efectos:fichas.filter(f=>f.grupo==='fx').length,cursos:agenda.lessonOrder.length},
   cursos:agenda.lessonOrder.map(id=>({id,ruta:'#curso/'+id,...agenda.lessonsData[id]})),
-  fichas,colecciones:Object.entries(catalog.collections).map(([id,[nombre,objetivo,ids]])=>({id,nombre,objetivo,ids})),
+  inspiracion:directory.bases22,fichas,colecciones:Object.entries(catalog.collections).map(([id,[nombre,objetivo,ids]])=>({id,nombre,objetivo,ids})),
   referencias,github:projects.map(k=>'https://github.com/'+k)
  };
  fs.writeFileSync('catalogo.json',JSON.stringify(contenido,null,2)+'\n');

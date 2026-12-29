@@ -23,6 +23,7 @@ Si el nombre está ocupado, elegí uno disponible y sincronizá el campo `name` 
 
 ## Comprobación antes de cambiar enlaces
 
+- Verificá en la respuesta HTTP de la raíz las cabeceras de [dist/_headers](dist/_headers), en especial `Permissions-Policy`, `Content-Security-Policy` y `X-Content-Type-Options`. El archivo debe conservarse en la carpeta de salida.
 - Abrí la raíz sin sesión y comprobá que se reproduce la apertura y luego aparece la galería.
 - Probá `/#web/sitios`, `/#general`, `/#metodo/sala16`, `/#metodo/universo13`, `/#metodo/encuentro13`, `/#curso/scroll` y `/#panel`.
 - Tocá una ficha, verificá la descarga del HTML y comprobá las imágenes en móvil y escritorio. Revisá que el inspector mantenga el enlace al origen correcto.
@@ -39,4 +40,5 @@ Si el nuevo despliegue falla, mantené los enlaces anteriores. Para futuras actu
 - [Integración con Git](https://developers.cloudflare.com/pages/get-started/git-integration/)
 - [Configuración de compilación](https://developers.cloudflare.com/pages/configuration/build-configuration/)
 - [Configuración de Wrangler para Pages](https://developers.cloudflare.com/pages/functions/wrangler-configuration/)
+- [Cabeceras de respuesta](https://developers.cloudflare.com/pages/configuration/headers/)
 - [Dominios personalizados](https://developers.cloudflare.com/pages/configuration/custom-domains/)

@@ -12,19 +12,18 @@ Trama es una biblioteca en español de ejemplos de UI, UX y movimiento para gent
 
 ## Estado de la entrega del 29 de diciembre de 2026
 
-La versión `13.1.1` incorpora la sala de control, su [ficha reutilizable](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/sala16), la portada y las mejoras de rendimiento. Queda pendiente conectar y comprobar el dominio de Cloudflare. Antes de sincronizar, compara con la rama que se esté usando y conserva cualquier cambio posterior.
+La versión `13.1.2` incorpora la sala de control, su [ficha reutilizable](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/sala16), la portada y las mejoras de rendimiento. Queda pendiente conectar y comprobar el dominio de Cloudflare. Antes de sincronizar, compara con la rama que se esté usando y conserva cualquier cambio posterior.
 
 La web compilada contiene 274 ejemplos web y 18 fichas generales. La entrada cuenta como un solo efecto. La antigua galaxia sigue siendo reutilizable en `#metodo/universo13`. Para ofrecer nuevas ideas, da prioridad a problemas reales de interacción y conserva una única ficha cuando las variantes solo cambien la presentación.
 
 ### Cómo mantener la apertura
 
-La entrada usa los píxeles físicos de la pantalla, con un límite de 4 194 304 píxeles para equipos grandes y 4096 por eje. Ante una sucesión de cuadros lentos se simplifican reflejos y partículas sin reducir resolución. La viñeta de la apertura se compone en CSS. En la galería, `src/galeria.js` reparte las vistas visibles entre cuadros y atiende primero la seleccionada. Comprueba la entrada en vista vertical y apaisada, el giro del teléfono, el movimiento reducido y el fallo de carga de la imagen.
+El navegador recorta los planos una vez a partir de la textura. La animación usa la API Web Animations para cambiar únicamente la transformación y la opacidad. Así evita redibujar toda la pantalla en cada cuadro. La marca es texto real. Las vistas de la galería mantienen la densidad de la pantalla y esperan detrás de la puerta en pausa. `src/galeria.js` reparte el trabajo entre las fichas visibles y da prioridad a la elegida.
 
-
-- `src/sala16.js` contiene el dibujo y la proyección. La misma función se serializa en la galería, el HTML de ejemplo y el arranque. Mantén sus cálculos dentro de la función. El valor de `t` se expresa en segundos.
-- `src/apertura11.js` controla el diálogo, la pantalla completa, el cambio de tamaño, el modo de movimiento reducido y la salida en caso de error. En la apertura real, la animación reproduce una sola pasada de 5,65 s por carga. El cambio entre secciones no la repite. La ficha sí permite pausar y repetir.
-- `src/turno16.js` registra la ficha. El texto del prompt está en `src/prompts.js`. La cabecera enlaza la ficha en `src/orbita13.js`. El HTML descargable se arma en `build.cjs`. Para cambiar la identidad de esa descarga, edita el valor de `marca` y el enlace del botón de salida.
-- La puerta empieza a abrirse a los 0,32 s. La pantalla central cambia a los 2,42 s. La cámara llega al título a los 4,58 s. El sitio se prepara detrás del lienzo opaco y se ve recién al separar el título a los 5,04 s. Conserva el canal alfa del lienzo en la entrada real y el fondo propio de la demostración en el inspector.
+- `src/apertura11.js` controla la portada de la web y la descarga autónoma. La entrada dura unos 4,45 s una vez cargada la imagen y se reproduce una vez por carga. La puerta se abre desde los 0,20 s, la marca aparece a los 2,06 s y las hojas se separan entre los 3,82 y los 4,45 s. Conserva la preparación de la galería detrás de las placas opacas y la limpieza de superficies, eventos y temporizadores al salir.
+- `src/sala16.js` conserva la versión de Canvas con control de tiempo para la ficha interactiva y la toma fija de la portada con movimiento reducido. Mantén los cálculos del dibujo dentro de la función para poder copiarla. La primera visita no requiere ejecutar el bucle de Canvas del inspector.
+- `src/turno16.js` registra la ficha. El prompt está en `src/prompts.js`. La cabecera enlaza la ficha en `src/orbita13.js`. El HTML descargable se arma en `build.cjs`. Para cambiar la identidad de esa descarga, edita el valor de `marca` y el enlace del botón de salida.
+- Las mejoras opcionales con GSAP y Lenis se cargan tras la apertura en equipos con puntero preciso. El móvil mantiene el desplazamiento nativo. Antes de cambiar dependencias, consulta [SECURITY.md](SECURITY.md), actualiza las huellas de `src/puentes.js` y verifica las variantes y cursos. Conserva `dist/_headers` para Cloudflare Pages.
 - La aplicación carga una sola textura. Elige `archivo16.webp` (1672 × 3344) en teléfonos de alta densidad y pantallas grandes. Solo usa `movil16.webp` (1120 × 2011) hasta 900 píxeles físicos de lado mayor, o 1120 si hay ahorro de datos o conexión 2G. Ambas residen en `dist/`. Los videos de demostración se generan aparte, no se envían al abrir el sitio. La animación no depende de un reproductor de video, de una API ni de acceso a las cámaras del dispositivo.
 
 ### Distribución de las texturas

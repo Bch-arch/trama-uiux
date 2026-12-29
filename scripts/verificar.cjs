@@ -68,11 +68,41 @@ function verify({strict=false}={}){
   assert.equal(JSON.parse(read('wrangler.jsonc')).pages_build_output_dir,'./dist');
   const index=read('dist/index.html');
   for(const policy of ["base-uri 'none'","object-src 'none'","form-action 'none'","connect-src 'self'","script-src 'self'",'name="referrer" content="no-referrer"'])assert(index.includes(policy),policy);
-  for(const f of ['index.html','style.css','Trama-apertura.html','Inter-OFL.txt','Trama.woff2','marca.svg','origen13.webp','casos13.webp'])has('dist/'+f);
+  for(const f of ['index.html','style.css','Trama-apertura.html','Inter-OFL.txt','Trama.woff2','marca.svg','origen13.webp','casos13.webp','archivo16.webp','movil16.webp'])has('dist/'+f);
+  const entrada=read('dist/Trama-apertura.html');
+  const plano=read('src/sala16.js').trim();
+  for (const doc of [index,entrada]){
+    assert(doc.includes(plano),'El HTML y la escena de la sala no están sincronizados');
+    assert(doc.includes('prefers-reduced-motion')&&doc.includes('foto.onerror=end'),'Faltan las salidas de la entrada');
+    for(const [,src] of doc.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(src);
+  }
+  const desktop=fs.readFileSync('dist/archivo16.webp');
+  const mobile=fs.readFileSync('dist/movil16.webp');
+  for(const img of [desktop,mobile])assert.equal(img.toString('ascii',8,12),'WEBP');
+  assert(mobile.length<desktop.length,'La versión móvil de la sala debe ser más ligera');
+  assert(entrada.includes(desktop.toString('base64')),'La descarga necesita la sala integrada');
+  assert(!index.includes('data:image/webp;base64,'),'La página debe elegir la imagen según el ancho');
+  // La primera descarga escoge una sola textura. Probar también equipos modestos
+  // y conexiones limitadas con una pantalla de escritorio.
+  const preload=index.match(/<script>([\s\S]*?)<\/script>/)[1];
+  for(const [width,cores,ram,connection,expected] of [
+    [390,8,8,{},'movil16.webp'],[1366,2,8,{},'movil16.webp'],
+    [1280,8,4,{},'movil16.webp'],[1920,8,8,{saveData:true},'movil16.webp'],
+    [1440,8,8,{effectiveType:'2g'},'movil16.webp'],[1440,8,8,{},'archivo16.webp']
+  ]){
+    const images=[];
+    vm.runInNewContext(preload,{
+      document:{createElement:()=>({}),head:{append:link=>images.push(link.href)}},
+      innerWidth:width,matchMedia:()=>({matches:width<=700}),
+      navigator:{hardwareConcurrency:cores,deviceMemory:ram,connection}
+    });
+    assert.deepEqual(images,[expected],'Revisar precarga a '+width+' px');
+  }
   const scripts=files.filter(p=>/^dist\/.*\.js$/.test(p));
   const main=scripts.find(p=>p.startsWith('dist/trama.'));
   assert(main&&index.includes(path.basename(main)),'Falta el archivo de inicio');
   const code=read(main);
+  assert.doesNotMatch(code,/\.\.\.\$\(['"]dialog['"]\)/,'Para iterar por los diálogos, selecciona la lista completa');
   const chunks=JSON.parse(code.match(/^const files=(\{.*\});$/m)[1]);
   for(const filename of Object.values(chunks))has('dist/'+filename);
   assert.equal(scripts.length,Object.keys(chunks).length+1,'Quedaron bloques anteriores');
@@ -82,6 +112,8 @@ function verify({strict=false}={}){
   }
   const {totales,fichas,colecciones,cursos,referencias,github}=JSON.parse(read('catalogo.json'));
   const ids=new Set(fichas.map(f=>f.id));
+  assert(ids.has('sala16')&&ids.has('universo13'));
+  assert(code.includes('#metodo/sala16')&&code.includes('Trama-apertura.html'));
   assert.equal(ids.size,totales.fichas);
   assert.equal(fichas.length,ids.size);
   assert.equal(totales.fichas,totales.web+totales.general);

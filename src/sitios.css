@@ -1,0 +1,126 @@
+body[data-area=web] #sorting,body[data-area=general] #sorting,body[data-area=cursos] #main>:not(#lessons),body[data-area=cursos] :is(#mobileSearch,#searchWrap){display:none!important}
+body[data-area=cursos] #theme{margin-left:auto}
+#lessons{padding-bottom:60px}
+#lessons h1{letter-spacing:-.055em;font-weight:580}
+#lessons p{line-height:1.55;color:var(--soft)}
+#lessons .courseIntro{margin-top:10px;max-width:610px}
+#lessons .courseIntro,.lessonShelf small{color:var(--sub)}
+footer.wrap{gap:22px}footer.wrap>a{margin:0}footer.wrap>a:first-of-type{margin-left:auto}
+.motionPick,.timelineCtrl{display:flex;align-items:center;gap:12px;margin-top:12px;padding:0 14px;font-size:.91rem}
+.motionPick select{padding:10px 27px 10px 12px;background:var(--hover);border:1px solid var(--edge);border-radius:10px;max-width:70%;margin-left:auto;cursor:pointer}
+.timelineCtrl{margin:15px 0 0}.timelineCtrl input{min-width:60px;flex:1;accent-color:var(--accent);cursor:ew-resize;touch-action:pan-y}.timelineCtrl span{font-size:.81rem;color:var(--sub)}
+#filters button{justify-content:center}
+#filterLine #filters{gap:8px}#filterLine #filters button{padding-inline:21px}
+.grid .meta{flex-wrap:wrap;row-gap:1px;line-height:1.35}
+.grid .meta [data-kind]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid .cardInfo>div:first-child{min-width:0}
+#detail .notes p{overflow-wrap:anywhere}
+#detail .tbar{gap:8px}
+@media(max-width:760px){
+ .menu a[href="#cursos"]{display:none}
+ #filterLine #filters button{padding-inline:17px}
+ body[data-area=cursos] #theme{margin-left:0}
+ .tabs{column-gap:17px}
+}
+@media(max-width:540px){
+ #filterLine{margin-right:0}#filterLine #filters{padding-right:0}
+ #filterLine #filters:not(.cut) button{flex:1;padding-inline:5px}
+ .top .quick{margin:0 5px 0 auto;gap:12px}
+ footer.wrap{gap:14px}footer.wrap span{width:100%}footer.wrap>a:first-of-type{margin-left:0}
+ body[data-area=web] .heading h1{font-size:clamp(1.17rem,5.8vw,1.65rem)}
+ .motionPick,.timelineCtrl{padding:0 6px;gap:9px;font-size:.87rem}
+ .motionPick select{font-size:1rem;padding-inline:8px;max-width:65%}
+ .tabs{column-gap:15px}.tabs button{font-size:.85rem}
+}
+@media(max-width:400px){
+ .top .brand{font-size:1.2rem;gap:4px}.top .brand img{width:24px;height:24px}
+ .top .quick{gap:9px!important;margin-right:2px;font-size:.825rem}
+ .top .iconBtn{width:30px}
+ .tabs{column-gap:10px}.tabs button{font-size:.82rem}
+}
+@media(max-width:359px){
+ .top .brand{font-size:0;gap:0}.top .brand img{width:30px;height:30px}
+ .top .quick{font-size:.86rem;gap:13px!important;margin-right:auto}
+ body[data-area=web] #count{display:none}
+ #filterLine #filters button{font-size:.814rem}
+ .tabs{column-gap:9px}.tabs button{font-size:.79rem}
+}
+
+.lessonShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px var(--gap);margin-top:30px}
+.lessonShelf>a{display:block;border-radius:16px;padding-bottom:12px}
+.lessonLine,.lessonHead,.backLesson,.labLine,.lessonTools,.question>div,.nextLesson{display:flex;gap:12px;align-items:center}
+.lessonLine{margin:19px 1px 4px;justify-content:space-between;line-height:1.4}
+.lessonLine small,.lessonHead small{font-size:.89rem;font-variant-numeric:tabular-nums;color:var(--sub)}
+.lessonLine svg{transition:transform .2s}
+.lessonShelf a:hover .lessonLine svg{transform:translateX(4px)}
+#lessons h2{font-size:clamp(1.4rem,2.1vw,2rem);line-height:1.22;font-weight:580;letter-spacing:-.05em;margin:5px 0 10px}
+.learnCover,.learnFrame{position:relative;isolation:isolate;aspect-ratio:5/3;overflow:hidden;border-radius:18px;container-type:inline-size;background:#191919}
+.learnCover>div,.learnFrame iframe{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;border:0}
+.coverGS{background:#bff95c;color:#162414}
+.coverGS b{font:900 clamp(49px,17cqw,118px) Inter,Arial;letter-spacing:-.1em;transform:translateX(15%)}
+.coverGS i{position:absolute;left:11%;width:22%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#162414 0deg 11deg, transparent 11deg 22.5deg);animation:flower 14s linear infinite}
+.coverGS i:after{content:"";position:absolute;inset:33%;border-radius:50%;background:#bff95c}
+@keyframes flower{to{transform:rotate(360deg)}}
+.coverScroll i{position:absolute;inset:0;background:linear-gradient(#0001,#0003),url(proyectos.webp) .53% .53% / 306% 306% no-repeat;animation:mount 4s ease-in-out infinite alternate}
+.coverScroll b{position:relative;font:italic 22cqw Georgia,serif;letter-spacing:-.065em;color:white}
+@keyframes mount{to{transform:scale(1.125) translateY(-4%)}}
+.coverDepth{background:#2a2041;perspective:680px}
+.coverDepth div{width:33%;aspect-ratio:1;transform:rotateX(41deg) rotateY(-32deg);transform-style:preserve-3d;animation:boxRoll 4s ease-in-out infinite alternate}
+.coverDepth i{position:absolute;inset:0;border-radius:19%;display:grid;place-items:center;font:700 12cqw/1 Inter,sans-serif;letter-spacing:-.105em;border:1px solid #ffffffa3;background:#7453c2;transform:translateZ(-8cqw);color:#48277e}
+.coverDepth i+i{transform:none;background:#ae86ff}
+.coverDepth i:last-child{background:linear-gradient(145deg,#ffeaff,#b18fe9);transform:translateZ(8cqw)}
+@keyframes boxRoll{to{transform:rotateX(32deg) rotateY(27deg)}}
+.backLesson{color:var(--sub);gap:6px;width:max-content}
+.backLesson:hover{color:var(--fg)}
+.lessonHead{margin:18px 0 28px;flex-direction:row-reverse;justify-content:flex-end;gap:18px}
+.learnGrid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(30px,5.1vw,88px);align-items:start;max-width:1460px}
+.lessonLab,.lessonNotes{min-width:0}
+.labLine{margin:16px 0 8px;font-size:.92rem}
+.labLine input{flex:1;min-width:40px;accent-color:var(--accent);touch-action:pan-y}
+.labLine output{font-variant-numeric:tabular-nums;min-width:58px}
+.labLine .tButton{flex:none;padding-inline:12px}
+#lessons .labTip{font-size:.915rem;color:var(--sub)}
+.lessonTools{margin:24px 0 9px;flex-wrap:wrap;gap:9px}
+.lessonTools button{font-size:.91rem}
+#learnCode{margin:13px 0 9px}
+#learnCode summary{cursor:pointer;color:var(--soft);font-size:.96rem;padding-block:5px}
+#learnCode textarea{height:450px;width:100%;margin-top:10px}
+.lessonNotes ol{padding-left:1.6em;margin:21px 0}
+.lessonNotes li{margin:0 0 18px;padding-left:5px}
+.lessonNotes li::marker{font-size:1rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.lessonNotes h3{font-size:1.07rem;line-height:1.4;letter-spacing:-.025em;font-weight:590;margin:0 0 5px}
+.lessonNotes p{font-size:.96rem;overflow-wrap:anywhere}
+.question{background:var(--surface);padding:20px;border-radius:17px;margin-top:28px}
+.question>div{gap:8px;flex-wrap:wrap;margin-top:14px}
+.question button{background:var(--hover);padding:9px 13px;font-size:.92rem}
+.question button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+#feedback:not(:empty){margin-top:13px}
+.nextLesson{margin-top:24px;justify-content:space-between;font-weight:570}
+@media(max-width:840px){
+ .learnGrid{grid-template-columns:1fr}.lessonLab,.lessonNotes{width:100%;max-width:660px;margin:auto}
+ .lessonShelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:580px){
+ .lessonShelf{grid-template-columns:1fr;gap:18px;margin-top:24px}
+ .lessonLine{margin-top:13px}
+ .lessonHead{margin:15px 0 21px;justify-content:space-between}
+ .lessonHead small{font-size:.79rem;white-space:nowrap}
+ .labLine{font-size:.85rem;gap:7px}
+ .labLine input{width:0}
+ .labLine .tButton{padding:8px 10px;min-height:38px;font-size:.85rem}
+ .lessonTools button{padding:9px 12px;font-size:.86rem;gap:6px}
+ .learnCover,.learnFrame{border-radius:14px}
+}
+@media(max-width:389px){
+ .labLine .tButton svg,.lessonTools button svg{display:none}
+ .lessonHead{gap:7px}.lessonHead h1{font-size:1.55rem}
+ .lessonTools button{padding:9px}
+}
+@media(prefers-reduced-motion:reduce){.learnCover *{animation:none!important}}
+
+#goNext{display:flex;align-items:center;justify-content:center;gap:12px;margin:32px auto 0;width:max-content;padding-inline:20px}
+.storyTrail span{display:block;position:relative;padding:0 0 12px 20px}
+.storyTrail span:before{content:'';position:absolute;width:6px;height:6px;border:1.5px solid var(--sub);border-radius:100%;left:1px;top:9px}
+.storyTrail span+span:before{background:var(--sub)}
+.storyTrail span:first-child:after{content:'';position:absolute;top:17px;left:3px;height:calc(100% - 11px);width:1px;background:var(--edge)}
+@media (hover:none){.grid .player:not(:focus-within,:hover) .replay{opacity:0}.grid .player .enlarge{width:28px;height:28px;bottom:7px;right:7px}}

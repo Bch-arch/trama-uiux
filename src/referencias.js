@@ -1,0 +1,12 @@
+'use strict';
+Object.assign(categories,{labUI:'Interacción',labViz:'Datos',labMotion:'Movimiento',labBlock:'Sección web',labCanvas:'Puntero'});
+Object.assign(sources,{
+ tiktok2:['Charles Liu · Movimiento web','https://www.tiktok.com/@charles.unemployed/video/7716229329457450247'],
+ msites:['MotionSites','https://motionsites.ai/'],horizonx:['HorizonX','https://horizonx.so/'],libraries:['Libraries.dev','https://libraries.dev/'],
+ bencho:['Bencho','https://bencho.dev/'],boardui:['BoardUI','https://boardui.com/'],beui:['beUI','https://beui.dev/components/motion'],transitions:['Transitions.dev','https://transitions.dev/'],arcui:['Arc UI','https://uiarc.dev/'],kobra:['Kobra','https://kobra.systems/'],evil:['Evil Charts','https://evilcharts.com/docs'],
+ bookShelf:['Estantería de beUI','https://beui.dev/components/motion/bookshelf'],galaxyUI:['Customer Galaxy de Arc UI','https://uiarc.dev/components/blocks/customer-galaxy'],radialUI:['Gráfico radial de Evil Charts','https://evilcharts.com/docs/recharts/radial-chart/static'],
+ postDeck:['Estudio de movimiento · @stopslopai','https://x.com/stopslopai/status/2136758397701636555'],postEdit:['VBASE · @deypriyam_','https://x.com/deypriyam_/status/2136668227883454820'],cursorIG:['Swarm Rebuild · Devalley','https://devalley.app/column/swarm-cursors'],
+ affect:['AffectUI','https://github.com/flohoeller/affectui'],labDesign:['Principios de movimiento · LottieFiles','https://github.com/LottieFiles/motion-design-skill'],
+ uxpa24:['Estudio de métodos UX · MeasuringU','https://measuringu.com/ux-methods-2024/'],uxGuide:['Métodos de investigación · GOV.UK','https://www.gov.uk/service-manual/user-research'],tiktokLiu:['Charles Liu · Bibliotecas de UI','https://www.tiktok.com/@charles.unemployed/video/7721068181162347828']
+});
+Object.assign(sources,{"inspora":["Inspora","https://www.inspora.design/"],"affectUI":["affectUI","https://www.affectui.com/"],"fondos":["Backgrounds Supply","https://backgrounds.supply/"],"footer":["Footer Design","https://www.footer.design/"],"iconly":["Iconly","https://iconly.design/"],"modulify":["Modulify","https://modulify.ai/"],"landdding":["Landdding","https://landdding.com/"],"motionIn":["Motion In","https://motionin.design/"],"postAlex":["Selección de @alexpursue","https://x.com/alexpursue/status/2137216973914402930"],"postTF":["@toolfinds_daily","https://x.com/toolfinds_daily/status/2136990190329581716"],"gitAlex":["Repositorios de @alexpursue","https://x.com/alexpursue/status/2136854591971188845"]});

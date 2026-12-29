@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/ https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Prueba {{totalWeb}} animaciones web, elige el movimiento y copia el código o el prompt. Aprende GSAP, scroll suave y 3D con tres cursos prácticos en español.">
+<title>Animaciones web · Trama</title>
+<link rel="preload" as="image" href="origen13.webp" fetchpriority="high">
+<script>if(!location.hash||location.hash==="#web"){for(const file of ["burger","coleccion12"]){const img=document.createElement("link");img.rel="preload";img.as="image";img.href=file+".webp";document.head.append(img)}}</script>
+<link rel="icon" href="marca.svg">
+<link rel="preload" as="font" href="Inter.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem('trama-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<script defer src="catalogo.js"></script>
+<script defer src="visual.js"></script>
+<script defer src="ux.js"></script>
+<script defer src="estudio.js"></script>
+<script defer src="paleta.js"></script>
+<script defer src="motor.js"></script>
+<script defer src="web1.js"></script>
+<script defer src="web2.js"></script>
+<script defer src="web3.js"></script>
+<script defer src="web4.js"></script>
+<script defer src="web5.js"></script>
+<script defer src="web6.js"></script>
+<script defer src="web7.js"></script>
+<script defer src="web8.js"></script>
+<script defer src="secuencias.js"></script>
+<script defer src="galeria.js"></script>
+<script defer src="app.js"></script>
+<link rel="stylesheet" href="galeria.css">
+</head>
+<body>
+<script>{{entrada11}}
+window.presentacion=aperturaTrama();</script>
+<a href="#main" class="sr jump">Saltar al catálogo</a>
+<header id="header"><div class="wrap top">
+<a class="brand" href="#web" aria-label="Trama, ir al inicio"><img src="marca.svg" alt="" width="36" height="36">Trama</a>
+<div class="quick"><a href="#web">Web</a><a href="#general">General</a><a href="#cursos">Cursos</a></div>
+<nav class="menu" aria-label="Principal" id="navigation">
+<a href="#web">Web</a><a href="#general">General</a><a href="#cursos">Cursos</a><a href="#panel" class="panelNav">Panel</a><a href="#recursos" class="gitLink">Recursos</a><a href="#guardados" class="booklink"><span data-icon="save"></span>Guardados<span id="savedNo"></span></a>
+</nav>
+<div id="searchWrap" role="search"><span data-icon="search"></span><input type="search" placeholder="Buscar métodos..." aria-label="Buscar métodos" id="q" autocomplete="off" spellcheck="false"><kbd>Ctrl K</kbd><button type="button" id="clear" aria-label="Borrar búsqueda" hidden data-icon="close"></button></div>
+<button class="iconBtn searchMobile" id="mobileSearch" aria-label="Buscar métodos" data-icon="search"></button>
+<button class="iconBtn" id="theme" aria-label="Cambiar tema"></button>
+<button class="iconBtn" id="toggleMenu" aria-label="Menú" aria-controls="navigation" aria-expanded="false" data-icon="menu"></button>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+<div id="backrow" hidden><a href="#colecciones">Colecciones</a><span>/</span><span id="current"></span></div>
+<div class="heading">
+  <div class="titleRow"><h1 id="title">Animaciones web</h1><span id="count" aria-live="polite">{{totalWeb}} ejemplos</span></div>
+  <div id="actions"><button id="lite" aria-label="Modo ligero" aria-pressed="false" title="Modo ligero"><svg width="19" height="19" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" fill="none"><path d="M20 3C16 6 5 2 4 13c-1 8 9 10 14 3 3-4 3-10 2-13ZM3 21 15 10"/></svg></button><button id="animate"></button>
+    <div id="sorting">
+     <button id="sort" aria-expanded="false" aria-controls="options"><span data-icon="sort"></span><span id="sortName">Destacados</span><span data-icon="down"></span></button>
+     <div id="options" hidden></div>
+    </div>
+    <div id="view" role="group" aria-label="Vista"><button id="grid" aria-label="Cuadrícula" title="Cuadrícula" data-icon="grid"></button><button id="list" aria-label="Lista" title="Lista" data-icon="list"></button></div>
+  </div>
+</div>
+<div id="intro" hidden></div>
+<div id="filterLine"><div id="filters" role="group" aria-label="Filtrar por categoría"></div><a href="#coleccion/premios" id="awLink" aria-label="Técnicas de sitios premiados"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2a6 6 0 0 0 5 6m9-8h4v2a6 6 0 0 1-5 6m-4 1v6m-5 1h10"/></svg><span>Premiados</span></a><a href="#coleccion/videos" id="reelsLink"></a></div>
+<section id="catalogue" class="catalogue" aria-label="Catálogo de métodos"></section>
+<button id="loadMore" class="tButton" hidden>Ver más ejemplos</button>
+<section id="empty" hidden></section>
+<a id="goNext" class="tButton" hidden></a>
+<section id="lessons" hidden></section>
+</main>
+<footer class="wrap"><span>Trama <i>·</i> Biblioteca de UI/UX</span><a href="#colecciones">Colecciones</a><a href="#github">GitHub</a><button id="about">Fuentes y criterios</button></footer>
+<dialog id="cinema" aria-labelledby="largeTitle"></dialog>
+<dialog id="detail" aria-labelledby="dTitle"></dialog>
+<dialog id="info" aria-labelledby="aboutTitle"></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<noscript>Activa JavaScript para consultar las fichas y probar los ejemplos.</noscript>
+</body></html>

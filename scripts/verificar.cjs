@@ -194,7 +194,7 @@ function verify({strict=false}={}){
     const ver=read(file).match(new RegExp(key+'@\\d+\\.\\d+\\.\\d+/dist/'))?.[0];
     assert(ver&&index.includes('https://cdn.jsdelivr.net/npm/'+ver),'Revisar versión de '+key+' en '+file);
   }
-  const {totales,fichas,colecciones,cursos,referencias,github,inspiracion,sitiosReferencia}=JSON.parse(read('catalogo.json'));
+  const {totales,fichas,colecciones,cursos,referencias,github,inspiracion,sitiosReferencia,estilos}=JSON.parse(read('catalogo.json'));
   const ids=new Set(fichas.map(f=>f.id));
   const entries24=Object.values(sitiosReferencia).flat();
   const safe24=url=>{const u=new URL(url);assert(u.protocol==='https:'&&!u.username&&!u.password,'URL externa inválida');return u.href.replace(/\/$/,'')};
@@ -211,6 +211,27 @@ function verify({strict=false}={}){
   assert.equal(sitiosReferencia.premiados.length,fichas.filter(f=>f.premio).length);
   assert(sitiosReferencia.proyectos.filter(s=>s.links.some(l=>l.url.startsWith('https://godly.design/website/'))).length>=12);
   console.log('Referencias únicas',entries24.length);
+  const canonical31=u=>safe24(u).split('#')[0].replace('https://www.','https://').replace(/\/$/,'');
+  const seen31=new Set(entries24.flatMap(r=>[r.url,...(r.links||[]).map(l=>l.url)]).map(canonical31));
+  const checkURL31=(url,host)=>{
+    const norm=canonical31(url);
+    assert(!seen31.has(norm),'Enlace repetido '+norm);seen31.add(norm);
+    assert.equal(new URL(url).hostname.replace(/^www[.]/,''),host);assert(estilos.fuentes[host]);
+  };
+  const demos31=new Set(),titles31=new Set();
+  for(const [key,t] of Object.entries(estilos.temas)){
+    assert(ids.has(t.demo)&&!demos31.has(t.demo));
+    demos31.add(t.demo);
+    assert(t.related.every(x=>ids.has(x))&&t.links.length>=3);
+    assert(estilos.casos.some(c=>c[1]===key));
+    for(const [,url,host] of t.links)checkURL31(url,host);
+  }
+  for(const [title,key,style,tip,url,host] of estilos.casos){
+    const t=title.toLowerCase().trim();
+    assert(t&&!titles31.has(t)&&estilos.temas[key]&&style&&tip.length>28,title);titles31.add(t);
+    checkURL31(url,host)
+  }
+  console.log('Estilos',demos31.size,'demos,',titles31.size,'casos,',seen31.size,'destinos en ambos módulos');
   const featured=inspiracion.flatMap(s=>s.ids);
   const directories=inspiracion.flatMap(s=>s.links.map(l=>l.url));
   assert.equal(new Set(inspiracion.map(s=>s.id)).size,inspiracion.length);

@@ -148,6 +148,8 @@ function render(){
  $('#backrow').hidden=!group;$('#current').textContent=heading;
  q.setAttribute('aria-label',state.page==='inspiracion'&&inDirectory24()?'Buscar sitios':'Buscar métodos');
  $('#siteGate24').hidden=state.page!=='web'||state.cat!=='sites';
+ $('#styleGate31').hidden=state.page!=='web'||state.cat!=='blocks';
+ if(state.page==='estilos'){renderStyles31();return}
  if(state.page==='inspiracion'&&inDirectory24()){renderDirectory24();return}
  grid.setAttribute('aria-label','Catálogo de métodos');
  let list=getList();
@@ -214,7 +216,7 @@ async function copyText(value,btn){
   if(!detail.open&&btn?.dataset.copy){const id=btn.dataset.copy;openByLink(id);if(current===id){mode=guide(id)?'template':'code';drawPlay()}}
   else if(mode==='preview'&&current){mode=btn?.id==='getPrompt'?'prompt':guide(current)?'template':'code';drawPlay()}
   if(btn?.id==='copyPractice')$('#learnCode').open=true;
-  const e=$('.editor');e?.focus();e?.select();notice('Texto seleccionado. Usa Copiar en tu dispositivo.');
+  const e=btn?.closest('.recipe31')?.querySelector('textarea')||$('.editor');e?.focus();e?.select();notice('Texto seleccionado. Usa Copiar en tu dispositivo.');
  }
 }
 function previewDoc(id,val){
@@ -304,8 +306,8 @@ function openDetail(id){
  <div class="dialogGrid"><div class="play"><div class="tabs" role="group" aria-label="Contenido"></div><div id="output"></div></div><section class="notes">
  <span class="tag motionNote">${story?stylesByName[chosenMotion(id)]:categories[m.category]}</span><p class="lead">${story?storyLead(id):m.goal}</p><h3>Cómo aplicarlo</h3><ol>${steps9(id).map(s=>'<li>'+html(s)+'</li>').join('')}</ol>
  ${id==='sala16'?'<a href="Trama-apertura.html" download="Trama-apertura.html" class="tButton" id="introHTML">'+icon('download',17)+' Descargar entrada de Trama</a>':''}
- ${id.endsWith('22')?'<div class="credit22">Inspirado en '+sourceFor(id,m.ref)+'</div>':''}
- <details class="more9"><summary>Ejemplo y referencias</summary>${story?storyInfo(id):'<h3>Ejemplo práctico</h3><p>'+m.example+'</p>'}${id.endsWith('22')?'':sourceFor(id,m.ref)}${awardInfo(id)}
+ ${/(?:22|31)$/.test(id)?'<div class="credit22">Inspirado en '+sourceFor(id,m.ref)+'</div>':''}
+ <details class="more9"><summary>Ejemplo y referencias</summary>${story?storyInfo(id):'<h3>Ejemplo práctico</h3><p>'+m.example+'</p>'}${/(?:22|31)$/.test(id)?'':sourceFor(id,m.ref)}${awardInfo(id)}
  <div class="creditBar"><button id="share">${icon('link',16)} Copiar enlace</button><button id="credit">${icon('copy',16)} Copiar crédito</button></div>
  ${stat?'<div class="popNote">La consulta «'+stat[1]+'» registra unas '+num(stat[0])+' búsquedas mensuales a nivel mundial según <a class="under" href="'+sources.trend[1]+'" target="_blank" rel="noopener noreferrer">The SEO Labs</a>.</div>':''}
  </details></section></div>`;
@@ -370,7 +372,7 @@ function route(){
    route();notice('Esa ficha ya no está en la selección. Puedes explorar las que siguen disponibles.');return
  }
  if(page==='metodo'&&order.includes(key)){
-  if(!grid.childElementCount){state.page=webFx[key]?'web':'general';state.collection='';resetFilters();if(webFx[key])state.cat=webGroup(key);render()}
+  if(!grid.childElementCount&&state.page!=='estilos'){state.page=webFx[key]?'web':'general';state.collection='';resetFilters();if(webFx[key])state.cat=webGroup(key);render()}
   openDetail(key);return;
  }
  if(page==='github'||page==='recursos'||page==='integrar'){
@@ -387,12 +389,12 @@ function route(){
  if(closeOnly){
   if($('.art',detail))resizer.unobserve($('.art',detail));detail.close();document.body.append(messageEl);$('#output').replaceChildren();detail.replaceChildren();current='';
  }
- if(page==='inspiracion'){
-  if(closeOnly&&state.page==='inspiracion'&&state.source===key){document.title=$('#title').textContent+' · Trama';return}
+ if(page==='inspiracion'||page==='estilos'){
+  if(closeOnly&&state.page===page&&state.source===key){document.title=$('#title').textContent+' · Trama';return}
   const where=location.hash;
-  acquireChunk('inspiracion').then(()=>{
+  Promise.all([acquireChunk('inspiracion'),page==='estilos'?acquireChunk('estilos31'):null]).then(()=>{
    if(location.hash!==where)return;
-   state.page='inspiracion';state.source=key;state.collection='';resetFilters();searchOpen(false);
+   state.page=page;state.source=key;state.host31='';state.limit31=12;state.collection='';resetFilters();searchOpen(false);
    render();window.scrollTo(0,0)
   },()=>{
    if(location.hash!==where)return;
@@ -436,7 +438,7 @@ function applyQuery(){
   if(!state.query&&q.value)state.previousGroup=state.cat;
   state.cat=q.value?'all':state.previousGroup||'all';
  }
- state.query=q.value;render();window.scrollTo(0,0)
+ state.limit31=12;state.query=q.value;render();window.scrollTo(0,0)
 }
 const messageEl=$('#notice');
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
@@ -448,7 +450,7 @@ $('#toggleMenu').onclick=()=>setMenu(!$('#navigation').classList.contains('open'
 $('#mobileSearch').onclick=()=>{let on=$('.top').classList.contains('searching');if(on){q.value='';applyQuery()}searchOpen(!on)};
 $('#clear').onclick=()=>{q.value='';applyQuery();q.focus()};
 q.oninput=applyQuery;
-q.onkeydown=e=>{if(e.key==='Enter'){if(state.page==='inspiracion'&&inDirectory24()){q.blur();return}let list=getList();if(list.length===1)openByLink(list[0]);else q.blur()}};
+q.onkeydown=e=>{if(e.key==='Enter'){if(state.page==='estilos'||state.page==='inspiracion'&&inDirectory24()){q.blur();return}let list=getList();if(list.length===1)openByLink(list[0]);else q.blur()}};
 $('#view').onclick=e=>{let id=e.target.closest('button')?.id;if(!id)return;state.view=id;keep('view',id);render()};
 function openByLink(id){
  history.pushState({trama:true,previous:location.hash||'#web'},'','#metodo/'+id);openDetail(id)
@@ -471,6 +473,7 @@ document.addEventListener('click',e=>{
  if(el.hash?.startsWith('#metodo/')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
   e.preventDefault();openByLink(el.hash.split('/')[1]);return
  }
+ if(state.page==='estilos'&&el.hash==='#estilos'&&location.hash===el.hash){e.preventDefault();route();return}
  if(el.closest('.top')&&el.tagName==='A'&&el.hash===location.hash){e.preventDefault();route();return}
  if(data.repeat)el.closest('.card').querySelector('[data-play]').click();
  if(data.expand)expandEffect(data.expand);

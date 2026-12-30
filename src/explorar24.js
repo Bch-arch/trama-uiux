@@ -7,7 +7,7 @@ const entries24=Object.entries(catalog24).flatMap(([section,items])=>items.map(i
  item,section,terms:fold([sections24[section],item.name,item.url,item.tip,item.tag,...(item.links||[]).map(l=>l.label)].join(' '))
 })));
 function toggle24(active){
- return '<div class="toggle24"><a href="#inspiracion" '+(!active?'aria-current="page"':'')+'>Demos con código</a><a href="#inspiracion/sitios" '+(active?'aria-current="page"':'')+'>Sitios de referencia</a></div>';
+ return '<div class="toggle24"><a href="#inspiracion" '+(!active?'aria-current="page"':'')+'>Demos<span> con código</span></a><a href="#estilos" '+(active==='estilos'?'aria-current="page"':'')+'>Estilos</a><a href="#inspiracion/sitios" '+(active===true?'aria-current="page"':'')+'>Sitios<span> de referencia</span></a></div>';
 }
 function reference24({item,section}){
  const {name,url,tag,tip,cover,links=[],local}=item;

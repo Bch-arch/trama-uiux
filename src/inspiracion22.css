@@ -31,9 +31,14 @@
 @media(max-width:400px){.quick a[href="#general"]{display:none}#inspire22 .primary22{gap:3px 12px}#inspire22 .sourceRow strong{flex:1 0 100%}}
 
 
-#siteGate24{display:none}
-[data-area=web] #siteGate24:not([hidden]){display:flex;align-items:center;gap:6px 15px;border:1px solid var(--edge);border-radius:16px;padding:12px 16px;margin:0 0 var(--gap);letter-spacing:-.025em}
-#siteGate24 span{font-size:.9rem;color:var(--sub)}
-#siteGate24 b{margin-left:auto;font-size:.9rem;font-weight:520;background:var(--fg);color:var(--bg);padding:8px 15px;border-radius:24px}
-#siteGate24:hover{background:var(--hover)}
-@media(max-width:640px){[data-area=web] #siteGate24:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 7px;padding:11px 12px}#siteGate24 span{font-size:.83rem}#siteGate24 b{grid-area:1/2/3/3;font-size:.875rem;padding:8px 12px}}
+:is(#siteGate24,#styleGate31){display:none}
+[data-area=web] :is(#siteGate24,#styleGate31):not([hidden]){display:flex;align-items:center;gap:6px 15px;border:1px solid var(--edge);border-radius:16px;padding:12px 16px;margin:0 0 var(--gap);letter-spacing:-.025em}
+:is(#siteGate24,#styleGate31) span{font-size:.9rem;color:var(--sub)}
+:is(#siteGate24,#styleGate31) b{margin-left:auto;font-size:.9rem;font-weight:520;background:var(--fg);color:var(--bg);padding:8px 15px;border-radius:24px}
+:is(#siteGate24,#styleGate31):hover{background:var(--hover)}
+@media(max-width:640px){[data-area=web] :is(#siteGate24,#styleGate31):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 7px;padding:11px 12px}:is(#siteGate24,#styleGate31) span{font-size:.83rem}:is(#siteGate24,#styleGate31) b{grid-area:1/2/3/3;font-size:.875rem;padding:8px 12px}}
+
+#cases31{display:none}
+@media(min-width:761px) and (max-width:1130px){.top .menu .styleNav31{display:none}}
+@media(min-width:1131px) and (max-width:1280px){.top .menu{gap:16px}}
+@media(max-width:550px){#inspire22 .toggle24{justify-content:space-between;padding-inline:4px}#inspire22 .toggle24 a{font-size:1rem}#inspire22 .toggle24 span{display:none}}

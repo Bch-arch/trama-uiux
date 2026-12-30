@@ -194,8 +194,23 @@ function verify({strict=false}={}){
     const ver=read(file).match(new RegExp(key+'@\\d+\\.\\d+\\.\\d+/dist/'))?.[0];
     assert(ver&&index.includes('https://cdn.jsdelivr.net/npm/'+ver),'Revisar versión de '+key+' en '+file);
   }
-  const {totales,fichas,colecciones,cursos,referencias,github,inspiracion}=JSON.parse(read('catalogo.json'));
+  const {totales,fichas,colecciones,cursos,referencias,github,inspiracion,sitiosReferencia}=JSON.parse(read('catalogo.json'));
   const ids=new Set(fichas.map(f=>f.id));
+  const entries24=Object.values(sitiosReferencia).flat();
+  const safe24=url=>{const u=new URL(url);assert(u.protocol==='https:'&&!u.username&&!u.password,'URL externa inválida');return u.href.replace(/\/$/,'')};
+  assert.equal(new Set(entries24.map(s=>safe24(s.url))).size,entries24.length,'URL principal repetida');
+  assert.equal(new Set(entries24.map(s=>s.name.toLowerCase().trim())).size,entries24.length,'Nombre repetido');
+  const links24=new Set([...fichas.map(x=>'#metodo/'+x.id),...colecciones.map(x=>'#coleccion/'+x.id),...inspiracion.map(x=>'#inspiracion/'+x.id),...Object.keys(sitiosReferencia).map(k=>'#inspiracion/'+k)]);
+  for(const item of entries24){
+    assert(item.name&&item.tip);
+    const links=item.links||[];
+    assert.equal(new Set(links.map(l=>safe24(l.url))).size,links.length,item.name);
+    if(item.local)assert(links24.has(item.local.url),item.local.url);
+  }
+  for(const s of inspiracion)assert.deepEqual(sitiosReferencia.sitios.find(t=>t.name===s.name)?.links,s.links);
+  assert.equal(sitiosReferencia.premiados.length,fichas.filter(f=>f.premio).length);
+  assert(sitiosReferencia.proyectos.filter(s=>s.links.some(l=>l.url.startsWith('https://godly.design/website/'))).length>=12);
+  console.log('Referencias únicas',entries24.length);
   const featured=inspiracion.flatMap(s=>s.ids);
   const directories=inspiracion.flatMap(s=>s.links.map(l=>l.url));
   assert.equal(new Set(inspiracion.map(s=>s.id)).size,inspiracion.length);

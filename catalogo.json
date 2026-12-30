@@ -131,6 +131,1191 @@
       "link": "Guía de perspectiva CSS"
     }
   ],
+  "sitiosReferencia": {
+    "sitios": [
+      {
+        "name": "Godly",
+        "url": "https://godly.design/",
+        "tip": "Recorre páginas completas y compara sus portadas, menús y llamadas a la acción.",
+        "cover": 0,
+        "links": [
+          {
+            "label": "Trending",
+            "url": "https://godly.design/"
+          },
+          {
+            "label": "Websites",
+            "url": "https://godly.design/websites/"
+          },
+          {
+            "label": "Posts",
+            "url": "https://godly.design/posts/"
+          },
+          {
+            "label": "Herramientas",
+            "url": "https://godly.design/tools/"
+          },
+          {
+            "label": "Recursos",
+            "url": "https://godly.design/resources/"
+          },
+          {
+            "label": "Ofertas",
+            "url": "https://godly.design/deals/"
+          },
+          {
+            "label": "Plantillas",
+            "url": "https://godly.design/templates/"
+          },
+          {
+            "label": "Apps",
+            "url": "https://godly.design/screenshots/"
+          },
+          {
+            "label": "Iconos de apps",
+            "url": "https://godly.design/icons/"
+          },
+          {
+            "label": "Logos",
+            "url": "https://godly.design/logos/"
+          },
+          {
+            "label": "Imágenes OG",
+            "url": "https://godly.design/og-images/"
+          },
+          {
+            "label": "Portadas",
+            "url": "https://godly.design/hero/"
+          },
+          {
+            "label": "Llamadas a la acción",
+            "url": "https://godly.design/cta/"
+          },
+          {
+            "label": "Pies de página",
+            "url": "https://godly.design/footer/"
+          },
+          {
+            "label": "Secciones",
+            "url": "https://godly.design/sections/"
+          }
+        ],
+        "local": {
+          "label": "Ver demos",
+          "url": "#inspiracion/godly"
+        }
+      },
+      {
+        "name": "Awwwards",
+        "url": "https://www.awwwards.com/",
+        "tip": "Estudia cómo combinan el recorrido, la tipografía y el movimiento los sitios premiados.",
+        "cover": 8,
+        "links": [
+          {
+            "label": "Animación",
+            "url": "https://www.awwwards.com/websites/animation/"
+          },
+          {
+            "label": "3D",
+            "url": "https://www.awwwards.com/websites/3d/"
+          },
+          {
+            "label": "Scroll",
+            "url": "https://www.awwwards.com/websites/scrolling/"
+          },
+          {
+            "label": "Tiendas",
+            "url": "https://www.awwwards.com/websites/e-commerce/"
+          }
+        ],
+        "local": {
+          "label": "Ver premiados",
+          "url": "#inspiracion/premiados"
+        }
+      },
+      {
+        "name": "Nibble",
+        "url": "https://nibble.lat/websites",
+        "tip": "Compara el tamaño de las imágenes y la distancia entre secciones antes de elegir una retícula.",
+        "cover": 3,
+        "links": [
+          {
+            "label": "Ficha del estudio",
+            "url": "https://galavic.world/projects/nibble"
+          }
+        ]
+      },
+      {
+        "name": "Design Spells",
+        "url": "https://designspells.com/",
+        "tip": "Busca el instante en que un gesto cambia la interfaz. Fíjate en qué ocurre al soltar el dedo.",
+        "cover": 2,
+        "links": [
+          {
+            "label": "Explorar",
+            "url": "https://designspells.com/"
+          },
+          {
+            "label": "Panel en vivo",
+            "url": "https://designspells.com/spells/real-time-dashboard-of-resend-s-emails-sent-over-the-bfcm-weekend"
+          },
+          {
+            "label": "Historial por gesto",
+            "url": "https://designspells.com/spells/swipe-and-hold-to-view-tab-history-and-navigate-back-on-dia"
+          },
+          {
+            "label": "Tarjeta sorpresa",
+            "url": "https://designspells.com/spells/christmas-card-and-gift-in-claude"
+          }
+        ],
+        "local": {
+          "label": "Ver demos",
+          "url": "#inspiracion/spells"
+        }
+      },
+      {
+        "name": "Refero",
+        "url": "https://refero.design/apps",
+        "tip": "Sigue un mismo flujo en la web y en el teléfono. Compara qué controles siguen visibles.",
+        "cover": 5,
+        "links": [
+          {
+            "label": "Explorar",
+            "url": "https://refero.design/"
+          },
+          {
+            "label": "Interfaces web",
+            "url": "https://refero.design/apps"
+          },
+          {
+            "label": "Apps iOS",
+            "url": "https://refero.design/ios-apps"
+          },
+          {
+            "label": "Cómo funciona",
+            "url": "https://refero.design/how-it-works"
+          },
+          {
+            "label": "Diseño web",
+            "url": "https://refero.design/p/good-websites-design/"
+          }
+        ],
+        "local": {
+          "label": "Ver demos",
+          "url": "#inspiracion/refero"
+        }
+      },
+      {
+        "name": "Ripplix",
+        "url": "https://www.ripplix.com/all-apps",
+        "tip": "Aísla una interacción y examina su entrada, la pausa y la salida antes de reproducirla.",
+        "cover": 4,
+        "links": [
+          {
+            "label": "Explorar",
+            "url": "https://www.ripplix.com/"
+          },
+          {
+            "label": "Apps y sitios",
+            "url": "https://www.ripplix.com/all-apps"
+          },
+          {
+            "label": "Elementos",
+            "url": "https://www.ripplix.com/all-elements"
+          },
+          {
+            "label": "Sectores",
+            "url": "https://www.ripplix.com/all-industries"
+          },
+          {
+            "label": "Prompts",
+            "url": "https://www.ripplix.com/prompt-collection"
+          },
+          {
+            "label": "Prompts gratuitos",
+            "url": "https://www.ripplix.com/free-prompt"
+          },
+          {
+            "label": "Scroll",
+            "url": "https://www.ripplix.com/interaction/scroll-ui-animations"
+          },
+          {
+            "label": "Portadas",
+            "url": "https://www.ripplix.com/interaction/hero-ui-animations"
+          }
+        ],
+        "local": {
+          "label": "Ver demos",
+          "url": "#inspiracion/ripplix"
+        }
+      },
+      {
+        "name": "Prompt Motion Site",
+        "url": "https://promptmotionsite.com/",
+        "tip": "Relaciona cada ejemplo con las palabras que describen su cámara, ritmo y profundidad.",
+        "cover": 6,
+        "links": [
+          {
+            "label": "Sitios y 3D",
+            "url": "https://promptmotionsite.com/"
+          },
+          {
+            "label": "Plantillas HTML",
+            "url": "https://promptmotionsite.com/html-templates"
+          },
+          {
+            "label": "UI Kit",
+            "url": "https://promptmotionsite.com/ui-kit"
+          },
+          {
+            "label": "Figma",
+            "url": "https://promptmotionsite.com/?col=templates&figma=true"
+          },
+          {
+            "label": "Guía",
+            "url": "https://promptmotionsite.com/guide"
+          },
+          {
+            "label": "Portafolios",
+            "url": "https://promptmotionsite.com/nature-portfolio"
+          },
+          {
+            "label": "Moda",
+            "url": "https://promptmotionsite.com/fox-couture-hero"
+          },
+          {
+            "label": "Video",
+            "url": "https://promptmotionsite.com/ltx-video"
+          }
+        ],
+        "local": {
+          "label": "Ver demos",
+          "url": "#inspiracion/prompt"
+        }
+      },
+      {
+        "name": "Recent",
+        "url": "https://recent.design/websites",
+        "tip": "Explora sitios y publicaciones. Mira cómo cambia la composición al pasar a una pantalla estrecha.",
+        "cover": 1,
+        "links": [
+          {
+            "label": "Publicaciones",
+            "url": "https://recent.design/"
+          },
+          {
+            "label": "Populares",
+            "url": "https://recent.design/?sort=popular"
+          },
+          {
+            "label": "Sitios",
+            "url": "https://recent.design/websites"
+          },
+          {
+            "label": "Lanzamientos",
+            "url": "https://recent.design/launch-videos"
+          },
+          {
+            "label": "Imágenes OG",
+            "url": "https://recent.design/og-images"
+          },
+          {
+            "label": "Capturas",
+            "url": "https://recent.design/app-store-screenshots"
+          },
+          {
+            "label": "Iconos",
+            "url": "https://recent.design/app-icons"
+          },
+          {
+            "label": "Herramientas",
+            "url": "https://recent.design/tools"
+          },
+          {
+            "label": "Habilidades",
+            "url": "https://recent.design/skills"
+          },
+          {
+            "label": "Empleo",
+            "url": "https://recent.design/jobs"
+          },
+          {
+            "label": "Sobre Recent",
+            "url": "https://recent.design/info"
+          }
+        ],
+        "local": {
+          "label": "Ver demos",
+          "url": "#inspiracion/recent"
+        }
+      },
+      {
+        "name": "Shadcn Space",
+        "url": "https://shadcnspace.com/blocks",
+        "tip": "Prueba bloques de producto y compara cómo mantienen la información al cambiar de estado.",
+        "cover": 7,
+        "links": [
+          {
+            "label": "Bloques",
+            "url": "https://shadcnspace.com/blocks"
+          },
+          {
+            "label": "Animados",
+            "url": "https://shadcnspace.com/animated-blocks"
+          },
+          {
+            "label": "Componentes",
+            "url": "https://shadcnspace.com/components"
+          },
+          {
+            "label": "Plantillas",
+            "url": "https://shadcnspace.com/templates"
+          },
+          {
+            "label": "Dashboard",
+            "url": "https://shadcnspace.com/admin-dashboard"
+          },
+          {
+            "label": "Páginas",
+            "url": "https://shadcnspace.com/pages"
+          },
+          {
+            "label": "Catálogo",
+            "url": "https://shadcnspace.com/"
+          }
+        ],
+        "local": {
+          "label": "Ver demos",
+          "url": "#inspiracion/shadcn"
+        }
+      },
+      {
+        "name": "Codrops",
+        "url": "https://tympanus.net/codrops/",
+        "tip": "Pasa del efecto al tutorial para entender el orden de las capas y las máscaras.",
+        "cover": 14,
+        "links": [
+          {
+            "label": "Artículos",
+            "url": "https://tympanus.net/codrops/"
+          },
+          {
+            "label": "Columnas y filas",
+            "url": "https://tympanus.net/codrops/2023/08/15/on-scroll-column-row-animations/"
+          },
+          {
+            "label": "Máscaras",
+            "url": "https://tympanus.net/codrops/2023/11/16/on-scroll-shape-morph-animations/"
+          }
+        ],
+        "local": {
+          "label": "Ver demos",
+          "url": "#inspiracion/codrops"
+        }
+      },
+      {
+        "name": "Motion",
+        "url": "https://motion.dev/examples",
+        "tip": "Experimenta con gestos y transiciones en los ejemplos de React y JavaScript.",
+        "cover": 17,
+        "links": [
+          {
+            "label": "Ejemplos",
+            "url": "https://motion.dev/examples"
+          },
+          {
+            "label": "React",
+            "url": "https://motion.dev/docs/react"
+          },
+          {
+            "label": "JavaScript",
+            "url": "https://motion.dev/docs/quick-start"
+          },
+          {
+            "label": "Gestos",
+            "url": "https://motion.dev/examples/js-use-transform"
+          },
+          {
+            "label": "Pie de página",
+            "url": "https://motion.dev/examples/react-footer-reveal"
+          }
+        ],
+        "local": {
+          "label": "Ver demos",
+          "url": "#inspiracion/motion"
+        }
+      },
+      {
+        "name": "CSS Design Awards",
+        "url": "https://www.cssdesignawards.com/",
+        "tip": "Compara la navegación y la respuesta al desplazamiento entre proyectos premiados.",
+        "cover": 11,
+        "links": [],
+        "local": {
+          "label": "Ver premiados",
+          "url": "#inspiracion/premiados"
+        }
+      },
+      {
+        "name": "Siteinspire",
+        "url": "https://www.siteinspire.com/",
+        "tip": "Compara dos portafolios y observa cómo las columnas marcan el orden de lectura.",
+        "cover": 12,
+        "links": [
+          {
+            "label": "Tipografía",
+            "url": "https://www.siteinspire.com/websites/category/typographic"
+          },
+          {
+            "label": "Portafolios",
+            "url": "https://www.siteinspire.com/websites/category/portfolio"
+          },
+          {
+            "label": "Composición",
+            "url": "https://www.siteinspire.com/websites/category/unusual-layout"
+          },
+          {
+            "label": "Tiendas",
+            "url": "https://www.siteinspire.com/websites/category/e-commerce"
+          }
+        ]
+      },
+      {
+        "name": "Lapa Ninja",
+        "url": "https://www.lapa.ninja/",
+        "tip": "Sigue una página de venta desde la primera promesa hasta el botón de compra.",
+        "cover": 13,
+        "links": [
+          {
+            "label": "Estudios",
+            "url": "https://www.lapa.ninja/category/agency/"
+          },
+          {
+            "label": "Tiendas",
+            "url": "https://www.lapa.ninja/category/ecommerce/"
+          },
+          {
+            "label": "Portafolios",
+            "url": "https://www.lapa.ninja/category/portfolio/"
+          }
+        ]
+      },
+      {
+        "name": "Minimal Gallery",
+        "url": "https://minimal.gallery/",
+        "tip": "Observa cómo el espacio en blanco y el contraste separan grupos sin añadir bordes.",
+        "cover": 15,
+        "links": [
+          {
+            "label": "Plantillas",
+            "url": "https://minimal.gallery/templates/"
+          },
+          {
+            "label": "Herramientas",
+            "url": "https://minimal.gallery/tools/"
+          }
+        ]
+      },
+      {
+        "name": "One Page Love",
+        "url": "https://onepagelove.com/",
+        "tip": "Estudia cómo contar una historia en una sola página y dónde colocar los enlaces internos.",
+        "cover": 9,
+        "links": [
+          {
+            "label": "Plantillas",
+            "url": "https://onepagelove.com/templates"
+          }
+        ]
+      },
+      {
+        "name": "Hoverstat.es",
+        "url": "https://www.hoverstat.es/",
+        "tip": "Explora navegaciones experimentales y piensa qué gesto sustituiría al cursor en móvil.",
+        "cover": 10,
+        "links": []
+      },
+      {
+        "name": "Curated Design",
+        "url": "https://curated.design/",
+        "tip": "Compara cómo texto, fotografía y color presentan la personalidad de cada marca.",
+        "cover": 16,
+        "links": []
+      }
+    ],
+    "proyectos": [
+      {
+        "name": "LocalCan",
+        "url": "https://www.localcan.com/",
+        "tip": "Fíjate en el cambio de escala entre una ventana de producto y su contexto.",
+        "tag": "Godly",
+        "links": [
+          {
+            "label": "Ver en Godly",
+            "url": "https://godly.design/website/localcan/"
+          }
+        ],
+        "local": {
+          "label": "Ver demo",
+          "url": "#metodo/escala22"
+        }
+      },
+      {
+        "name": "Gumloop",
+        "url": "https://www.gumloop.com/",
+        "tip": "Sigue las conexiones de un flujo y observa cuándo se abre cada rama.",
+        "tag": "Godly",
+        "links": [
+          {
+            "label": "Ver en Godly",
+            "url": "https://godly.design/website/gumloop/"
+          }
+        ],
+        "local": {
+          "label": "Ver demo",
+          "url": "#metodo/ramas22"
+        }
+      },
+      {
+        "name": "Samana Studio",
+        "url": "https://samanastudio.es/",
+        "tip": "Sigue la transición entre la lista de trabajos y una pieza visual a gran escala.",
+        "tag": "Estudio",
+        "links": [
+          {
+            "label": "Proyectos",
+            "url": "https://samanastudio.es/work/"
+          }
+        ],
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/samana"
+        }
+      },
+      {
+        "name": "CodeRabbit",
+        "url": "https://www.coderabbit.ai/",
+        "tip": "Compara el espacio de cada función con el que ocupa el testimonio que la acompaña.",
+        "tag": "Godly",
+        "links": [
+          {
+            "label": "Ver en Godly",
+            "url": "https://godly.design/website/coderabbit/"
+          }
+        ]
+      },
+      {
+        "name": "AgentWork",
+        "url": "https://agentwork.com/",
+        "tip": "Observa cómo una anotación desvía la atención hacia un detalle de la interfaz.",
+        "tag": "Godly",
+        "links": [
+          {
+            "label": "Ver en Godly",
+            "url": "https://godly.design/website/agentwork/"
+          }
+        ],
+        "local": {
+          "label": "Ver demo",
+          "url": "#metodo/agentworkNotas22"
+        }
+      },
+      {
+        "name": "Griffin",
+        "url": "https://www.griffin.com/",
+        "tip": "Mira cómo se ordenan las cifras y los movimientos de una cuenta.",
+        "tag": "Godly",
+        "links": [
+          {
+            "label": "Ver en Godly",
+            "url": "https://godly.design/website/griffin/"
+          }
+        ],
+        "local": {
+          "label": "Ver demo",
+          "url": "#metodo/griffinCuenta22"
+        }
+      },
+      {
+        "name": "Serro",
+        "url": "https://serro.ai/",
+        "tip": "Sigue la alineación de títulos y paneles en una retícula oscura.",
+        "tag": "Godly",
+        "links": [
+          {
+            "label": "Ver en Godly",
+            "url": "https://godly.design/website/serro/"
+          }
+        ]
+      },
+      {
+        "name": "Auxia",
+        "url": "https://www.auxia.io/",
+        "tip": "Compara la primera llamada a la acción con la que cierra la página en móvil.",
+        "tag": "Godly",
+        "links": [
+          {
+            "label": "Ver en Godly",
+            "url": "https://godly.design/website/auxia/"
+          }
+        ]
+      },
+      {
+        "name": "Vessa",
+        "url": "https://vessa.design/",
+        "tip": "Revisa cómo se conserva la identidad visual entre precios y preguntas frecuentes.",
+        "tag": "Godly",
+        "links": [
+          {
+            "label": "Ver en Godly",
+            "url": "https://godly.design/website/vessa/"
+          }
+        ]
+      },
+      {
+        "name": "Lightspark",
+        "url": "https://www.lightspark.com/",
+        "tip": "Observa dónde una cita interrumpe el ritmo de los módulos oscuros.",
+        "tag": "Godly",
+        "links": [
+          {
+            "label": "Ver en Godly",
+            "url": "https://godly.design/website/lightspark/"
+          }
+        ]
+      },
+      {
+        "name": "Pryzm",
+        "url": "https://pryzm.design/",
+        "tip": "Compara la jerarquía de los planes y las respuestas que resuelven dudas antes de contratar.",
+        "tag": "Godly",
+        "links": [
+          {
+            "label": "Ver en Godly",
+            "url": "https://godly.design/website/pryzm/"
+          }
+        ]
+      },
+      {
+        "name": "Spade",
+        "url": "https://spade.com/",
+        "tip": "Fíjate en las diferencias de tamaño y peso que guían la lectura en una portada mínima.",
+        "tag": "Godly",
+        "links": [
+          {
+            "label": "Ver en Godly",
+            "url": "https://godly.design/website/spade/"
+          }
+        ]
+      },
+      {
+        "name": "Deck",
+        "url": "https://deck.co/",
+        "tip": "Compara el contraste de los textos y el de las capturas sobre una superficie oscura.",
+        "tag": "Godly",
+        "links": [
+          {
+            "label": "Ver en Godly",
+            "url": "https://godly.design/website/deck/"
+          }
+        ]
+      }
+    ],
+    "premiados": [
+      {
+        "name": "Lando Norris",
+        "url": "https://www.awwwards.com/sites/lando-norris",
+        "tip": "Combina un dorsal de escala exagerada con una franja de resultados. Mueve las cifras en dirección contraria a la imagen para transmitir velocidad.",
+        "tag": "Awwwards · 2025 · Telemetría editorial",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/tableroAutor"
+        }
+      },
+      {
+        "name": "Mammut Expedition Baikal",
+        "url": "https://www.awwwards.com/sites/mammut-expedition-baikal",
+        "tip": "Ancla la foto de fondo y dibuja la ruta conforme avanza el relato. Sitúa la cota al lado de la línea y adelanta el siguiente capítulo antes de salir.",
+        "tag": "Awwwards · 2020 · Crónica de expedición",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/altitudAutor"
+        }
+      },
+      {
+        "name": "Pangram Pangram Foundry",
+        "url": "https://www.awwwards.com/sites/pangram-pangram-foundry",
+        "tip": "Empieza con una palabra que llene todo el ancho. La misma letra sirve de ancla al cambiar hacia la tabla de glifos y la muestra de pesos.",
+        "tag": "Awwwards · 2021 · Espécimen variable",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/especimenAutor"
+        }
+      },
+      {
+        "name": "Opal Tadpole",
+        "url": "https://www.awwwards.com/sites/opal-tadpole",
+        "tip": "Acerca el producto desde su punto de giro y congela el movimiento al mostrar las cotas. La etiqueta debe aparecer después de que se asiente la pieza.",
+        "tag": "Awwwards · 2024 · Presentación de producto",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/orbitaAutor"
+        }
+      },
+      {
+        "name": "KPR",
+        "url": "https://www.awwwards.com/sites/kpr",
+        "tip": "Usa el mismo valor de progreso para el indicador y el radio del portal. Permite invertirlo en cualquier punto y deja un enlace para saltar la animación.",
+        "tag": "Awwwards · 2022 · Pulsación prolongada",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/umbralAutor"
+        }
+      },
+      {
+        "name": "Dark: Official Netflix Guide",
+        "url": "https://www.awwwards.com/sites/dark-official-netflix-guide",
+        "tip": "Duplica una sola imagen y refleja una mitad en el eje que sigue al cursor. La tipografía permanece fija mientras cambian las dos caras del encuadre.",
+        "tag": "Awwwards · 2020 · Eje de simetría",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/espejoAutor"
+        }
+      },
+      {
+        "name": "Mana Yerba Mate",
+        "url": "https://www.awwwards.com/sites/mana-yerba-mate",
+        "tip": "Expande varias formas hasta cubrir el corte entre dos sabores. Conserva un color común antes de separar las formas y descubrir la segunda ficha.",
+        "tag": "Awwwards · 2023 · Transición por fusión",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/burbujas"
+        }
+      },
+      {
+        "name": "Umami Land",
+        "url": "https://www.awwwards.com/sites/umami-land",
+        "tip": "Convierte cada ingrediente en una etapa. Respeta el orden de montaje y alinea los centros para que se entienda el plato al recomponerlo.",
+        "tag": "Awwwards · 2021 · Recorrido gastronómico",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/ingredientes"
+        }
+      },
+      {
+        "name": "Chungi Folio",
+        "url": "https://www.awwwards.com/sites/chungi-folio",
+        "tip": "Vincula cada enlace con una miniatura en un espacio reservado. Usa el foco y el toque además del gesto de pasar el puntero.",
+        "tag": "Awwwards · 2021 · Índice con vista previa",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/pieMenu"
+        }
+      },
+      {
+        "name": "Synchronized studio",
+        "url": "https://www.awwwards.com/sites/synchronized-studio",
+        "tip": "Haz que el cierre de la página funcione como pieza de identidad. Gira el texto circular alrededor de un enlace de contacto bien separado.",
+        "tag": "Awwwards · 2020 · Firma de estudio",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/pieSello"
+        }
+      },
+      {
+        "name": "MA",
+        "url": "https://www.awwwards.com/sites/ma",
+        "tip": "Cubre la escena con láminas de la misma familia cromática. Sustituye el contenido solo cuando la última lámina tape la imagen anterior.",
+        "tag": "Awwwards · 2019 · Cambio de color por capas",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/wipeFan"
+        }
+      },
+      {
+        "name": "The Cool Club x FWA",
+        "url": "https://www.awwwards.com/sites/the-cool-club-x-fwa",
+        "tip": "Orienta la baraja en perspectiva y aumenta el espacio alrededor de la carta elegida. Haz que la vista de detalle nazca de su propio rectángulo.",
+        "tag": "Awwwards · 2019 · Colección de cartas",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/folioLab"
+        }
+      },
+      {
+        "name": "Immersive Garden",
+        "url": "https://www.awwwards.com/sites/immersive-garden-website",
+        "tip": "Conecta la fecha activa con la imagen y la posición del lector. Al saltar varios años, actualiza el destino sin reproducir las escalas intermedias.",
+        "tag": "Awwwards · 2025 · Índice cronológico",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/historiaWeb"
+        }
+      },
+      {
+        "name": "The Power of Storytelling",
+        "url": "https://www.cssdesignawards.com/sites/the-power-of-storytelling/49404/",
+        "tip": "Distribuye los contenidos en planos cercanos y lejanos. Desplaza la cámara hacia el centro y conserva una salida visible.",
+        "tag": "CSS Design Awards · 2026 · Viaje por planos",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/vuelo"
+        }
+      },
+      {
+        "name": "The Spark",
+        "url": "https://www.cssdesignawards.com/sites/the-spark/48435/",
+        "tip": "Relaciona el recorrido con una línea de tiempo. Alterna un plano general con un detalle y usa el mismo acento para señalar dónde está el lector.",
+        "tag": "CSS Design Awards · 2025 · Montaje cinematográfico",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/corteLab"
+        }
+      },
+      {
+        "name": "Inkwell",
+        "url": "https://www.cssdesignawards.com/sites/inkwell/47447/",
+        "tip": "Fija la imagen dentro de su sección y cambia la explicación al cruzar cada capítulo. Libera el bloque al terminar el último.",
+        "tag": "CSS Design Awards · 2025 · Lectura por capítulos",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/pinArticle"
+        }
+      },
+      {
+        "name": "emblematica agency",
+        "url": "https://www.cssdesignawards.com/sites/emblematica-agency/50704/",
+        "tip": "Intercala imágenes dentro del titular. Fija la altura de las líneas para que las entradas y salidas no desplacen el texto siguiente.",
+        "tag": "CSS Design Awards · 2026 · Manifiesto cinético",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/vivo"
+        }
+      },
+      {
+        "name": "Looking for D. V.",
+        "url": "https://www.cssdesignawards.com/sites/looking-for-d-v/50883/",
+        "tip": "Sincroniza el índice de proyectos y la vista previa. La pieza activa debe destacarse con una señal de posición además del color.",
+        "tag": "CSS Design Awards · 2026 · Selección de proyectos",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/maquina"
+        }
+      },
+      {
+        "name": "The Fold",
+        "url": "https://www.cssdesignawards.com/sites/the-fold/50839/",
+        "tip": "Corta la palabra por la línea base y enfrenta dos planos con un eje compartido. Cierra las caras al mismo tiempo para evitar huecos.",
+        "tag": "CSS Design Awards · 2026 · Papel y pliegues",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/typeFold"
+        }
+      },
+      {
+        "name": "1367 Studio",
+        "url": "https://www.cssdesignawards.com/sites/1367-studio/50191/",
+        "tip": "Cambia el ancho o el peso por grupos y conserva un borde alineado. Usa el desplazamiento para marcar el ritmo entre frases.",
+        "tag": "CSS Design Awards · 2026 · Ritmo tipográfico",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/typeBeat"
+        }
+      },
+      {
+        "name": "LITESHOP2",
+        "url": "https://www.cssdesignawards.com/sites/liteshop2/48831/",
+        "tip": "Alterna fotografías con cambios tipográficos. Conserva una zona de lectura tranquila y un único movimiento dominante en cada etapa.",
+        "tag": "CSS Design Awards · 2026 · Dirección de arte",
+        "local": {
+          "label": "Ver técnica",
+          "url": "#metodo/cromoPortada"
+        }
+      }
+    ],
+    "herramientas": [
+      {
+        "name": "Originkit",
+        "url": "https://www.originkit.dev/",
+        "tip": "Un selector de acabados y una figura construida con partículas.",
+        "tag": "Materiales y partículas",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/originKit"
+        }
+      },
+      {
+        "name": "Ditther",
+        "url": "https://ditther.com/",
+        "tip": "Curvas de nivel y fallos de cinta analógica.",
+        "tag": "Imagen en movimiento",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/ditther"
+        }
+      },
+      {
+        "name": "React Bits",
+        "url": "https://reactbits.dev/",
+        "tip": "Letras mecánicas y un control con inercia.",
+        "tag": "Controles y texto",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/reactBits"
+        }
+      },
+      {
+        "name": "Unicorn Studio",
+        "url": "https://www.unicorn.studio/",
+        "tip": "Luz entre hojas y una tela azotada por el viento.",
+        "tag": "Luz y materiales",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/unicornStudio"
+        }
+      },
+      {
+        "name": "Spline",
+        "url": "https://spline.design/",
+        "tip": "Modelado en torno y puntos de información sobre una turbina.",
+        "tag": "Producto 3D",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/spline"
+        }
+      },
+      {
+        "name": "Rive",
+        "url": "https://rive.app/",
+        "tip": "Un emblema de ciclismo y una ficha botánica que responden a gestos.",
+        "tag": "Identidad interactiva",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/rive"
+        }
+      },
+      {
+        "name": "Shaders",
+        "url": "https://shaders.com/",
+        "tip": "Cristal con dispersión de color y geometría celular.",
+        "tag": "Óptica digital",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/shaders"
+        }
+      },
+      {
+        "name": "SmoothUI",
+        "url": "https://smoothui.dev/",
+        "tip": "Respuestas breves y revisión de cambios de un asistente.",
+        "tag": "Interfaces de producto",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/smoothUI"
+        }
+      },
+      {
+        "name": "Componentry",
+        "url": "https://componentry.dev/",
+        "tip": "Un rasgado de papel y una ruta aérea animada.",
+        "tag": "Contenido interactivo",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/componentry"
+        }
+      },
+      {
+        "name": "Efecto",
+        "url": "https://efecto.app/",
+        "tip": "Bordado con cruces y ordenación de píxeles por brillo.",
+        "tag": "Fotografía experimental",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/efecto"
+        }
+      },
+      {
+        "name": "Motion In",
+        "url": "https://motionin.design/",
+        "tip": "Explora una técnica por referencia. Abre la ficha para comparar el ejemplo de Trama con la pieza original.",
+        "tag": "Portafolios y tiendas",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/motionIn"
+        }
+      },
+      {
+        "name": "affectUI",
+        "url": "https://www.affectui.com/",
+        "tip": "Efectos para acompañar una espera, mostrar un resultado o presentar una acción.",
+        "tag": "Interfaz para IA",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/affectUI"
+        }
+      },
+      {
+        "name": "Inspora",
+        "url": "https://www.inspora.design/",
+        "tip": "Composición, identidad y movimiento para estudios creativos.",
+        "tag": "Dirección visual",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/inspora"
+        }
+      },
+      {
+        "name": "Backgrounds Supply",
+        "url": "https://backgrounds.supply/",
+        "tip": "Prueba pliegues, anillos de luz y texturas en movimiento.",
+        "tag": "Fondos animados",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/fondos"
+        }
+      },
+      {
+        "name": "Footer Design",
+        "url": "https://www.footer.design/",
+        "tip": "Prueba cierres con tipografía, menús ilustrados y llamadas a la acción.",
+        "tag": "Pie de página",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/footer"
+        }
+      },
+      {
+        "name": "Iconly",
+        "url": "https://iconly.design/",
+        "tip": "Trazo, reacción y cambios de estado de símbolos originales.",
+        "tag": "Iconos",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/iconly"
+        }
+      },
+      {
+        "name": "Modulify",
+        "url": "https://modulify.ai/",
+        "tip": "Combina portada, producto, precios y reserva en tu sitio.",
+        "tag": "Composición web",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/modulify"
+        }
+      },
+      {
+        "name": "Landdding",
+        "url": "https://landdding.com/",
+        "tip": "Portadas para una app, una editorial, una tienda y un viaje.",
+        "tag": "Páginas de inicio",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/landdding"
+        }
+      },
+      {
+        "name": "MotionSites",
+        "url": "https://motionsites.ai/",
+        "tip": "Portadas, efectos sobre fotos y composiciones de producto.",
+        "tag": "Sitios y secciones",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/msites"
+        }
+      },
+      {
+        "name": "HorizonX",
+        "url": "https://horizonx.so/",
+        "tip": "Carruseles en perspectiva, refracciones y escenas inmersivas.",
+        "tag": "Galerías y 3D",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/horizonx"
+        }
+      },
+      {
+        "name": "Libraries.dev",
+        "url": "https://libraries.dev/",
+        "tip": "Fotos en movimiento, materiales líquidos y señales de voz.",
+        "tag": "Efectos visuales",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/libraries"
+        }
+      },
+      {
+        "name": "Bencho",
+        "url": "https://bencho.dev/",
+        "tip": "Previsualización de música, gráficos y controles con respuesta inmediata.",
+        "tag": "Interacciones",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/bencho"
+        }
+      },
+      {
+        "name": "BoardUI",
+        "url": "https://boardui.com/",
+        "tip": "Métricas, automatizaciones y resultados por periodo.",
+        "tag": "Paneles",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/boardui"
+        }
+      },
+      {
+        "name": "beUI",
+        "url": "https://beui.dev/components/motion",
+        "tip": "Libros, carpetas y objetos que reaccionan al tacto.",
+        "tag": "Componentes",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/beui"
+        }
+      },
+      {
+        "name": "Transitions.dev",
+        "url": "https://transitions.dev/",
+        "tip": "Transiciones entre vistas, texto y acciones confirmadas.",
+        "tag": "Cambios de estado",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/transitions"
+        }
+      },
+      {
+        "name": "Arc UI",
+        "url": "https://uiarc.dev/",
+        "tip": "Perfiles, comparadores, rangos y accesos por correo.",
+        "tag": "Bloques",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/arcui"
+        }
+      },
+      {
+        "name": "Kobra",
+        "url": "https://kobra.systems/",
+        "tip": "Semitonos interactivos, firmas y respuestas de un asistente.",
+        "tag": "Texturas e IA",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/kobra"
+        }
+      },
+      {
+        "name": "Evil Charts",
+        "url": "https://evilcharts.com/docs",
+        "tip": "Series temporales, anillos y comparación de categorías.",
+        "tag": "Gráficos",
+        "local": {
+          "label": "Ver colección",
+          "url": "#coleccion/evil"
+        }
+      }
+    ]
+  },
   "inspiracion": [
     {
       "id": "godly",

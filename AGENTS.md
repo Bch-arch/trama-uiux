@@ -12,7 +12,9 @@ Trama es una biblioteca en español de ejemplos de UI, UX y movimiento para gent
 
 ## Estado de la entrega del 29 de diciembre de 2026
 
-La versión `13.2.0` añade [Inspiración](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion), 25 ejemplos con código y 66 enlaces de nueve fuentes. Retira ocho estudios visuales. Mantiene la sala de control, su [ficha reutilizable](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/sala16), la portada y las mejoras de rendimiento. Queda pendiente conectar y comprobar el dominio de Cloudflare. Antes de sincronizar, compara con la rama que se esté usando y conserva cualquier cambio posterior.
+La versión `13.3.0` reúne 80 referencias y 165 destinos externos distintos en [Sitios de referencia](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/sitios). Hay 18 galerías, 13 proyectos, 21 fichas de premios y 28 bibliotecas. Se conservan las 309 demos. Las 41 URL nuevas respecto del catálogo 13.2.0 incluyen páginas y secciones específicas.
+
+La versión `13.2.0` añadió [Inspiración](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion), 25 ejemplos con código y 66 enlaces de nueve fuentes. Retira ocho estudios visuales. Mantiene la sala de control, su [ficha reutilizable](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/sala16), la portada y las mejoras de rendimiento. Queda pendiente conectar y comprobar el dominio de Cloudflare. Antes de sincronizar, compara con la rama que se esté usando y conserva cualquier cambio posterior.
 
 La web compilada contiene 291 ejemplos web y 18 fichas generales. La entrada cuenta como un solo efecto. La antigua galaxia sigue siendo reutilizable en `#metodo/universo13`. Para ofrecer nuevas ideas, da prioridad a problemas reales de interacción y conserva una única ficha cuando las variantes solo cambien la presentación.
 
@@ -69,6 +71,12 @@ La edición de partida tiene 309 fichas activas y tres cursos. El recuento poste
 | Entrada y cabecera | `src/sala16.js`, `src/turno16.js`, `src/apertura11.js`, `src/orbita13.js`, `src/umbral9.js`, `src/limpio9.css` |
 
 El compilador concatena módulos en orden, prepara el índice y separa grupos de carga diferida. `src/index.html` contiene marcadores que se sustituyen en `build.cjs`. Edita las fuentes y recompila. Los módulos compilados con hash cambian de nombre. Conserva los originales binarios en `dist/` y la licencia de la fuente. El repositorio contiene también trabajo histórico filtrado mediante `src/seleccion12.json`. Nunca restaures fichas retiradas para llegar a un número.
+
+### Mantener los sitios de referencia
+
+- `src/directorio24.js` combina los enlaces de `bases22`, `librariesUI` y `awardList` con sitios seleccionados. Añade una entrada editorial aquí si solo hay una referencia externa. Vincula una demo cuando realmente enseñe la técnica. Evita duplicar una biblioteca o mezclar los conteos con las demos.
+- `src/explorar24.js` y `src/directorio24.css` viajan en el módulo diferido de Inspiración. Las portadas usan imágenes locales. El enlace directo está en `src/index.html` y se muestra en `#web/sitios`. La interfaz y `catalogo.json` comparten la función `makeIndex24`.
+- Verifica `#inspiracion/sitios`, `#inspiracion/proyectos`, `#inspiracion/premiados` y `#inspiracion/herramientas` a 320, 390 y 1366 px. Prueba buscar Spline desde Galerías, limpiar la búsqueda y regresar desde el inspector. Ejecuta `npm test`. La comprobación local valida HTTPS, nombres, destinos principales únicos y enlaces internos. Revisa por separado la disponibilidad de páginas externas.
 
 ### Mantener Inspiración
 

@@ -1,0 +1,36 @@
+.toggle24{display:flex;gap:24px;align-items:stretch;border-bottom:1px solid var(--border);margin:0 0 13px}
+.toggle24 a{font-size:1rem;letter-spacing:-.03em;font-weight:540;padding:12px 0;color:var(--sub);border-bottom:2px solid transparent}
+.toggle24 a[aria-current],.toggle24 a:hover{color:var(--fg);border-color:currentColor}
+#inspire22 .hint24{margin-top:10px;font-size:.94rem}
+.directory24{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+.reference24{display:flex;flex-direction:column;min-width:0;overflow:hidden;overflow-wrap:anywhere;border-radius:18px;border:1px solid var(--border);background:var(--panel);content-visibility:auto;contain-intrinsic-size:auto 235px}
+.gallery24{contain-intrinsic-size:auto 350px}
+.visit24{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px 20px 0;isolation:isolate}
+.visit24:focus-visible{outline-offset:-5px}
+.visit24 h2{font-size:clamp(1.55rem,2vw,2.2rem);font-weight:560;letter-spacing:-.056em;line-height:1.05;max-width:100%;text-wrap:balance}
+.tag24{color:var(--sub);font-size:.88rem;line-height:1.4;letter-spacing:-.01em}
+.cta24{font-size:.9rem;font-weight:520;color:var(--fg);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--edge)}
+.gallery24 .visit24{overflow:hidden;min-height:clamp(154px,13vw,234px);justify-content:flex-end;padding-bottom:20px;color:#fff;background:#202020}
+.gallery24 .visit24 h2{font-size:clamp(2rem,2.9vw,3.7rem);max-width:100%;line-height:.98;letter-spacing:-.065em;font-weight:600}
+.gallery24 .cta24{color:#fff;text-decoration:none;padding:6px 12px;align-self:flex-start;border:1px solid #ffffff5c;border-radius:30px;background:#0005}
+.poster24,.poster24:after{position:absolute;inset:0;z-index:-1}
+.poster24{background-image:var(--sheet);background-size:306% auto;background-position:var(--x) var(--y);transform:scale(1.015)}
+.poster24:after{content:"";background:linear-gradient(30deg,#000d 0%,#0008 54%,#0000 100%)}
+.gallery24 .visit24:hover .cta24,.gallery24 .visit24:focus-visible .cta24{background:white;color:#090909}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.poster24{transition:transform .48s cubic-bezier(.2,.68,.28,1)}.visit24:hover .poster24,.visit24:focus-visible .poster24{transform:scale(1.075)}}
+.body24{display:flex;flex-direction:column;flex:1;padding:14px 20px 17px}
+.body24 p{color:var(--soft);line-height:1.45;letter-spacing:-.018em;margin:0 0 8px;font-size:1rem}
+.links24,.local24{display:flex;align-items:center;gap:0 16px;flex-wrap:wrap}
+.body24 a,.body24 summary{display:inline-flex;align-items:center;font-size:.91rem;font-weight:530;line-height:1.3;letter-spacing:-.016em;min-height:36px;color:var(--fg);cursor:pointer}
+.body24 summary{list-style:none;color:var(--sub);gap:7px}
+.body24 summary::-webkit-details-marker{display:none}
+.body24 summary:before{content:"+";font-size:1.1rem}
+.body24 details[open] summary:before{content:"−"}
+.local24{padding-top:6px;margin-top:auto;border-top:1px solid var(--edge)}.body24 details,.body24>.links24{margin-bottom:7px}
+.local24 a{color:var(--soft)}
+.body24 a:hover,.body24 summary:hover,.visit24:hover .cta24{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1750px){.directory24{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:980px){.directory24{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:625px){.directory24{grid-template-columns:minmax(0,1fr)}.toggle24{gap:17px}.toggle24 a{font-size:.91rem}.body24 a,.body24 summary{min-height:41px}.gallery24 .visit24{min-height:162px}.gallery24 .visit24 h2{font-size:2.26rem}#inspire22 .hint24{font-size:.88rem}}
+@media(max-width:550px){#inspire22 nav[aria-label="Tipo de referencia"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-right:0;padding-right:0}#inspire22 nav[aria-label="Tipo de referencia"] a{justify-content:center;padding-inline:5px}}
+@media(max-width:360px){.toggle24{gap:12px}.toggle24 a{font-size:.875rem}.body24{padding:12px 15px}.visit24{padding:16px 15px 0}.gallery24 .visit24 h2{font-size:1.95rem}}

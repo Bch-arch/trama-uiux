@@ -146,6 +146,10 @@ function render(){
  $('#title').textContent=heading;document.title=heading+' · Trama';
  $$('.menu a,.quick a').forEach(a=>{const active=a.hash==='#'+state.page;if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('#backrow').hidden=!group;$('#current').textContent=heading;
+ q.setAttribute('aria-label',state.page==='inspiracion'&&inDirectory24()?'Buscar sitios':'Buscar métodos');
+ $('#siteGate24').hidden=state.page!=='web'||state.cat!=='sites';
+ if(state.page==='inspiracion'&&inDirectory24()){renderDirectory24();return}
+ grid.setAttribute('aria-label','Catálogo de métodos');
  let list=getList();
  const emptySaved=state.page==='guardados'&&!saved.size;
  $('#actions').hidden=$('#filterLine').hidden=filters.hidden=isCollections||emptySaved;
@@ -384,7 +388,7 @@ function route(){
   if($('.art',detail))resizer.unobserve($('.art',detail));detail.close();document.body.append(messageEl);$('#output').replaceChildren();detail.replaceChildren();current='';
  }
  if(page==='inspiracion'){
-  if(closeOnly&&state.page==='inspiracion'&&state.source===key){document.title='Inspiración · Trama';return}
+  if(closeOnly&&state.page==='inspiracion'&&state.source===key){document.title=$('#title').textContent+' · Trama';return}
   const where=location.hash;
   acquireChunk('inspiracion').then(()=>{
    if(location.hash!==where)return;
@@ -444,7 +448,7 @@ $('#toggleMenu').onclick=()=>setMenu(!$('#navigation').classList.contains('open'
 $('#mobileSearch').onclick=()=>{let on=$('.top').classList.contains('searching');if(on){q.value='';applyQuery()}searchOpen(!on)};
 $('#clear').onclick=()=>{q.value='';applyQuery();q.focus()};
 q.oninput=applyQuery;
-q.onkeydown=e=>{if(e.key==='Enter'){let list=getList();if(list.length===1)openByLink(list[0]);else q.blur()}};
+q.onkeydown=e=>{if(e.key==='Enter'){if(state.page==='inspiracion'&&inDirectory24()){q.blur();return}let list=getList();if(list.length===1)openByLink(list[0]);else q.blur()}};
 $('#view').onclick=e=>{let id=e.target.closest('button')?.id;if(!id)return;state.view=id;keep('view',id);render()};
 function openByLink(id){
  history.pushState({trama:true,previous:location.hash||'#web'},'','#metodo/'+id);openDetail(id)

@@ -9,8 +9,9 @@ function inspire22(){
  const bar=key=>key?'#inspiracion/'+key:'#inspiracion';
  const chip=(id,name,n)=>'<a href="'+bar(id)+'" '+((selected?.id||'')===id?'aria-current="page"':'')+'>'+name+'<span>'+n+'</span></a>';
  if(area.dataset.key===(selected?.id||'all')&&area.childElementCount)return;
+ area.onclick=null;
  area.dataset.key=selected?.id||'all';
- area.innerHTML='<nav aria-label="Filtrar por biblioteca">'+chip('','Selección',seleccion22.length)+bases22.map(s=>chip(s.id,s.name,s.ids.length)).join('')+'</nav>'+
+ area.innerHTML=toggle24(false)+'<nav aria-label="Filtrar por biblioteca">'+chip('','Selección',seleccion22.length)+bases22.map(s=>chip(s.id,s.name,s.ids.length)).join('')+'</nav>'+
  '<div class="sourceRow"><div class="primary22"><strong>'+source.name+'</strong>'+source.links.slice(0,3).map(direct).join('')+'</div>'+
  '<details><summary>'+icon('layers',17)+' Todas las bibliotecas</summary><div class="dir22">'+
  bases22.map(s=>'<section><h3><a href="'+bar(s.id)+'">'+s.name+' <span>'+s.ids.length+' con código</span></a></h3><div>'+s.links.map(direct).join('')+'</div></section>').join('')+

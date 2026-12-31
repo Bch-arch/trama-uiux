@@ -10,9 +10,9 @@ Trama es una biblioteca en español de ejemplos de UI, UX y movimiento para gent
 - Al mantener el proyecto en otra cuenta se puede clonar la copia pública y trabajar en ella. La autorización para publicar en el repositorio original y la del alojamiento son independientes. Nunca pidas tokens por chat.
 - La próxima tarea de alojamiento es conectar Cloudflare Pages y verificar su URL. Sigue [CLOUDFLARE.md](CLOUDFLARE.md) y comprueba que la portada, la captura, el enlace Website y las rutas profundas apuntan al dominio de producción correcto. No des por hecho que existe una integración por la presencia de un archivo de configuración.
 
-## Estado de la entrega del 30 de diciembre de 2026
+## Estado de la entrega del 31 de diciembre de 2026
 
-La versión `13.5.0` reúne 325 fichas, 307 web y 18 generales. Hay 118 secciones web, incluidas 16 demos de Estilos. Se incorporaron entradas, cursor y tacto, escenas 3D y transiciones de página. El catálogo de Estilos tiene 344 casos y 103 colecciones de 20 fuentes. Junto al directorio se cuentan 612 destinos distintos. La ruta [Recién añadidos](https://trama-uiux.rarefoal32.chatgpt.site/#estilos/nuevos) muestra los primeros 158 casos.
+La versión `13.6.0` reúne 339 fichas, 321 web y 18 generales. Hay 132 secciones web, incluidas 16 demos de Estilos. Se incorporaron entradas, cursor y tacto, escenas 3D y transiciones de página. El catálogo de Estilos tiene 344 casos y 103 colecciones de 20 fuentes. El directorio, Estilos y Descubrir suman 828 destinos distintos. La ruta [Recién añadidos](https://trama-uiux.rarefoal32.chatgpt.site/#estilos/nuevos) muestra los primeros 158 casos.
 
 Al incorporar otra selección, anteponé los nuevos casos y actualizá `nuevos`. Para mantener el crédito de cada demo, anotá en `origen` la URL del ejemplo inspirador de su sección antes de cambiar el orden. Sin ese dato se toma el primero de la sección. Verificá las colecciones por separado y evitá duplicar una referencia a través de otra dirección. Las demos de esta serie usan recursos locales ya incluidos en la web.
 
@@ -57,9 +57,15 @@ La fila 2602 inicia cuatro filas de ocho celdas de 166 × 100. Contienen cuatro 
 
 En la versión grande, el canal central proyecta tres fotos de `coleccion12.webp` (celdas 3, 8 y 6) en vez de ampliar las miniaturas. Las fotos de 512 × 341 empiezan en (0, 3002), (512, 3002) y (1024, 3002). El canal superior usa las celdas 0 y 1 de esa colección en (1336, 2602) y (1336, 2802), a 336 × 200. Los rótulos de esos canales se dibujan en Canvas. La versión pequeña y las copias anteriores usan la secuencia de miniaturas.
 
+### Descubrir
+
+Abrí `#descubrir` y usá el selector de 23 secciones. En `src/descubrir33.json` mantené las primeras 14 categorías alineadas con `bases22[0].links` de Godly. Las nueve siguientes filtran por técnica. Cada fila de `casos` guarda grupo, título, URL HTTPS, consejo y técnica. Las diez apps preexistentes se resuelven por nombre en la compilación. Nunca dupliques esas URL. Actualizá las tendencias a mano y comprobá los destinos antes de incorporarlos.
+
+`src/descubrir33.js` presenta tres demos y doce enlaces por tanda. El resto se monta a pedido. Las 14 escenas de `src/escenas33.js` usan dos láminas WebP locales de 2 × 2 y estilos compartidos. Conservá el inspector, el teclado, el arrastre y la atribución. Las demos deben tener una composición propia y diferenciar el ejemplo didáctico de la obra externa. Validá la copia de los prompts y el HTML descargado.
+
 ### Comprobaciones de esta copia
 
-Se revisaron 52 rutas a 320, 390 y 1366 píxeles en navegador, 325 fichas, 683 variantes y 48 controles de las 16 demos de Estilos. La comprobación de las salidas por fallo de imagen y movimiento reducido se realizó en la versión anterior. Las pruebas de teléfono usaron anchos simulados. Falta comprobar la fluidez en Safari de iPhone físico y en un Android de gama baja. Mantén separadas las pruebas y los recursos de presentación de los archivos públicos.
+Se revisaron 76 rutas a 320, 390 y 1366 píxeles en navegador, 339 fichas, 711 variantes y 42 controles de las 14 demos de Descubrir. La comprobación de las salidas por fallo de imagen y movimiento reducido se realizó en la versión anterior. Las pruebas de teléfono usaron anchos simulados. Falta comprobar la fluidez en Safari de iPhone físico y en un Android de gama baja. Mantén separadas las pruebas y los recursos de presentación de los archivos públicos.
 
 ## Primeros minutos
 
@@ -68,7 +74,7 @@ Se revisaron 52 rutas a 320, 390 y 1366 píxeles en navegador, 325 fichas, 683 v
 3. Lee los cambios recientes y ejecuta `npm test` desde la raíz de una copia de confianza. No se requiere instalación. Sirve `dist/` por HTTP. En un entorno administrado usa su mecanismo de vista previa.
 4. Para una actualización nueva, confirma los datos en documentación original o en la referencia proporcionada. Registra enlaces directos y créditos. Si solo viste una captura o no pudiste acceder a un video, describe ese límite sin inventar su contenido.
 
-La edición actual tiene 325 fichas activas y tres cursos. El recuento posterior a cada cambio sale de `catalogo.json`. Las colecciones se solapan. Las variantes de motor, los enlaces a recursos y las propuestas de este documento quedan fuera de ese recuento.
+La edición actual tiene 339 fichas activas y tres cursos. El recuento posterior a cada cambio sale de `catalogo.json`. Las colecciones se solapan. Las variantes de motor, los enlaces a recursos y las propuestas de este documento quedan fuera de ese recuento.
 
 ## Mapa de código
 

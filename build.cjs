@@ -7,7 +7,7 @@ const source=['web1','web2','web3','web4','web5','web6','web7','web8','temas','t
 const root=js('catalogo')+js('referencias')+js('scout')+js('fuentes9')+base+js('motor')+js('movimiento')+js('gestos')+js('sitios')+js('vitrina')+js('muestras')+js('mas')+js('indicadores9')+js('series')+js('portales')+js('autor')+js('interacciones')+packs9.map(js).join(';\n')+js('relatos9')+js('rutas9');
 const seleccion=['godly22','editorial22','gestos22','ripplix22','space22','productos22'];
 const atlas31=JSON.parse(read('estilos31.json'));
-const talleres='\nconst atlas31='+JSON.stringify(atlas31)+';\n'+js('secciones31')+seleccion.map(js).join('\n')+js('taller12')+js('curados12')+js('universo13')+js('galaxia13')+js('casos13')+js('sala16')+js('turno16');
+const talleres='\nconst atlas31='+JSON.stringify(atlas31)+';\n'+js('secciones31')+js('escenas33')+seleccion.map(js).join('\n')+js('taller12')+js('curados12')+js('universo13')+js('galaxia13')+js('casos13')+js('sala16')+js('turno16');
 const generalFiles=['ux','estudio','paleta','secuencias','formularios11','interfaces12','general13'].filter(k=>fs.existsSync('src/'+k+'.js'));
 const full=vm.runInNewContext(root+source.map(js).join('\n')+talleres+'\n;({categories,order,webFx,methods,recent,demand,popular,collections,sources,scenes,siteIds,blockIds,scoutLinks})');
 const {categories,order,webFx,methods,recent,demand,popular,collections,sources,scenes}=full;
@@ -111,6 +111,12 @@ assert.deepEqual([...inspirationIds].sort(),Object.keys(webFx).filter(k=>k.endsW
 for(const s of directory.bases22)for(const id of s.ids)methods[id].terms+=' '+s.name+' inspiracion';
 chunk('inspiracion',js('fuentes22')+decl({inspos22,referencesCSS24:read('directorio24.css')})+js('directorio24')+js('explorar24')+js('inspiracion22'));
 chunk('estilos31',decl({atlas31,stylesCSS31:read('estilos31.css')})+js('estilos31'));
+const descubrir=JSON.parse(read('descubrir33.json'));
+const apps33=descubrir.appsExistentes.map(n=>{
+ const [name,key,,tip,url]=atlas31.casos.find(r=>r[0]===n&&r[5]==='godly.design');
+ return ['apps',name,url,tip,({espacio:'3d',galeria:'fotos',tipografia:'texto',nav:'menu',producto:'fotos',prueba:'entrada',precios:'datos',contacto:'menu',faq:'menu',footer:'texto',hero:'entrada'})[key]||key]
+});
+chunk('descubrir33',decl({discoverData33:descubrir,apps33,styleDiscover33:read('descubrir33.css')})+js('descubrir33'));
 chunk('panel',js('panel'));
 chunk('integrar9',js('integrar9'));
 for(const k of ['relatos9','rutas9'])chunk(k,js(k));
@@ -217,7 +223,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelector("main h
    sitios:fichas.filter(f=>f.grupo==='sites').length,secciones:fichas.filter(f=>f.grupo==='blocks').length,
    efectos:fichas.filter(f=>f.grupo==='fx').length,cursos:agenda.lessonOrder.length},
   cursos:agenda.lessonOrder.map(id=>({id,ruta:'#curso/'+id,...agenda.lessonsData[id]})),
-  estilos:atlas31,
+  estilos:atlas31,descubrir,
   sitiosReferencia:vm.runInNewContext(js('directorio24')+';makeIndex24(bases22,librariesUI,sources,awardList)',{bases22:directory.bases22,librariesUI:detail.librariesUI,sources,awardList:detail.awardList}),
   inspiracion:directory.bases22,fichas,colecciones:Object.entries(catalog.collections).map(([id,[nombre,objetivo,ids]])=>({id,nombre,objetivo,ids})),
   referencias,github:projects.map(k=>'https://github.com/'+k)

@@ -1,6 +1,6 @@
-[![Trama · Biblioteca interactiva de UI, UX y animación web. Abrir los 325 ejemplos.](portada.jpg)](https://trama-uiux.rarefoal32.chatgpt.site/)
+[![Trama · Biblioteca interactiva de UI, UX y animación web. Abrir los 339 ejemplos.](portada.jpg)](https://trama-uiux.rarefoal32.chatgpt.site/)
 
-**[Entrar a Trama](https://trama-uiux.rarefoal32.chatgpt.site/)**　·　[Estilos](https://trama-uiux.rarefoal32.chatgpt.site/#estilos)　·　[Inspiración](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion)　·　[Sitios de referencia](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/sitios)　·　[Sitios](https://trama-uiux.rarefoal32.chatgpt.site/#web/sitios)　·　[Secciones](https://trama-uiux.rarefoal32.chatgpt.site/#web/secciones)　·　[Efectos](https://trama-uiux.rarefoal32.chatgpt.site/#web/efectos)　·　[General](https://trama-uiux.rarefoal32.chatgpt.site/#general)　·　[Panel](https://trama-uiux.rarefoal32.chatgpt.site/#panel)　·　[Cursos](https://trama-uiux.rarefoal32.chatgpt.site/#cursos)
+**[Entrar a Trama](https://trama-uiux.rarefoal32.chatgpt.site/)**　·　[Descubrir](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir)　·　[Estilos](https://trama-uiux.rarefoal32.chatgpt.site/#estilos)　·　[Inspiración](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion)　·　[Sitios de referencia](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/sitios)　·　[Sitios](https://trama-uiux.rarefoal32.chatgpt.site/#web/sitios)　·　[Secciones](https://trama-uiux.rarefoal32.chatgpt.site/#web/secciones)　·　[Efectos](https://trama-uiux.rarefoal32.chatgpt.site/#web/efectos)　·　[General](https://trama-uiux.rarefoal32.chatgpt.site/#general)　·　[Panel](https://trama-uiux.rarefoal32.chatgpt.site/#panel)　·　[Cursos](https://trama-uiux.rarefoal32.chatgpt.site/#cursos)
 
 Trama reúne ejemplos de diseño y animación web en español. Tocá una escena para reproducirla. En **Inspeccionar** podés ver cómo funciona, copiar el código y adaptar el prompt. Las guías de UX incluyen plantillas para trabajar con datos reales.
 
@@ -16,16 +16,22 @@ Las puertas se abren hacia una sala con 15 monitores. Cada pantalla usa fotogram
 
 [![Vista de Trama con una hamburguesa por capas, una campaña en scroll horizontal y un panel de montaña translúcido.](galeria.jpg)](https://trama-uiux.rarefoal32.chatgpt.site/#web)
 
+## [Descubrir](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir)
+
+Probá las 14 demos de la versión 13.6.0. Podés comparar [portadas](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/hero), [llamadas a la acción](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/cta) y [pies de página](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/footer), ver [código en GitHub](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/recursos) o estudiar [interacciones 3D](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/3d).
+
+Las 23 secciones siguen las 14 categorías de [Godly](https://godly.design/) y añaden nueve filtros por técnica. La selección editorial combina 216 referencias nuevas con diez casos que ya estaban en Estilos. Cada enlace abre su fuente original. El prompt y el código de práctica son de Trama. Las ocho fotografías ilustrativas de estas demos se generaron para esta edición. Las tendencias se eligen manualmente y las condiciones de las ofertas dependen del proveedor.
+
 ## Qué incluye esta versión
 
 | Sección | Contenido |
 | --- | --- |
-| Web | 307 ejemplos con código. Hay 54 sitios, 118 secciones y 135 efectos. |
+| Web | 321 ejemplos con código. Hay 54 sitios, 132 secciones y 135 efectos. |
 | General | 6 interfaces interactivas y 12 casos de UX con plantillas. |
 | Cursos | [GSAP](https://trama-uiux.rarefoal32.chatgpt.site/#curso/gsap), [scroll suave](https://trama-uiux.rarefoal32.chatgpt.site/#curso/scroll) y [3D](https://trama-uiux.rarefoal32.chatgpt.site/#curso/3d). |
 | Recursos | Referencias de diseño, bibliotecas y enlaces a proyectos de GitHub. |
 
-Son **325 fichas**. Las colecciones reúnen fichas del catálogo. Un ejemplo puede aparecer en varias selecciones y se cuenta una sola vez. Los cursos se cuentan aparte.
+Son **339 fichas**. Las colecciones reúnen fichas del catálogo. Un ejemplo puede aparecer en varias selecciones y se cuenta una sola vez. Los cursos se cuentan aparte.
 
 Para empezar, probá [la galaxia de Trama](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/universo13), [la hamburguesa por capas](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/ingredientes), [los paneles translúcidos](https://trama-uiux.rarefoal32.chatgpt.site/#coleccion/cristal) o [la reunión en dos husos horarios](https://trama-uiux.rarefoal32.chatgpt.site/#metodo/encuentro13).
 
@@ -52,7 +58,7 @@ Para empezar, probá [la galaxia de Trama](https://trama-uiux.rarefoal32.chatgpt
 | [Contacto](https://trama-uiux.rarefoal32.chatgpt.site/#estilos/contacto) | Hora de ejemplo por sede | 14 |
 | [Pie de página](https://trama-uiux.rarefoal32.chatgpt.site/#estilos/footer) | Máscara tipográfica y destinos | 12 |
 
-El directorio y Estilos suman **612 destinos externos distintos**. Algunos requieren cuenta o una verificación del navegador. Los ejemplos y las imágenes de las galerías originales pertenecen a sus autores.
+El directorio, Estilos y Descubrir suman **828 destinos externos distintos**. Algunos requieren cuenta o una verificación del navegador. Los ejemplos y las imágenes de las galerías originales pertenecen a sus autores.
 
 ## Sitios de referencia
 

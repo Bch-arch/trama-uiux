@@ -12,11 +12,15 @@ Trama es una biblioteca en español de ejemplos de UI, UX y movimiento para gent
 
 ## Estado de la entrega del 30 de diciembre de 2026
 
-La versión `13.4.0` publica [Estilos](https://trama-uiux.rarefoal32.chatgpt.site/#estilos). Hay 321 fichas de Trama, 303 web y 18 generales. Las 12 demos de Estilos están incluidas en las 114 secciones. Sus 186 casos externos y 67 colecciones complementan los 165 destinos del directorio anterior. La búsqueda por fuente, la referencia y el prompt se mantienen separados del código de las demos.
+La versión `13.5.0` reúne 325 fichas, 307 web y 18 generales. Hay 118 secciones web, incluidas 16 demos de Estilos. Se incorporaron entradas, cursor y tacto, escenas 3D y transiciones de página. El catálogo de Estilos tiene 344 casos y 103 colecciones de 20 fuentes. Junto al directorio se cuentan 612 destinos distintos. La ruta [Recién añadidos](https://trama-uiux.rarefoal32.chatgpt.site/#estilos/nuevos) muestra los primeros 158 casos.
+
+Al incorporar otra selección, anteponé los nuevos casos y actualizá `nuevos`. Para mantener el crédito de cada demo, anotá en `origen` la URL del ejemplo inspirador de su sección antes de cambiar el orden. Sin ese dato se toma el primero de la sección. Verificá las colecciones por separado y evitá duplicar una referencia a través de otra dirección. Las demos de esta serie usan recursos locales ya incluidos en la web.
+
+La versión `13.4.0` publicó [Estilos](https://trama-uiux.rarefoal32.chatgpt.site/#estilos). Había 321 fichas de Trama, 303 web y 18 generales. Las 12 demos de Estilos están incluidas en las 114 secciones. Sus 186 casos externos y 67 colecciones complementan los 165 destinos del directorio anterior. La búsqueda por fuente, la referencia y el prompt se mantienen separados del código de las demos.
 
 ### Mantener Estilos
 
-- `src/estilos31.json` contiene `temas`, `casos` y `fuentes`. Cada caso lleva nombre, clave de sección, estilo, consejo original, URL y dominio sin www. El primer caso de cada sección se acredita en la demo, así que revisa su pertinencia si cambias el orden.
+- `src/estilos31.json` contiene `temas`, `casos` y `fuentes`. Cada caso lleva nombre, clave de sección, estilo, consejo original, URL y dominio sin www. El campo `origen` de cada tema mantiene estable el crédito de la demo.
 - `src/secciones31.js` crea el HTML, las interacciones y las animaciones. Usa `add` con un identificador único de sección, tres pasos y una imagen local. Los identificadores de esta serie acaban en `31`. Las fuentes se leen del mismo catálogo al compilar. Prueba los tres controles con ratón, teclado y pantalla táctil. La hora del ejercicio de contacto se calcula para un instante fijo de muestra.
 - `src/estilos31.js` y `src/estilos31.css` se cargan al entrar en `#estilos`, `#estilos/todos` o `#estilos/<sección>`. Sirve solo `dist/`. No añadas reproductores externos al inicio. Revisa la carga por lotes, el filtro de origen, la vuelta desde el inspector y los enlaces del prompt. La colección de casos contiene textos propios y enlaces, sin copiar código o imágenes de las webs enlazadas.
 - `npm test` compara los destinos de ambos módulos sin contar variantes con www, barra final o fragmento y valida los enlaces internos. Las comprobaciones no requieren red. Las páginas externas pueden cambiar o limitar el acceso automatizado. En cualquier revisión conserva las URL verificables y señala cualquier restricción que impida su comprobación.
@@ -55,7 +59,7 @@ En la versión grande, el canal central proyecta tres fotos de `coleccion12.webp
 
 ### Comprobaciones de esta copia
 
-Se revisaron 47 rutas a 320, 390 y 1366 píxeles en navegador, 321 fichas, 675 variantes, las salidas por fallo de imagen y movimiento reducido y los enlaces al inspector. Las pruebas de teléfono usaron anchos simulados. Falta comprobar la fluidez en Safari de iPhone físico y en un Android de gama baja. Mantén separadas las pruebas y los recursos de presentación de los archivos públicos.
+Se revisaron 52 rutas a 320, 390 y 1366 píxeles en navegador, 325 fichas, 683 variantes y 48 controles de las 16 demos de Estilos. La comprobación de las salidas por fallo de imagen y movimiento reducido se realizó en la versión anterior. Las pruebas de teléfono usaron anchos simulados. Falta comprobar la fluidez en Safari de iPhone físico y en un Android de gama baja. Mantén separadas las pruebas y los recursos de presentación de los archivos públicos.
 
 ## Primeros minutos
 
@@ -64,7 +68,7 @@ Se revisaron 47 rutas a 320, 390 y 1366 píxeles en navegador, 321 fichas, 675 v
 3. Lee los cambios recientes y ejecuta `npm test` desde la raíz de una copia de confianza. No se requiere instalación. Sirve `dist/` por HTTP. En un entorno administrado usa su mecanismo de vista previa.
 4. Para una actualización nueva, confirma los datos en documentación original o en la referencia proporcionada. Registra enlaces directos y créditos. Si solo viste una captura o no pudiste acceder a un video, describe ese límite sin inventar su contenido.
 
-La edición actual tiene 321 fichas activas y tres cursos. El recuento posterior a cada cambio sale de `catalogo.json`. Las colecciones se solapan. Las variantes de motor, los enlaces a recursos y las propuestas de este documento quedan fuera de ese recuento.
+La edición actual tiene 325 fichas activas y tres cursos. El recuento posterior a cada cambio sale de `catalogo.json`. Las colecciones se solapan. Las variantes de motor, los enlaces a recursos y las propuestas de este documento quedan fuera de ese recuento.
 
 ## Mapa de código
 

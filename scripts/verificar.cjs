@@ -218,17 +218,19 @@ function verify({strict=false}={}){
     assert(!seen31.has(norm),'Enlace repetido '+norm);seen31.add(norm);
     assert.equal(new URL(url).hostname.replace(/^www[.]/,''),host);assert(estilos.fuentes[host]);
   };
-  const demos31=new Set(),titles31=new Set();
+  assert(Number.isInteger(estilos.nuevos)&&estilos.nuevos>0&&estilos.nuevos<=estilos.casos.length);
+  const demos31=new Set(),titles31=new Set(),tips31=new Set();
   for(const [key,t] of Object.entries(estilos.temas)){
     assert(ids.has(t.demo)&&!demos31.has(t.demo));
     demos31.add(t.demo);
     assert(t.related.every(x=>ids.has(x))&&t.links.length>=3);
-    assert(estilos.casos.some(c=>c[1]===key));
+    assert(estilos.casos.some(c=>c[1]===key&&(!t.origen||t.origen===c[4])));
     for(const [,url,host] of t.links)checkURL31(url,host);
   }
   for(const [title,key,style,tip,url,host] of estilos.casos){
     const t=title.toLowerCase().trim();
     assert(t&&!titles31.has(t)&&estilos.temas[key]&&style&&tip.length>28,title);titles31.add(t);
+    assert(!tips31.has(tip),title);tips31.add(tip);
     checkURL31(url,host)
   }
   console.log('Estilos',demos31.size,'demos,',titles31.size,'casos,',seen31.size,'destinos en ambos módulos');

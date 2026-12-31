@@ -1,4 +1,4 @@
-.toggle24{display:flex;gap:24px;align-items:stretch;border-bottom:1px solid var(--border);margin:0 0 13px}
+.toggle24{display:flex;gap:clamp(10px,2.5vw,24px);overflow-x:auto;white-space:nowrap;align-items:stretch;border-bottom:1px solid var(--border);margin:0 0 13px}
 .toggle24 a{font-size:1rem;letter-spacing:-.03em;font-weight:540;padding:12px 0;color:var(--sub);border-bottom:2px solid transparent}
 .toggle24 a[aria-current],.toggle24 a:hover{color:var(--fg);border-color:currentColor}
 #inspire22 .hint24{margin-top:10px;font-size:.94rem}

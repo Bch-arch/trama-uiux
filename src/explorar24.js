@@ -7,7 +7,7 @@ const entries24=Object.entries(catalog24).flatMap(([section,items])=>items.map(i
  item,section,terms:fold([sections24[section],item.name,item.url,item.tip,item.tag,...(item.links||[]).map(l=>l.label)].join(' '))
 })));
 function toggle24(active){
- return '<div class="toggle24"><a href="#inspiracion" '+(!active?'aria-current="page"':'')+'>Demos<span> con código</span></a><a href="#estilos" '+(active==='estilos'?'aria-current="page"':'')+'>Estilos</a><a href="#inspiracion/sitios" '+(active===true?'aria-current="page"':'')+'>Sitios<span> de referencia</span></a></div>';
+ return '<div class="toggle24"><a href="#descubrir">Descubrir</a><a href="#inspiracion" '+(!active?'aria-current="page"':'')+'>Demos<span> con código</span></a><a href="#estilos" '+(active==='estilos'?'aria-current="page"':'')+'>Estilos</a><a href="#inspiracion/sitios" '+(active===true?'aria-current="page"':'')+'>Sitios<span> de referencia</span></a></div>';
 }
 function reference24({item,section}){
  const {name,url,tag,tip,cover,links=[],local}=item;
@@ -20,7 +20,7 @@ function reference24({item,section}){
  '<div class="body24"><p>'+html(tip)+'</p>'+
  (links.length?'<div class="links24">'+links.slice(0,limit).map(destination).join('')+'</div>':'')+
  (more.length?'<details><summary>Más secciones ('+more.length+')</summary><div class="links24">'+more.map(destination).join('')+'</div></details>':'')+
- (local?'<div class="local24">'+destination(local)+(name==='Godly'?destination({label:'Ver proyectos',url:'#inspiracion/proyectos'}):'')+'</div>':'')+
+ (local?'<div class="local24">'+destination(local)+(name==='Godly'?destination({label:'Ver proyectos',url:'#inspiracion/proyectos'})+destination({label:'Explorar secciones',url:'#descubrir'}):'')+'</div>':'')+
  '</div></article>';
 }
 function renderDirectory24(){

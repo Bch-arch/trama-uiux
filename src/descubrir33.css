@@ -1,0 +1,35 @@
+[data-area=descubrir] #inspire22{display:block;margin:10px 0 16px}
+#discover33,[data-area=descubrir] #catalogue:empty{display:none}
+[data-area=descubrir] #discover33{display:block}
+[data-area=descubrir] .heading{display:flex;gap:6px;flex-wrap:wrap}
+[data-area=descubrir] .titleRow{flex-wrap:wrap;gap:9px}
+.bar33,.lead33,.lead33>div,.lead33 a,.all33,.title33,.entry33 header,.tools33,.tools33 a{display:flex;align-items:center;gap:10px}
+.bar33{gap:14px}#inspire22 .bar33 nav{scrollbar-width:none;min-width:0;mask-image:linear-gradient(to left,transparent,#000 24px);padding-right:26px}
+button.all33{color:var(--fg);background:var(--panel);border:1px solid var(--edge);border-radius:13px;min-height:43px;padding:0 15px;white-space:nowrap;font-size:.96rem;font-weight:560;letter-spacing:-.02em;flex:none}
+.all33[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#allSections33:not([hidden]){margin:10px auto 14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:20px 22px;border-radius:18px;border:1px solid var(--edge);background:var(--panel)}
+#allSections33 strong{display:block;letter-spacing:-.025em;margin-bottom:7px}
+#allSections33 a{display:flex;align-items:center;padding:9px 0;font-size:.96rem;color:var(--soft)}
+#allSections33 [aria-current],#allSections33 a:hover{color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+.lead33,.title33,.entry33 header{justify-content:space-between;flex-wrap:wrap}
+#inspire22 .lead33{margin:6px 0 0;line-height:1.4}
+#inspire22 .lead33 p{margin:0;max-width:75ch;color:var(--sub);font-size:.94rem}
+.lead33>div{gap:19px;flex-wrap:wrap}.lead33 a,.tools33 a,.tools33 button,.title33 button,.recipe33 button{font-size:.91rem;letter-spacing:-.02em;font-weight:530;min-height:35px;gap:5px}
+.lead33 a:hover,.tools33 :is(a,button):hover,.recipe33 button:hover,.title33 button:hover,.entry33 h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.title33{margin:26px 0 15px}.title33 h2{font-size:clamp(1.24rem,2vw,1.63rem);font-weight:570;letter-spacing:-.05em;margin:0}
+.title33 button,.recipe33 button{border-radius:26px;background:var(--hover);padding:10px 17px}
+.rows33{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.entry33{border-radius:18px;border:1px solid var(--edge);background:var(--panel);padding:20px 21px 12px;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere;content-visibility:auto;contain-intrinsic-size:auto 245px}
+.entry33 header{font-size:.82rem;letter-spacing:-.015em;color:var(--sub);line-height:1.3;gap:8px}
+.entry33 header a{font-weight:550;color:var(--fg)}
+.entry33 h3{margin:22px 0 9px;font-size:clamp(1.37rem,1.9vw,1.87rem);font-weight:565;letter-spacing:-.052em;line-height:1.11}
+.entry33 h3 svg{display:inline-block;margin:0 0 1px 6px;vertical-align:middle}
+.entry33 p{font-size:.96rem;color:var(--sub);letter-spacing:-.015em;margin:0 0 17px;line-height:1.47}
+.tools33{margin-top:auto;flex-wrap:wrap;gap:0 18px;border-top:1px solid var(--border);padding-top:6px}
+.tools33 a:first-child{font-weight:600}.tools33 a:last-child{margin-left:auto;color:var(--sub)}
+.recipe33{margin:8px 0 4px}.recipe33 textarea.editor{width:100%;resize:vertical;min-height:135px;line-height:1.48;font-size:.93rem}.recipe33 button{margin-top:6px}
+#discover33 .more33{margin:22px auto;display:block}
+@media(max-width:1050px){.rows33{grid-template-columns:repeat(2,minmax(0,1fr))}.lead33{gap:1px}}
+@media(max-width:710px){#allSections33:not([hidden]){grid-template-columns:1fr 1fr;gap:16px 10px;padding:15px}#allSections33>div:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#allSections33 strong{grid-column:1/-1;font-size:.92rem}#allSections33 a{min-height:41px;font-size:.9rem}.bar33{gap:8px}.bar33 button.all33{gap:5px;font-size:.86rem;padding:0 10px}.bar33 button.all33 svg:first-child{display:none}.lead33>div{gap:0 13px}.lead33 a,.tools33 a,.tools33 button{min-height:42px;font-size:.85rem}.tools33{gap:0 12px}.title33{gap:12px}.entry33{padding:16px 17px 10px}#inspire22 .lead33 p{font-size:.87rem}.entry33 h3{margin-top:15px}}
+@media(max-width:625px){.rows33{grid-template-columns:1fr}[data-area=descubrir] #count{font-size:.77rem}[data-area=descubrir] .titleRow h1{font-size:1.5rem}.lead33>div{gap:0 10px}}
+@media(max-width:385px){.tools33 a:last-child{margin-left:0}.lead33 a,.tools33 a,.tools33 button{font-size:.81rem}}

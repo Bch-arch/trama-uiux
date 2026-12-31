@@ -78,7 +78,7 @@ function runCSS(stage,speed,onState){
  const defaults=Array.from(piece?.querySelectorAll('[aria-pressed]')||[],el=>[el,el.getAttribute('aria-pressed')]);
  function restore(){
   if(!piece)return;
-  delete piece.dataset.active;delete piece.dataset.favorite;piece.style.removeProperty('--index');
+  piece.querySelector('[data-lightspot]')?.removeAttribute('data-follow');delete piece.dataset.active;delete piece.dataset.favorite;piece.style.removeProperty('--index');
   for(const b of piece.querySelectorAll('[data-choice],[data-flip]'))b.removeAttribute('aria-pressed');
   for(const [el,initial] of defaults)el.setAttribute('aria-pressed',initial);
   for(const [el,initial] of values)el.textContent=initial;
@@ -91,6 +91,23 @@ function runCSS(stage,speed,onState){
   if(Number.isFinite(+k))piece.style.setProperty('--index',k);
   for(const b of piece.querySelectorAll('[data-choice]'))b.setAttribute('aria-pressed',String(b.dataset.choice===k))
  };
+ const spot=piece?.querySelector('[data-lightspot]');
+ if(spot){
+  const stop=()=>spot.removeAttribute('data-follow');
+  const light=e=>{
+   if(e.target.closest('button')){stop();return}
+   const bounds=piece.getBoundingClientRect();
+   spot.style.setProperty('--mx',(e.clientX-bounds.left)/bounds.width*100+'%');
+   spot.style.setProperty('--my',(e.clientY-bounds.top)/bounds.height*100+'%');
+   spot.setAttribute('data-follow','');
+  };
+  piece.style.touchAction='pan-y';
+  piece.addEventListener('pointerdown',light);
+  piece.addEventListener('pointermove',light);
+  piece.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')stop()});
+  piece.addEventListener('pointercancel',stop);
+  piece.addEventListener('focusin',stop);
+ }
  let swiped=false;
  if(piece?.hasAttribute('data-index12')){
   const select=button=>{
@@ -136,6 +153,7 @@ function runCSS(stage,speed,onState){
  }
  stage.onclick=e=>{
   if(swiped){swiped=false;return}
+  if(spot&&!e.target.closest('button')&&spot.hasAttribute('data-follow'))return;
   const b=e.target.closest('button');
   if(!b){
    r.reset();return

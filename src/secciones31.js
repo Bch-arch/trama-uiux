@@ -27,7 +27,7 @@
   const spec=atlas31.temas[section],id=spec.demo;
   cssMotion(id,'section',title,ink,terms+' estilos '+spec.name,goal,steps,example,background,'<div class="piece">'+markup+'</div>',base+styles,'0%,100%{opacity:1}',9);
   webFx[id].pack='secciones31';if(asset)webFx[id].asset=asset+'.webp';
-  const origin=atlas31.casos.find(r=>r[1]===section);
+  const origin=atlas31.casos.find(r=>spec.origen?r[4]===spec.origen:r[1]===section);
   sources[id]=[atlas31.fuentes[origin[5]]+' · '+origin[0],origin[4]];methods[id].ref=id;scenes[id].tip=tip;
  }
 
@@ -202,4 +202,61 @@
  .choices{left:25px;bottom:40px;gap:6px}.choices button{box-sizing:border-box;min-height:40px;border:1px solid #789891;border-radius:25px;padding:0 10px;isolation:isolate}.choices button:before{z-index:-1;background:#22705c;border-radius:inherit;border:0}.choices button:is(:hover,:focus-visible){background:#194b41}
  .take{left:255px;right:25px;bottom:27px;pointer-events:none}.tideTarget{box-sizing:border-box;position:relative;padding:10px 13px;height:89px;border-left:1px solid #a5ecd186}.tideTarget h2{font:italic 29px/.97 Georgia,serif;letter-spacing:-.055em;margin:4px 26px 5px 0}.tideTarget p{font-size:16px;color:#d3e3dc}.tideTarget small{color:#b7d6cb}.tideTarget i{position:absolute;right:4px;top:20px;font:normal 24px/1 Arial,sans-serif;color:#8de2ca}
  @keyframes tide31{0%,100%{background-position:99.6% 48.5%}33%{background-position:99.6% 51%}66%{background-position:99.6% 49.5%}}`);
+ // Cuatro composiciones que comparten solo el sistema de reproducción y los controles.
+ add('espacio','Anatomía de una edición impresa','#e9ff6b','#202326','materia12','3d libro impreso volumen despiece profundidad capas perspectiva papel portada',
+ 'Desmonta una edición fotográfica en cubierta, lámina central y contracubierta con perspectiva CSS y sin cargar un modelo externo.',
+ 'Define la perspectiva en el visor y conserva el espacio 3D en el grupo interior.~Separa las piezas con translateZ y gira el conjunto alrededor del lomo.~Vuelve a reunir los planos con el mismo centro y ofrece tres ángulos seleccionables.',
+ 'Un taller de impresión explica el encuadernado de su fotolibro.','Gira el libro, despliega las capas o arrastra hacia los lados.',
+ mast('Folio Press','EDICIÓN LIMITADA')+'<div class="pressText"><small>MONOGRAFÍA 04</small><h2>Atlas<br>visual</h2><p>3 láminas<br>en perspectiva</p></div><div class="pressView"><div class="pressBody">'+
+ ['<b>FP</b>','<figure>'+pic(2,335)+'</figure>','<figure>'+pic(0,350)+'</figure><span>FLORA</span><small>Atelier de imagen</small>'].map((v,i)=>'<div class="pressPage p'+i+'">'+v+'</div>').join('')+'</div></div>'+tabs(['Frente','Giro','Capas']),
+ `.piece{background:radial-gradient(ellipse at 74% 39%,#4c5858,#19201e 68%)}.mast{color:#eeeee7}.pressText{position:absolute;top:85px;left:26px}.pressText small{color:var(--ink)}.pressText h2{font-size:66px;line-height:.88;margin:10px 0 17px}.pressText p{font-size:17px;line-height:1.12;color:#dbe1d9}
+ .pressView{position:absolute;top:51px;left:210px;width:374px;height:249px;transform:scale(.86);perspective:890px;display:grid;place-items:center}
+ .pressBody,.pressPage{width:180px;height:225px}.pressBody{position:relative;transform-style:preserve-3d;transform:rotateX(7deg) rotateY(-18deg) rotateZ(4deg);animation:pressRotation var(--loop)}
+ .pressPage{position:absolute;background:#e5e7dc;box-shadow:1px 2px 0 #babeb1,2px 4px 0 #92948a,3px 7px 12px #0004;display:grid;place-items:center;transform:translateZ(var(--nest));animation:pressOpen var(--loop)}
+ .pressPage.p0{--nest:-8px;--spread:-126px;background:var(--ink);color:#31352e;font-size:65px}.pressPage.p1{--nest:0px;--spread:0px}.pressPage.p2{--nest:8px;--spread:126px;background:#25421c}
+ .pressPage figure{position:absolute;inset:10px;overflow:hidden}.p2 figure{inset:0}.pressPage span{position:absolute;top:8px;left:9px;font:italic 49px Georgia;letter-spacing:-.09em;color:var(--ink)}.pressPage small{position:absolute;bottom:12px;left:13px;font-size:12px}
+ .choices{left:235px;bottom:12px}.choices button{padding:0 12px}.choices button:before{border-radius:24px;border-color:var(--ink)}
+ .piece[data-active="1"] .pressBody{transform:rotateX(14deg) rotateY(-55deg) rotateZ(-10deg)}.piece[data-active="2"] .pressBody{transform:rotateX(20deg) rotateY(-46deg) rotateZ(4deg)}.piece[data-active="2"] .pressPage{transform:translateZ(var(--spread))}@media(prefers-reduced-motion:no-preference){.piece[data-active] :is(.pressBody,.pressPage){transition:transform .55s var(--ease)}}
+ @keyframes pressRotation{0%,16%,100%{transform:rotateX(7deg) rotateY(-18deg) rotateZ(4deg)}33%,52%{transform:rotateX(14deg) rotateY(-55deg) rotateZ(-10deg)}67%,86%{transform:rotateX(20deg) rotateY(-46deg) rotateZ(4deg)}}
+ @keyframes pressOpen{0%,44%,100%{transform:translateZ(var(--nest))}67%,86%{transform:translateZ(var(--spread))}}`);
+ webFx.espacio31.markup=webFx.espacio31.markup.replace('class="piece"','class="piece" data-drag="3"');
+
+ add('entrada','Apertura de una sala de cine','#ff734c','#0b0b0c','editorial11','inicio precarga película obturador título recorte entrada cine número cuenta atrás',
+ 'Abre el cartel de una retrospectiva con un obturador que pasa de una línea estrecha a una proyección panorámica.',
+ 'Centra el encuadre final y limita la primera vista a una rendija.~Ensánchala hasta el formato de proyección y desplaza el nombre hacia arriba.~Deja el cartel legible antes de retirar las máscaras. En producción reproduce la entrada una sola vez.',
+ 'Una cinemateca revela el cartel de la próxima temporada.','Selecciona cada fase de apertura con los tres controles.',
+ '<div class="irisFilm">'+pic(4,610)+'</div><div class="irisName"><small>CICLO DE CINE</small><h2>Umbral</h2><span>Archivo de autor</span></div><div class="irisIntro">U<span>•</span></div>'+mast('Cine Sur','35 MM　 /　 2.39 : 1')+tabs(['Umbral','Encuadre','Cartel']),
+ `.irisFilm{position:absolute;inset:51px 0 65px;overflow:hidden;clip-path:inset(0 47%);animation:openFilm var(--loop)}
+ .irisFilm:after{position:absolute;content:"";inset:0;background:linear-gradient(90deg,#24070085,transparent 78%)}.irisFilm .cut{animation:cameraFilm var(--loop)}
+ .irisName{position:absolute;inset:94px auto auto 31px;opacity:0;animation:filmTitle var(--loop)}.irisName h2{font:italic 102px/.98 Georgia;letter-spacing:-.075em;margin:3px 0 10px}.irisName span{font-size:18px}
+ .irisIntro{position:absolute;inset:51px 0 65px;display:grid;place-content:center;grid-auto-flow:column;font:italic 162px/.9 Georgia;letter-spacing:-.07em;animation:filmLetter var(--loop)}.irisIntro span{color:var(--ink);font-size:83px;align-self:end}
+ .choices{bottom:9px;left:50%;transform:translateX(-50%)}.choices button{padding:0 15px}.choices button:before{border-radius:27px;border-color:var(--ink)}
+ .piece[data-active="1"] .irisFilm{clip-path:inset(0 18%)}.piece[data-active="2"] .irisFilm{clip-path:inset(0)}.piece[data-active="2"] .irisIntro{opacity:0}.piece[data-active="2"] .irisName{opacity:1}
+ @keyframes openFilm{0%,12%,100%{clip-path:inset(0 47%)}32%,43%{clip-path:inset(0 18%)}64%,91%{clip-path:inset(0)}}@keyframes cameraFilm{0%,12%{transform:scale(1.23)}77%,100%{transform:scale(1)}}@keyframes filmLetter{0%,41%,100%{opacity:1;transform:scale(1)}54%,91%{opacity:0;transform:scale(1.3)}}@keyframes filmTitle{0%,51%,99%,100%{opacity:0;transform:translateY(19px)}65%,90%{opacity:1;transform:none}}`);
+
+ add('cursor','Negativo con luz de exploración','#eff86a','#07090a','coleccion12','puntero cursor foco linterna revelado iluminación máscara táctil fotografía',
+ 'Ilumina una fotografía de campaña con una ventana circular que sigue el puntero o el dedo y conserva la lectura del encabezado.',
+ 'Superpón dos exposiciones de la misma foto en el mismo encuadre.~Convierte el contacto en coordenadas relativas al área de la escena y desplaza la máscara luminosa.~Ofrece tres posiciones para teclado y permite el desplazamiento vertical en pantallas táctiles.',
+ 'Una marca de ciclismo invita a encontrar los detalles del pelotón.','Recorre la imagen o elige uno de los tres focos.',
+ '<div class="lightPhoto">'+pic(4,610)+'</div><div data-lightspot class="lightBeam">'+pic(4,610)+'</div>'+mast('Velódromo®','SERIE DE FOTOGRAFÍA')+'<div class="veloType"><small>EN CARRETERA</small><h2>Fuga</h2></div>'+tabs(['01','02','03']),
+ `.lightPhoto,.lightBeam{position:absolute;inset:0;pointer-events:none}.lightPhoto{opacity:.35}.lightBeam{clip-path:circle(110px at 28% 56%);animation:beam32 var(--loop)}
+ .piece[data-active="1"] .lightBeam{clip-path:circle(110px at 57% 38%)}.piece[data-active="2"] .lightBeam{clip-path:circle(110px at 78% 56%)}
+ .piece .lightBeam[data-follow]{animation:none;clip-path:circle(110px at var(--mx) var(--my))}
+ .veloType{position:absolute;bottom:20px;left:25px;pointer-events:none}.veloType h2{font:italic 109px/.9 Georgia;letter-spacing:-.084em;color:var(--ink)}.veloType small{margin-left:8px}
+ .choices{right:23px;bottom:22px}.choices button{background:#12171c66;border-radius:50%}.choices button:before{border-color:var(--ink)}
+ @keyframes beam32{0%,12%,100%{clip-path:circle(110px at 28% 56%)}34%,44%{clip-path:circle(110px at 57% 38%)}66%,80%{clip-path:circle(110px at 78% 56%)}}`);
+
+ add('cambio','Relevo de colección por persiana','#ff603e','#191918','autor12','transición cambio página salida llegada persiana paneles franjas arquitectura rutas',
+ 'Alterna tres espacios arquitectónicos cubriendo el cambio con una persiana de cinco franjas escalonadas.',
+ 'Prepara el siguiente encuadre detrás de una capa opaca.~Haz caer las franjas con un ligero desfase y cambia el contenido cuando se crucen.~Retira las franjas por abajo y devuelve el foco al encabezado del destino.',
+ 'Un estudio recorre tres encargos sin cortar bruscamente entre portadas.','Toca una estancia para ver su composición final.',
+ cycle([[0,'Sala','INTERIOR'],[1,'Patio','EXTERIOR'],[2,'Teatro','CULTURA']],([n,h,t])=>'<figure>'+pic(n,610)+'</figure><div class="archLabel"><small>'+t+'</small><h2>'+h+'</h2></div>')+
+ '<div class="shade32">'+[0,1,2,3,4].map(i=>'<i style="--i:'+i+'"></i>').join('')+'</div>'+mast('Oficina Norte','ESPACIOS　 /　 2026')+tabs(['Sala','Patio','Teatro']),
+ `.piece .take{inset:0;opacity:1;animation-name:swap32}.take figure{position:absolute;inset:0;animation:arch32 var(--loop);animation-delay:var(--offset)}.take figure:after{content:"";position:absolute;inset:0;background:linear-gradient(#100c0966,transparent 30%,#080704a6)}
+ .archLabel{position:absolute;bottom:27px;left:22px}.archLabel h2{font-size:92px;letter-spacing:-.08em}.archLabel small{margin-left:6px}
+ .shade32{display:flex;position:absolute;inset:0;overflow:hidden;pointer-events:none}.shade32 i{flex:1;margin-right:-1px;background:var(--ink);transform:translateY(-101%);animation:close32 3s cubic-bezier(.73,0,.26,1) infinite;animation-delay:calc(var(--i)*.045s - .04s)}
+ .choices{bottom:26px;right:18px}.choices button{padding:0 11px;background:#0006;border-radius:23px}.choices button:before{border-radius:23px}
+ .piece[data-active] .take{opacity:0}.piece[data-active="0"] .s0,.piece[data-active="1"] .s1,.piece[data-active="2"] .s2{opacity:1}
+ @keyframes swap32{0%,31%,100%{visibility:visible}31.01%,97.66%{visibility:hidden}97.67%{visibility:visible}}@keyframes arch32{0%{transform:scale(1.08)}31%{transform:scale(1)}97.67%,100%{transform:scale(1.08)}}@keyframes close32{0%,69%{transform:translateY(-101%)}84%,91%{transform:none}100%{transform:translateY(101%)}}`);
+
 }

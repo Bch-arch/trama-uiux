@@ -1,5 +1,138 @@
 {
  "temas": {
+  "espacio": {
+   "name": "Escenas 3D",
+   "desc": "Gira una publicación y separa sus planos para ver cómo se construye cada capa.",
+   "demo": "espacio31",
+   "related": [
+    "bitacora22",
+    "rueda12",
+    "nieve3D"
+   ],
+   "links": [
+    [
+     "Escenas con profundidad",
+     "https://motion.dev/examples?category=3d",
+     "motion.dev"
+    ],
+    [
+     "Escenas de Three.js",
+     "https://motion.dev/examples?platform=three",
+     "motion.dev"
+    ],
+    [
+     "Trayectorias de cámara y objetos",
+     "https://demos.gsap.com/plugin/motionpath/",
+     "demos.gsap.com"
+    ],
+    [
+     "Perspectiva",
+     "https://www.ripplix.com/interaction/perspective-ui-animations",
+     "ripplix.com"
+    ]
+   ]
+  },
+  "entrada": {
+   "name": "Entradas",
+   "desc": "Despliega una identidad desde una rendija vertical hasta ocupar toda la pantalla.",
+   "demo": "entrada31",
+   "related": [
+    "sala16",
+    "carga9",
+    "hero31"
+   ],
+   "links": [
+    [
+     "Estados de carga",
+     "https://motion.dev/examples?category=loading",
+     "motion.dev"
+    ],
+    [
+     "Contornos progresivos",
+     "https://demos.gsap.com/plugin/drawsvg/",
+     "demos.gsap.com"
+    ],
+    [
+     "Transformaciones de silueta",
+     "https://demos.gsap.com/plugin/morphsvg/",
+     "demos.gsap.com"
+    ],
+    [
+     "Colección de animaciones",
+     "https://www.ripplix.com/interaction/animation-ui-animations",
+     "ripplix.com"
+    ],
+    [
+     "Pulsos de espera",
+     "https://www.ripplix.com/interaction/pulse-ui-animations",
+     "ripplix.com"
+    ]
+   ]
+  },
+  "cursor": {
+   "name": "Cursor y tacto",
+   "desc": "Recorre la imagen con el foco de luz o elige una posición con los botones.",
+   "demo": "cursor31",
+   "related": [
+    "indice12",
+    "lenteDescubre9",
+    "lensTrail"
+   ],
+   "links": [
+    [
+     "Arrastre de elementos",
+     "https://demos.gsap.com/plugin/draggable/",
+     "demos.gsap.com"
+    ],
+    [
+     "Inercia tras soltar",
+     "https://demos.gsap.com/plugin/inertia/",
+     "demos.gsap.com"
+    ],
+    [
+     "Punteros interactivos",
+     "https://motion.dev/examples?category=cursor",
+     "motion.dev"
+    ]
+   ]
+  },
+  "cambio": {
+   "name": "Transiciones",
+   "desc": "Cambia de colección en el instante en que una persiana de color cubre las dos vistas.",
+   "demo": "cambio31",
+   "related": [
+    "amplia12",
+    "escala22",
+    "capas12"
+   ],
+   "links": [
+    [
+     "Transiciones de página",
+     "https://motion.dev/examples?category=page-transitions",
+     "motion.dev"
+    ],
+    [
+     "Cambios de disposición",
+     "https://motion.dev/examples?category=layout-animations",
+     "motion.dev"
+    ],
+    [
+     "Cambios con Flip",
+     "https://demos.gsap.com/plugin/flip/",
+     "demos.gsap.com"
+    ],
+    [
+     "Efectos de transición",
+     "https://motion.dev/examples?category=fx",
+     "motion.dev"
+    ],
+    [
+     "Formas en movimiento",
+     "https://www.ripplix.com/interaction/shape-ui-animations",
+     "ripplix.com"
+    ]
+   ]
+  },
   "hero": {
    "name": "Portadas",
    "desc": "Cambia la escala de la imagen sin desplazar el titular.",
@@ -39,8 +172,14 @@
      "Páginas de aterrizaje",
      "https://www.landingfolio.com/inspiration/landing-page",
      "landingfolio.com"
+    ],
+    [
+     "Contenido destacado",
+     "https://www.ripplix.com/interaction/featured-ui-animations",
+     "ripplix.com"
     ]
-   ]
+   ],
+   "origen": "https://www.awwwards.com/inspiration/aerial-film-hero-with-a-bilingual-title-onsenspa-niseko"
   },
   "nav": {
    "name": "Navegación",
@@ -81,8 +220,29 @@
      "Avisos de cabecera",
      "https://shadcnspace.com/blocks/marketing/announcement-bar",
      "shadcnspace.com"
+    ],
+    [
+     "Gestos y navegación",
+     "https://demos.gsap.com/plugin/observer/",
+     "demos.gsap.com"
+    ],
+    [
+     "Box",
+     "https://www.ripplix.com/apps/box-ui-animations",
+     "ripplix.com"
+    ],
+    [
+     "Productboard",
+     "https://www.ripplix.com/apps/productboard-ui-animations",
+     "ripplix.com"
+    ],
+    [
+     "Categorías",
+     "https://www.ripplix.com/interaction/category-ui-animations",
+     "ripplix.com"
     ]
-   ]
+   ],
+   "origen": "https://www.awwwards.com/inspiration/folder-tab-navigation-anish-soni-portfolio-index"
   },
   "galeria": {
    "name": "Galerías",
@@ -123,8 +283,24 @@
      "Proyectos destacados",
      "https://shadcnspace.com/blocks/marketing/portfolio-section",
      "shadcnspace.com"
+    ],
+    [
+     "Colecciones animadas",
+     "https://motion.dev/examples?category=gallery",
+     "motion.dev"
+    ],
+    [
+     "Vídeo y miniaturas",
+     "https://www.ripplix.com/interaction/video-ui-animations",
+     "ripplix.com"
+    ],
+    [
+     "Paneles deslizantes",
+     "https://www.ripplix.com/interaction/slide-ui-animations",
+     "ripplix.com"
     ]
-   ]
+   ],
+   "origen": "https://www.awwwards.com/inspiration/an-endless-field-of-photographs-rahwan-rahvan"
   },
   "producto": {
    "name": "Producto",
@@ -165,8 +341,14 @@
      "Presentaciones",
      "https://onepagelove.com/section/mockup-product",
      "onepagelove.com"
+    ],
+    [
+     "Reproducción multimedia",
+     "https://www.ripplix.com/interaction/playback-ui-animations",
+     "ripplix.com"
     ]
-   ]
+   ],
+   "origen": "https://www.awwwards.com/inspiration/chawan-3d-cutaway-with-callouts-chawan"
   },
   "scroll": {
    "name": "Scroll",
@@ -207,8 +389,34 @@
      "Ritmo en zigzag",
      "https://onepagelove.com/section/z-pattern-layout",
      "onepagelove.com"
+    ],
+    [
+     "Escenas de ScrollTrigger",
+     "https://demos.gsap.com/plugin/scrolltrigger/",
+     "demos.gsap.com"
+    ],
+    [
+     "Recorridos con ScrollSmoother",
+     "https://demos.gsap.com/plugin/scrollsmoother/",
+     "demos.gsap.com"
+    ],
+    [
+     "Integraciones de Lenis",
+     "https://motion.dev/examples?category=lenis",
+     "motion.dev"
+    ],
+    [
+     "Atlas",
+     "https://www.ripplix.com/apps/atlas-ui-animations",
+     "ripplix.com"
+    ],
+    [
+     "Relatos interactivos",
+     "https://www.ripplix.com/interaction/story-ui-animations",
+     "ripplix.com"
     ]
-   ]
+   ],
+   "origen": "https://www.awwwards.com/inspiration/interactive-journey-route-66-100-years"
   },
   "tipografia": {
    "name": "Tipografía",
@@ -249,8 +457,19 @@
      "Texto monumental",
      "https://www.footer.design/styles/large-type",
      "footer.design"
+    ],
+    [
+     "Texto por líneas y palabras",
+     "https://demos.gsap.com/plugin/splittext/",
+     "demos.gsap.com"
+    ],
+    [
+     "Letras que se descifran",
+     "https://demos.gsap.com/plugin/scrambletext/",
+     "demos.gsap.com"
     ]
-   ]
+   ],
+   "origen": "https://www.awwwards.com/inspiration/numbered-pages-sections-set-like-a-newspaper-matteo-munno-portfolio"
   },
   "datos": {
    "name": "Datos",
@@ -291,8 +510,19 @@
      "Cristal y capas",
      "https://onepagelove.com/style/glassmorphism",
      "onepagelove.com"
+    ],
+    [
+     "Graphic Hunters",
+     "https://www.ripplix.com/apps/graphic-hunters-ui-animations",
+     "ripplix.com"
+    ],
+    [
+     "Gráficas",
+     "https://www.ripplix.com/interaction/graph-ui-animations",
+     "ripplix.com"
     ]
-   ]
+   ],
+   "origen": "https://www.awwwards.com/inspiration/anatomy-of-a-figure-biodiversitats-monitor-osterreich"
   },
   "precios": {
    "name": "Precios",
@@ -329,7 +559,8 @@
      "https://onepagelove.com/section/pricing",
      "onepagelove.com"
     ]
-   ]
+   ],
+   "origen": "https://www.awwwards.com/inspiration/pricing-by-the-mailbox-mailstrike"
   },
   "prueba": {
    "name": "Testimonios",
@@ -371,7 +602,8 @@
      "https://onepagelove.com/section/ratings",
      "onepagelove.com"
     ]
-   ]
+   ],
+   "origen": "https://www.awwwards.com/inspiration/case-studies-in-numbers-novation-2"
   },
   "faq": {
    "name": "Preguntas frecuentes",
@@ -403,7 +635,8 @@
      "https://onepagelove.com/section/how-it-works",
      "onepagelove.com"
     ]
-   ]
+   ],
+   "origen": "https://www.awwwards.com/inspiration/questions-board-pluck"
   },
   "contacto": {
    "name": "Contacto",
@@ -439,8 +672,14 @@
      "Registros",
      "https://www.landingfolio.com/inspiration/signup",
      "landingfolio.com"
+    ],
+    [
+     "Servicios",
+     "https://www.ripplix.com/interaction/services-ui-animations",
+     "ripplix.com"
     ]
-   ]
+   ],
+   "origen": "https://shadcnspace.com/blocks/marketing/contact-section#:~:text=Video%20Banner%20With%20Office%20Tabs%20And%20Form"
   },
   "footer": {
    "name": "Pie de página",
@@ -477,10 +716,1275 @@
      "https://onepagelove.com/section/footer",
      "onepagelove.com"
     ]
-   ]
+   ],
+   "origen": "https://www.awwwards.com/inspiration/editorial-footer-with-oversized-brand-typography-natixial"
   }
  },
  "casos": [
+  [
+   "Hasselblad 500 EL",
+   "espacio",
+   "Cámara por piezas",
+   "Separa objetivo, cuerpo y respaldo sobre su eje óptico. Conserva un punto fijo al recomponer el modelo para evitar saltos.",
+   "https://spline.design/examples/hasselblad-500-el",
+   "spline.design"
+  ],
+  [
+   "Portafolio que sigue al puntero",
+   "cursor",
+   "Vista previa flotante",
+   "Mueve una única fotografía con el puntero. Invierte el anclaje al llegar al borde y ofrece la misma vista al enfocar con teclado.",
+   "https://demos.gsap.com/demo/cursor-tracking-image-preview",
+   "demos.gsap.com"
+  ],
+  [
+   "De miniatura a portada",
+   "cambio",
+   "Máscara compartida",
+   "Calcula la posición del elemento de origen y expande su recorte hasta cubrir la nueva vista antes de revelar el texto.",
+   "https://motion.dev/examples/vue-animate-view-clip-path",
+   "motion.dev"
+  ],
+  [
+   "Primera carga con Suspense",
+   "entrada",
+   "Esqueleto a contenido",
+   "Reserva el tamaño de cada bloque y funde el marcador con la imagen decodificada para evitar saltos al cargar.",
+   "https://motion.dev/examples/react-animate-suspense-pop-layout",
+   "motion.dev"
+  ],
+  [
+   "Water, Disturbed",
+   "cursor",
+   "Ondas de contacto",
+   "Convierte el arrastre en ondas que nacen bajo el dedo. Limita su número y desvanece la superficie al quedar en reposo.",
+   "https://spline.design/examples/water-disturbed",
+   "spline.design"
+  ],
+  [
+   "Carrusel reflejado",
+   "galeria",
+   "Carrusel 3D",
+   "Alinea las tarjetas en profundidad y reduce el reflejo en móvil para conservar legibilidad sin competir con las imágenes.",
+   "https://componentry.dev/docs/components/3d-reflection-carousel",
+   "componentry.dev"
+  ],
+  [
+   "The Digital Panda",
+   "cambio",
+   "Transición 3D a pantalla completa",
+   "Resuelve el cambio de sección con una capa 3D que cubra el área visible y permita recuperar la navegación al terminar el movimiento.",
+   "https://www.cssdesignawards.com/sites/the-digital-panda/37329/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Interior de una turbina eólica",
+   "espacio",
+   "Corte técnico",
+   "Abre la carcasa desde un solo costado y deja el rotor en posición para explicar cómo se conectan los mecanismos.",
+   "https://spline.design/examples/wind-turbine",
+   "spline.design"
+  ],
+  [
+   "Trama ASCII",
+   "espacio",
+   "Dithering tipográfico",
+   "Usa la trama como máscara de imagen y conserva una versión estática para navegadores sin soporte gráfico suficiente.",
+   "https://componentry.dev/docs/components/ascii-effect",
+   "componentry.dev"
+  ],
+  [
+   "The Progressors",
+   "espacio",
+   "Mapa 3D lúdico",
+   "Construye el mapa como entorno explorable y conserva rótulos de destino visibles para que la navegación no dependa solo del juego.",
+   "https://cssdesignawards.com/sites/the-progressors/46603/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Guía de ensamblaje de Spline",
+   "producto",
+   "Montaje paso a paso",
+   "Destaca la pieza activa, conserva visibles sus puntos de anclaje y permite volver al paso anterior sin reiniciar la cámara.",
+   "https://spline.design/examples/assembly-guide",
+   "spline.design"
+  ],
+  [
+   "Placa de circuito",
+   "producto",
+   "Diagrama técnico",
+   "Conecta nodos con trazos de grosor constante y anima solo el recorrido activo para orientar la lectura del sistema.",
+   "https://componentry.dev/docs/components/circuit-board",
+   "componentry.dev"
+  ],
+  [
+   "CHANEL Les 4 Ombres Boutons",
+   "producto",
+   "Cosméticos WebGL interactivos",
+   "Permite explorar cada objeto desde varios ángulos y vincula los puntos interactivos con nombres de tonos y datos del producto.",
+   "https://www.cssdesignawards.com/sites/chanel-les-4-ombres-boutons/48035/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Input Lab",
+   "producto",
+   "Controles físicos",
+   "Relaciona el recorrido de cada mando con un cambio visible en el dispositivo. Incluye valores de inicio y fin reconocibles.",
+   "https://spline.design/examples/input-lab",
+   "spline.design"
+  ],
+  [
+   "Cierre plasma",
+   "footer",
+   "Cierre luminoso",
+   "Restringe el plasma al fondo del cierre y deja el llamada a la acción en una superficie sólida con contraste verificable.",
+   "https://componentry.dev/docs/components/closing-plasma",
+   "componentry.dev"
+  ],
+  [
+   "Jetson by Mute",
+   "producto",
+   "Configurador 3D de producto",
+   "Separa la exploración libre de las opciones configurables y actualiza la vista 3D junto con el resumen de selección.",
+   "https://www.cssdesignawards.com/sites/jetson-by-mute/43818/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Contrabajo de Spline",
+   "espacio",
+   "Exploración instrumental",
+   "Diferencia las cuerdas señaladas mediante vibración visual y conserva el contorno completo del instrumento como referencia de escala.",
+   "https://spline.design/examples/double-bass",
+   "spline.design"
+  ],
+  [
+   "Navegación de colección",
+   "galeria",
+   "Exploración continua",
+   "Conserva la posición de scroll al cambiar de colección y muestra el filtro activo junto al conteo de resultados.",
+   "https://componentry.dev/docs/components/collection-surfer",
+   "componentry.dev"
+  ],
+  [
+   "Arc Studios",
+   "espacio",
+   "Entorno inmersivo de producción virtual",
+   "Usa profundidad 3D para presentar el espacio y superpone información breve en puntos de interés activables.",
+   "https://cssdesignawards.com/sites/arc-studios/42451/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Taller de cerámica en Spline",
+   "producto",
+   "Perfil moldeable",
+   "Vincula la presión lateral con el radio del torno y permite recuperar la silueta inicial con una acción.",
+   "https://spline.design/examples/pottery-studio",
+   "spline.design"
+  ],
+  [
+   "Tipografía con puntero",
+   "cursor",
+   "Letras reactivas",
+   "Atenúa la respuesta cerca del puntero y desactívala en dispositivos táctiles para que el texto nunca pierda lectura.",
+   "https://componentry.dev/docs/components/cursor-driven-particle-typography",
+   "componentry.dev"
+  ],
+  [
+   "Interactive 3D Showroom",
+   "producto",
+   "Exhibición automotriz configurable",
+   "Mantén controles de color e interior junto al modelo para que cada cambio sea visible sin abandonar la vista del vehículo.",
+   "https://cssdesignawards.com/sites/interactive-3d-showroom/41585/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Mano articulada NEO",
+   "espacio",
+   "Jerarquía de articulaciones",
+   "Haz que cada falange herede el giro de la anterior y limita sus ángulos para mostrar un agarre natural.",
+   "https://spline.design/examples/neo-hand",
+   "spline.design"
+  ],
+  [
+   "Cuadrícula lupa",
+   "galeria",
+   "Rejilla fisheye",
+   "Limita la distorsión a la celda enfocada y conserva el tamaño de hit-area para que los enlaces sigan siendo fáciles de activar.",
+   "https://componentry.dev/docs/components/fisheye-infinite-grid",
+   "componentry.dev"
+  ],
+  [
+   "Three Dimensions",
+   "espacio",
+   "Muestras de objetos 3D",
+   "Presenta cada demostración como una escena aislada con controles simples y una explicación corta de la interacción disponible.",
+   "https://www.cssdesignawards.com/sites/three-dimensions/44448",
+   "cssdesignawards.com"
+  ],
+  [
+   "Laboratorio de cinemática",
+   "espacio",
+   "Movimiento articulado",
+   "Ancla la base del mecanismo y mueve el extremo hacia un objetivo sin variar la longitud de los tramos intermedios.",
+   "https://spline.design/examples/kinematics-lab",
+   "spline.design"
+  ],
+  [
+   "Tarjeta de vuelos",
+   "datos",
+   "Estado aeroportuario",
+   "Agrupa hora, ruta y estado en filas alineadas y reserva el color de alerta para cambios realmente accionables.",
+   "https://componentry.dev/docs/components/flight-status-card",
+   "componentry.dev"
+  ],
+  [
+   "Polygon",
+   "producto",
+   "Productos 3D en desplazamiento horizontal",
+   "Combina desplazamiento lateral natural con modelos en escala y deja indicadores de avance persistentes para anticipar el contenido siguiente.",
+   "https://www.cssdesignawards.com/sites/polygon/38360",
+   "cssdesignawards.com"
+  ],
+  [
+   "Beach Fluid",
+   "hero",
+   "Costa interactiva",
+   "Usa el agua como textura de fondo y reserva una zona de arena tranquila para el titular y el enlace.",
+   "https://spline.design/examples/beach-fluid",
+   "spline.design"
+  ],
+  [
+   "Palabra cambiante",
+   "tipografia",
+   "Intercambio tipográfico",
+   "Usa frases de longitud parecida y fija el ancho del contenedor para impedir saltos de línea durante el cambio.",
+   "https://componentry.dev/docs/components/flipping-word-swap",
+   "componentry.dev"
+  ],
+  [
+   "Ankra",
+   "entrada",
+   "Preloader orgánico de naturaleza",
+   "Usa formas vegetales para señalar carga real y desvanece la entrada cuando el contenido principal esté listo.",
+   "https://www.cssdesignawards.com/sites/ankra/50966/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Campo de fuerza de Spline",
+   "cursor",
+   "Desplazamiento radial",
+   "Atenúa la fuerza según la distancia al puntero y devuelve cada punto a su origen con amortiguación.",
+   "https://spline.design/examples/force-field",
+   "spline.design"
+  ],
+  [
+   "Calendario GitHub",
+   "datos",
+   "Mapa de actividad",
+   "Mantén una leyenda textual del nivel de actividad y expón cada celda con fecha y valor accesibles.",
+   "https://componentry.dev/docs/components/github-calendar",
+   "componentry.dev"
+  ],
+  [
+   "Fine Goods",
+   "espacio",
+   "Pueblo 3D de regalos",
+   "Convierte cada tienda en una entrada a una guía temática y conserva accesos textuales para encontrar regalos sin explorar el mapa.",
+   "https://www.cssdesignawards.com/sites/fine-goods/51156/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Meridian University",
+   "nav",
+   "Recorrido espacial",
+   "Asocia cada edificio del plano con un destino de la lista y conserva la orientación al cambiar de facultad.",
+   "https://spline.design/examples/meridian-university",
+   "spline.design"
+  ],
+  [
+   "Logo térmico",
+   "footer",
+   "Resplandor metálico",
+   "Anima el calor dentro de la silueta y reduce la intensidad al pasar a fondos claros o marcas pequeñas.",
+   "https://componentry.dev/docs/components/heatmap-logo",
+   "componentry.dev"
+  ],
+  [
+   "iyO",
+   "producto",
+   "Configurador de audio 3D",
+   "Explica cada componente interactivo junto al modelo y refleja las selecciones en un panel compacto antes de continuar.",
+   "https://www.cssdesignawards.com/sites/iyo/49138",
+   "cssdesignawards.com"
+  ],
+  [
+   "Imán con retorno de GSAP",
+   "cursor",
+   "Interrupción del movimiento",
+   "Cuando el puntero sale y vuelve enseguida, sustituye la animación anterior desde la posición actual para eliminar tirones.",
+   "https://demos.gsap.com/demo/magnetic-button-overwrite-modes",
+   "demos.gsap.com"
+  ],
+  [
+   "Cambio al pasar",
+   "galeria",
+   "Transición de hover",
+   "Aplica la transición solo a imagen y metadatos, manteniendo el enlace estable y visible con teclado.",
+   "https://componentry.dev/docs/components/hover-transition",
+   "componentry.dev"
+  ],
+  [
+   "Lidar Drone Scanning",
+   "datos",
+   "Nube de puntos LIDAR en vivo",
+   "Acompaña la visualización de puntos con escala, ubicación y controles de capas para traducir el efecto en información interpretable.",
+   "https://www.cssdesignawards.com/sites/lidar-drone-scanning/50090",
+   "cssdesignawards.com"
+  ],
+  [
+   "Retícula de proximidad",
+   "cursor",
+   "Escala por distancia",
+   "Mide la distancia al centro de cada celda y amplía solo las cercanas sin recalcular la cuadrícula completa.",
+   "https://demos.gsap.com/demo/proximity-scale-grid",
+   "demos.gsap.com"
+  ],
+  [
+   "Ondulación de imagen",
+   "producto",
+   "Distorsión ondulada",
+   "Activa la ondulación al pasar el puntero y devuelve la imagen a su estado original al salir para no ocultar detalles.",
+   "https://componentry.dev/docs/components/image-ripple-effect",
+   "componentry.dev"
+  ],
+  [
+   "Lumiere De Lune",
+   "espacio",
+   "Mundo de marca tridimensional",
+   "Distribuye productos en el escenario como capítulos y añade etiquetas persistentes que aclaren qué objeto se puede explorar.",
+   "https://www.cssdesignawards.com/sites/lumiere-de-lune/45898/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Estela de GSAP",
+   "cursor",
+   "Muestreo de posiciones",
+   "Recicla pocos elementos y registra una posición solo tras superar una distancia mínima. Así la estela no se acumula en reposo.",
+   "https://demos.gsap.com/demo/cursor-trail",
+   "demos.gsap.com"
+  ],
+  [
+   "Campo infinito",
+   "galeria",
+   "Lienzo panorámico",
+   "Incluye controles de zoom y un ancla de reinicio visible para que el lienzo no desoriente al visitante.",
+   "https://componentry.dev/docs/components/infinite-image-field",
+   "componentry.dev"
+  ],
+  [
+   "Lightweight",
+   "producto",
+   "Ingeniería de ruedas en 3D",
+   "Usa rotación controlada para mostrar piezas técnicas y alterna con diagramas estáticos accesibles en pantallas táctiles.",
+   "https://cssdesignawards.com/sites/lightweight/48763/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Barra de aplicaciones con GSAP",
+   "nav",
+   "Ampliación de vecinos",
+   "Calcula la escala de los iconos vecinos según la distancia al centro y fija toda la fila en su borde inferior.",
+   "https://demos.gsap.com/demo/macos-dock-effect",
+   "demos.gsap.com"
+  ],
+  [
+   "Revelado cinético",
+   "tipografia",
+   "Titular escalonado",
+   "Revela palabras en secuencia breve y conserva el texto completo en el DOM para lectores de pantalla.",
+   "https://componentry.dev/docs/components/kinetic-text-reveal",
+   "componentry.dev"
+  ],
+  [
+   "Anthony Custable Portfolio",
+   "cursor",
+   "Cursor que acompaña partículas",
+   "Vincula partículas y cursor a estados discretos de la interfaz y desactiva el efecto cuando el puntero no está disponible.",
+   "https://cssdesignawards.com/sites/anthony-custable-portfolio/49153/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Inclinación por velocidad",
+   "scroll",
+   "Respuesta al impulso",
+   "Convierte la velocidad de desplazamiento en una inclinación acotada y recupera la vertical suavemente cuando el lector se detiene.",
+   "https://demos.gsap.com/demo/velocity-skew",
+   "demos.gsap.com"
+  ],
+  [
+   "Pila por capas",
+   "producto",
+   "Tarjetas apiladas",
+   "Desplaza las capas pocos píxeles y permite abrir el contenido superior con teclado y toque.",
+   "https://componentry.dev/docs/components/layered-stack",
+   "componentry.dev"
+  ],
+  [
+   "Shah Studios",
+   "cursor",
+   "Shaders reactivos al puntero",
+   "Limita la reacción del shader al área visual principal y reduce su intensidad para que los textos mantengan legibilidad.",
+   "https://cssdesignawards.com/sites/shah-studios/50998/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Fichas superpuestas con GSAP",
+   "galeria",
+   "Relevo de tarjetas",
+   "Al avanzar una ficha, acerca la siguiente y conserva una franja visible del resto para anticipar el contenido.",
+   "https://demos.gsap.com/demo/card-stack",
+   "demos.gsap.com"
+  ],
+  [
+   "Reloj lente",
+   "datos",
+   "Reloj analógico",
+   "Mantén agujas y marcas en SVG escalable y sincroniza el movimiento con una fuente horaria explícita.",
+   "https://componentry.dev/docs/components/lens-clock",
+   "componentry.dev"
+  ],
+  [
+   "BAM!",
+   "cursor",
+   "Campo de partículas que ordena ruido",
+   "Haz que el movimiento del puntero convierta ruido en señal y conserva esa transformación también en el tratamiento del logotipo.",
+   "https://www.cssdesignawards.com/sites/bam/49792/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Mosaico de GSAP",
+   "scroll",
+   "Galería sincronizada",
+   "Reparte la expansión de cada recuadro en un tramo del recorrido y respeta el orden de lectura cuando el movimiento esté reducido.",
+   "https://demos.gsap.com/demo/scrubbed-bento-gallery",
+   "demos.gsap.com"
+  ],
+  [
+   "Cascada de letras",
+   "tipografia",
+   "Entrada secuencial",
+   "Escalona la aparición con intervalos breves y desactiva el retraso cuando el usuario reduce animaciones.",
+   "https://componentry.dev/docs/components/letter-cascade",
+   "componentry.dev"
+  ],
+  [
+   "Primal Instinct",
+   "cursor",
+   "Relicario revelado por cursor",
+   "Usa una máscara circular para descubrir el objeto bajo el puntero y presenta controles alternativos para activar la revelación con toque.",
+   "https://cssdesignawards.com/sites/primal-instinct/50742/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Carrusel continuo de GSAP",
+   "galeria",
+   "Reciclaje de tarjetas",
+   "Desplaza las tarjetas fuera de campo al extremo opuesto y conserva la velocidad al cruzar el último elemento.",
+   "https://demos.gsap.com/demo/infinite-card-slider",
+   "demos.gsap.com"
+  ],
+  [
+   "Cromo líquido",
+   "espacio",
+   "Material cromado",
+   "Usa reflejos suaves con fondo oscuro controlado y evita superponer texto pequeño al material animado.",
+   "https://componentry.dev/docs/components/liquid-chrome",
+   "componentry.dev"
+  ],
+  [
+   "STILL.",
+   "cursor",
+   "Apertura de marca con cursor",
+   "Recorta el logotipo mediante una máscara móvil y deja que el producto 3D aparezca detrás con contraste suficiente.",
+   "https://www.cssdesignawards.com/sites/still/49858/",
+   "cssdesignawards.com"
+  ],
+  [
+   "VirtualFit",
+   "producto",
+   "Probador de prendas",
+   "Mantén el encuadre del modelo fijo entre cambios para que se puedan comparar cortes y longitudes sin perder la referencia.",
+   "https://promptmotionsite.com/ms-virtual-fitting",
+   "promptmotionsite.com"
+  ],
+  [
+   "Carrusel cristalino",
+   "galeria",
+   "Carrusel translúcido",
+   "Separa el vidrio de las imágenes con borde y sombra sutiles para conservar definición sobre fondos variados.",
+   "https://componentry.dev/docs/components/liquid-glass-carousel",
+   "componentry.dev"
+  ],
+  [
+   "GENEROSITY Inc.",
+   "cursor",
+   "Interacciones sensibles al cursor",
+   "Usa la posición del cursor para enfatizar proyectos y mantiene una respuesta equivalente al enfocar cada elemento con teclado.",
+   "https://www.cssdesignawards.com/sites/generosity-inc/47787/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Moss Island",
+   "hero",
+   "Isla en suspensión",
+   "Usa una sombra separada para dar profundidad al objeto flotante y evita que la silueta tape las líneas de texto.",
+   "https://promptmotionsite.com/mossline-hero",
+   "promptmotionsite.com"
+  ],
+  [
+   "Líneas magnéticas",
+   "cursor",
+   "Campo magnético",
+   "Limita la atracción a botones destacados y conserva el tamaño de destino aunque el elemento se desplace.",
+   "https://componentry.dev/docs/components/magnet-lines",
+   "componentry.dev"
+  ],
+  [
+   "Breach Microsite 2025",
+   "entrada",
+   "Carga editorial con movimiento",
+   "Sincroniza la animación inicial con la disponibilidad del contenido y ofrece un indicador que muestre cuánto falta para entrar.",
+   "https://www.cssdesignawards.com/sites/breach-microsite2025/47861/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Coffee Rewards",
+   "datos",
+   "Progreso de fidelidad",
+   "Representa cada visita con una marca legible y destaca el número de consumos pendientes para la siguiente recompensa.",
+   "https://promptmotionsite.com/coffee-rewards",
+   "promptmotionsite.com"
+  ],
+  [
+   "Carrusel con inercia",
+   "galeria",
+   "Desplazamiento fluido",
+   "Ajusta la inercia al ancho de pantalla y deja visibles flechas para navegación precisa sin gesto.",
+   "https://componentry.dev/docs/components/motion-carousel",
+   "componentry.dev"
+  ],
+  [
+   "Immersive Garden",
+   "espacio",
+   "Estudio creativo con WebGL",
+   "Alterna escenas tridimensionales con vistas de proyecto legibles y usa el scroll para revelar el trabajo por capítulos.",
+   "https://cssdesignawards.com/sites/immersive-garden/46787/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Monolith",
+   "hero",
+   "Objeto monumental",
+   "Encuadra el volumen principal a un lado del titular y usa su arista vertical para alinear el texto secundario.",
+   "https://promptmotionsite.com/monolith-hero",
+   "promptmotionsite.com"
+  ],
+  [
+   "Órbita de tarjetas",
+   "galeria",
+   "Abanico orbital",
+   "Destaca una tarjeta por vez y mantiene una alternativa de lista cuando el movimiento orbital no sea útil.",
+   "https://componentry.dev/docs/components/orbit-card-stack",
+   "componentry.dev"
+  ],
+  [
+   "EnduroSat Space Service",
+   "espacio",
+   "Misiones espaciales guiadas en 3D",
+   "Explica el proceso de misión mediante una secuencia espacial y acompaña cada paso con una acción siguiente claramente rotulada.",
+   "https://www.cssdesignawards.com/sites/endurosat-space-service/50293/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Glacier",
+   "scroll",
+   "Descenso por el hielo",
+   "Separa fondo y cresta en dos planos y sincroniza el cambio de capítulo con el instante en que se cruzan.",
+   "https://promptmotionsite.com/scrolltide-glacier",
+   "promptmotionsite.com"
+  ],
+  [
+   "Borde rasgado",
+   "galeria",
+   "Papel rasgado",
+   "Usa el rasgado como transición entre bloques y conserva bordes nítidos alrededor de controles interactivos.",
+   "https://componentry.dev/docs/components/paper-tear",
+   "componentry.dev"
+  ],
+  [
+   "Nicola Romei",
+   "galeria",
+   "Tablero artístico con profundidad",
+   "Combina bocetos y proyectos en un tablero espacial, pero conserva títulos visibles para que cada pieza sea identificable.",
+   "https://www.cssdesignawards.com/sites/nicola-romei/48761/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Aurora",
+   "hero",
+   "Luz polar",
+   "Mantén la parte más luminosa lejos de la tipografía y reduce la intensidad del gradiente cuando el texto se expande.",
+   "https://promptmotionsite.com/scrolltide-aurora",
+   "promptmotionsite.com"
+  ],
+  [
+   "Estela pixelada",
+   "cursor",
+   "Rastro pixelado",
+   "Acota el rastro a una región visual y deshabilítalo en móvil para no bloquear gestos de desplazamiento.",
+   "https://componentry.dev/docs/components/pixel-image-trail",
+   "componentry.dev"
+  ],
+  [
+   "Valentin Gassend",
+   "espacio",
+   "Portfolio WebGL y movimiento suave",
+   "Coordina las animaciones con el desplazamiento y presenta los casos en una lista legible si el dispositivo reduce movimiento.",
+   "https://cssdesignawards.com/sites/valentin-gassend/49362/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Tower Floors",
+   "scroll",
+   "Plantas de un edificio",
+   "Encaja cada nivel del edificio en una parada del recorrido y muestra la planta actual en un índice lateral.",
+   "https://promptmotionsite.com/tower-floors",
+   "promptmotionsite.com"
+  ],
+  [
+   "Transición ondulada",
+   "cambio",
+   "Cambio líquido",
+   "Sincroniza la ondulación con el cambio de contenido y respeta el botón atrás del navegador.",
+   "https://componentry.dev/docs/components/ripple-transition",
+   "componentry.dev"
+  ],
+  [
+   "Caravaggio Immersive Gallery",
+   "galeria",
+   "Galería oscura con luz rasante",
+   "Separa las salas como capítulos, ofrece controles de audio visibles y asegura que cada obra tenga título y contexto textual.",
+   "https://www.cssdesignawards.com/sites/caravaggio-immersive-gallery/51045/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Carpetas en abanico",
+   "nav",
+   "Acceso a colecciones",
+   "Reparte las portadas alrededor de una bisagra común y acerca al frente la carpeta que recibe el foco.",
+   "https://promptmotionsite.com/ui-kit/folder-fan-showcase",
+   "promptmotionsite.com"
+  ],
+  [
+   "Velocidad de scroll",
+   "scroll",
+   "Parallax vertical",
+   "Mapea el avance a un rango corto y evita animar propiedades que fuerzan relayout de toda la página.",
+   "https://componentry.dev/docs/components/scroll-based-velocity",
+   "componentry.dev"
+  ],
+  [
+   "Steven.com",
+   "espacio",
+   "Ecosistema de medios en 3D",
+   "Reparte empresas y eventos en capas navegables, manteniendo un índice textual que facilite saltar directamente al destino.",
+   "https://cssdesignawards.com/sites/steven-com/49426/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Mosaico de funciones",
+   "producto",
+   "Jerarquía de ventajas",
+   "Dedica el bloque mayor al uso principal y abre los secundarios sin desplazar la llamada a la acción.",
+   "https://promptmotionsite.com/ui-kit/feature-bento-grid",
+   "promptmotionsite.com"
+  ],
+  [
+   "Rejilla inclinada",
+   "galeria",
+   "Mosaico inclinado",
+   "Usa inclinación leve en reposo y endereza la tarjeta enfocada para facilitar lectura y selección.",
+   "https://componentry.dev/docs/components/scroll-tilted-grid",
+   "componentry.dev"
+  ],
+  [
+   "Humanise Digital",
+   "cursor",
+   "Rostros de partículas al hover",
+   "Vincula cada rostro a un proyecto y convierte el mismo gesto de pasar el puntero en una vista previa con salida clara.",
+   "https://www.cssdesignawards.com/sites/humanise-digital/50990/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Cartel de láminas abatibles",
+   "tipografia",
+   "Rótulo mecánico",
+   "Divide cada carácter por su eje horizontal y cambia el glifo al atravesar la mitad del giro.",
+   "https://promptmotionsite.com/ui-kit/split-flap-hero",
+   "promptmotionsite.com"
+  ],
+  [
+   "Firma animada",
+   "contacto",
+   "Trazo manuscrito",
+   "Anima el trazo una sola vez y conserva una firma estática para impresión y movimiento reducido.",
+   "https://componentry.dev/docs/components/signature",
+   "componentry.dev"
+  ],
+  [
+   "Karlion Orbital Navigation",
+   "nav",
+   "Navegación orbital adaptable al tacto",
+   "Ordena destinos en una órbita legible y permite tocar cada opción sin depender de estados pasar el puntero exclusivos del escritorio.",
+   "https://cssdesignawards.com/sites/karlion-orbital-navigation/50683/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Foco sobre portada",
+   "cursor",
+   "Iluminación dirigida",
+   "Usa una máscara radial de borde suave sobre una segunda exposición y conserva el título fuera de la máscara.",
+   "https://promptmotionsite.com/ui-kit/spotlight-reveal-hero",
+   "promptmotionsite.com"
+  ],
+  [
+   "Tarjetas pegajosas",
+   "scroll",
+   "Capas sticky",
+   "Define un alto de sección suficiente y libera el apilamiento en pantallas bajas para evitar contenido atrapado.",
+   "https://componentry.dev/docs/components/sticky-scroll-cards",
+   "componentry.dev"
+  ],
+  [
+   "Ana Tomy",
+   "cambio",
+   "Transición de tienda a medida",
+   "Conserva la identidad visual durante los cambios de página y deja filtros y navegación de compra disponibles tras la transición.",
+   "https://www.cssdesignawards.com/sites/ana-tomy/45420/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Portada con paralaje por planos",
+   "espacio",
+   "Distancia aparente",
+   "Mueve el primer plano más que el fondo y aumenta el margen de recorte para que nunca aparezcan bordes vacíos.",
+   "https://promptmotionsite.com/ui-kit/depth-parallax-hero",
+   "promptmotionsite.com"
+  ],
+  [
+   "Texto morph",
+   "tipografia",
+   "Morfología variable",
+   "Fija una caja de altura estable y limita las palabras a una misma función semántica durante la transformación.",
+   "https://componentry.dev/docs/components/text-morph",
+   "componentry.dev"
+  ],
+  [
+   "Nishihara",
+   "cursor",
+   "Microinteracciones por gesto",
+   "Asigna respuestas distintas a clic, pasar el puntero y scroll y usa señales pequeñas para explicar qué contenido se abre.",
+   "https://www.cssdesignawards.com/sites/nishihara/48154/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Campo de color granulado",
+   "hero",
+   "Grano sobre gradientes",
+   "Superpone una textura estática muy ligera para suavizar las bandas de color sin recalcular ruido en cada fotograma.",
+   "https://promptmotionsite.com/ui-kit/grain-gradient-field",
+   "promptmotionsite.com"
+  ],
+  [
+   "Texto repelido",
+   "cursor",
+   "Repulsión tipográfica",
+   "Mantén la fuerza del repelido moderada y desactívala al enfocar para preservar lectura y navegación por teclado.",
+   "https://componentry.dev/docs/components/text-repel",
+   "componentry.dev"
+  ],
+  [
+   "Rinat Seif",
+   "cursor",
+   "Avatar reactivo por puntos",
+   "Haz que los puntos funcionen como accesos a proyectos y deja una indicación textual para explicar el clic en el rostro.",
+   "https://www.cssdesignawards.com/sites/rinat-seif/49997/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Firma estacional de Mobbin",
+   "cursor",
+   "Sorpresa al señalar",
+   "Anima solo un detalle del logotipo al señalarlo y conserva tanto su zona de toque como la dirección del enlace.",
+   "https://designspells.com/spells/christmas-easter-egg-when-hovering-on-mobbin-s-logo",
+   "designspells.com"
+  ],
+  [
+   "Líquido WebGL",
+   "espacio",
+   "Shader líquido",
+   "Carga el shader después del contenido crítico y ofrece gradiente CSS de respaldo cuando WebGL no esté disponible.",
+   "https://componentry.dev/docs/components/webgl-liquid",
+   "componentry.dev"
+  ],
+  [
+   "B.Nature",
+   "entrada",
+   "Entrada animada de marca nupcial",
+   "Abre con una secuencia breve de identidad y fotografía, y revela pronto el acceso a las secciones principales.",
+   "https://www.cssdesignawards.com/sites/b-nature/36207/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Pasaporte de Flighty",
+   "espacio",
+   "Páginas con lomo",
+   "Sitúa el origen del giro en el lomo y pinta un reverso independiente para que los sellos nunca aparezcan invertidos.",
+   "https://designspells.com/spells/skeuomorphic-passport-with-flippable-pages-in-flighty",
+   "designspells.com"
+  ],
+  [
+   "Carrusel rueda",
+   "galeria",
+   "Selector circular",
+   "Permite avanzar con rueda, flechas y botones visibles. Evita que el carrusel capture el scroll vertical.",
+   "https://componentry.dev/docs/components/wheel-carousel",
+   "componentry.dev"
+  ],
+  [
+   "NASA Prospect",
+   "espacio",
+   "Relato interactivo de exploración planetaria",
+   "Presenta la historia como estaciones sucesivas y combina exploración visual con acciones textuales para continuar el relato.",
+   "https://www.cssdesignawards.com/sites/nasa-prospect/17359/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Pase digital de Aave",
+   "entrada",
+   "Aparición de credencial",
+   "Revela primero la silueta del pase y después la información legible. Detén el brillo al terminar la presentación.",
+   "https://designspells.com/spells/ghost-pass-animation-on-aave",
+   "designspells.com"
+  ],
+  [
+   "Cursor seguidor",
+   "cursor",
+   "Puntero elástico",
+   "Añade retardo corto al seguimiento y restablece el cursor nativo si se pierde el foco de ventana.",
+   "https://smoothui.dev/docs/components/cursor-follow",
+   "smoothui.dev"
+  ],
+  [
+   "Professional Goalkeeper Gloves",
+   "producto",
+   "Guantes con hero deportivo y parallax",
+   "Usa el movimiento para dar profundidad al producto y acompaña cada detalle con una etiqueta que explique su beneficio.",
+   "https://www.cssdesignawards.com/sites/professional-goalkeeper-gloves/48550/",
+   "cssdesignawards.com"
+  ],
+  [
+   "Reacción prolongada de Instagram",
+   "cursor",
+   "Progreso al mantener",
+   "Da una primera respuesta al tocar y anticipa con una escala gradual cuándo se activará la segunda acción.",
+   "https://designspells.com/spells/super-like-animation-when-holding-down-the-like-button-on-instagram",
+   "designspells.com"
+  ],
+  [
+   "Parallax tipográfico",
+   "tipografia",
+   "Profundidad de texto",
+   "Mueve capas tipográficas con amplitud mínima y conserva un orden de lectura idéntico en el DOM.",
+   "https://smoothui.dev/docs/components/depth-parallax-words",
+   "smoothui.dev"
+  ],
+  [
+   "Novedades de Notion Calendar",
+   "entrada",
+   "Presentación por pasos",
+   "Señala el cambio junto al control real, permite avanzar con teclado y devuelve el foco al terminar la visita.",
+   "https://designspells.com/spells/what-s-new-flow-in-notion-calendar",
+   "designspells.com"
+  ],
+  [
+   "Imagen tramada",
+   "galeria",
+   "Dither fotográfico",
+   "Ajusta el tramado según el contraste de la imagen y entrega alt descriptivo independiente del efecto.",
+   "https://smoothui.dev/docs/components/dither-image",
+   "smoothui.dev"
+  ],
+  [
+   "Página perdida de Apple Music",
+   "nav",
+   "Navegación circular",
+   "Convierte el control circular en una forma alternativa de recorrer destinos y deja accesible la salida hacia el inicio.",
+   "https://designspells.com/spells/fully-functional-ipod-on-apple-music-s-404-page",
+   "designspells.com"
+  ],
+  [
+   "Cursor dibujante",
+   "cursor",
+   "Trazo de puntero",
+   "Limita el trazo a la zona de demostración y añade botón para limpiar el lienzo.",
+   "https://smoothui.dev/docs/components/drawing-cursor",
+   "smoothui.dev"
+  ],
+  [
+   "Esfuerzo en Gentler Streak",
+   "datos",
+   "Escala de intensidad",
+   "Asocia la posición del selector a una etiqueta textual y una variación de forma para evitar depender del color.",
+   "https://designspells.com/spells/effort-picker-animations-in-gentler-streak",
+   "designspells.com"
+  ],
+  [
+   "Carrusel infinito",
+   "galeria",
+   "Cinta continua",
+   "Duplica visualmente el ciclo sin duplicar foco accesible y ofrece pausa para contenido que se mueve.",
+   "https://smoothui.dev/docs/components/infinite-slider",
+   "smoothui.dev"
+  ],
+  [
+   "Voces de ElevenLabs",
+   "producto",
+   "Selector de orbes",
+   "Asigna a cada opción un ritmo visual distinto y conserva una etiqueta legible cuando el movimiento está desactivado.",
+   "https://designspells.com/spells/orb-picker-in-elevenlabs",
+   "designspells.com"
+  ],
+  [
+   "Navegación flotante",
+   "nav",
+   "Barra flotante",
+   "Reduce la barra al desplazarse y conserva la etiqueta del destino actual para orientar al usuario.",
+   "https://smoothui.dev/docs/components/floating-navbar",
+   "smoothui.dev"
+  ],
+  [
+   "Ficha expandida de App Store",
+   "cambio",
+   "Continuidad entre vistas",
+   "Comparte la portada entre tarjeta y detalle. Al cerrar, devuelve la tarjeta a su posición original dentro de la lista.",
+   "https://motion.dev/examples/react-app-store",
+   "motion.dev"
+  ],
+  [
+   "Selector visual",
+   "producto",
+   "Selector de variantes",
+   "Sincroniza la selección con nombre, precio e imagen para que el cambio de variante sea inequívoco.",
+   "https://smoothui.dev/docs/components/interactive-image-selector",
+   "smoothui.dev"
+  ],
+  [
+   "Puntero adaptable de iOS",
+   "cursor",
+   "Contorno que se adapta",
+   "Interpola el tamaño del indicador hacia los límites del control activo sin modificar su superficie de interacción.",
+   "https://motion.dev/examples/react-ios-pointer",
+   "motion.dev"
+  ],
+  [
+   "Texto cinético scroll",
+   "scroll",
+   "Titular ligado al scroll",
+   "Conecta el progreso a una sola transformación y deja el contenido completo disponible antes de animar.",
+   "https://smoothui.dev/docs/components/kinetic-type-scroll",
+   "smoothui.dev"
+  ],
+  [
+   "Destello de Motion",
+   "cursor",
+   "Reflejo localizado",
+   "Desplaza el reflejo sobre la superficie en función del puntero y recórtalo con el radio de la tarjeta.",
+   "https://motion.dev/examples/js-fx-flare",
+   "motion.dev"
+  ],
+  [
+   "Campo magnético",
+   "cursor",
+   "Atracción de iconos",
+   "Aplica la fuerza solo a iconos decorativos y evita mover etiquetas o elementos con texto largo.",
+   "https://smoothui.dev/docs/components/magnetic-field",
+   "smoothui.dev"
+  ],
+  [
+   "Trazado SVG continuo",
+   "entrada",
+   "Bucle de trazo",
+   "Desplaza un segmento de longitud constante por un trazado cerrado y haz coincidir los dos extremos del ciclo.",
+   "https://motion.dev/examples/js-svg-path-offset-loop",
+   "motion.dev"
+  ],
+  [
+   "Tarjeta líquida",
+   "producto",
+   "Superficie fluida",
+   "Usa el efecto como acento en una tarjeta y conserva bordes de foco visibles en cada acción.",
+   "https://smoothui.dev/docs/components/liquid-metal",
+   "smoothui.dev"
+  ],
+  [
+   "Líneas adaptables de Motion",
+   "tipografia",
+   "Texto al redimensionar",
+   "Reconstruye los grupos de líneas solo cuando cambie el ancho disponible y conserva una etiqueta accesible sin divisiones.",
+   "https://motion.dev/examples/js-split-text-resize",
+   "motion.dev"
+  ],
+  [
+   "Revelado de máscara",
+   "entrada",
+   "Entrada enmascarada",
+   "Activa el revelado al entrar en área visible y evita retrasar títulos o instrucciones esenciales.",
+   "https://smoothui.dev/docs/components/mask-reveal-up",
+   "smoothui.dev"
+  ],
+  [
+   "Palabras multilingües de Motion",
+   "tipografia",
+   "Segmentación por grafemas",
+   "Segmenta con las reglas del idioma para mantener unidos acentos y emojis compuestos durante la aparición de caracteres.",
+   "https://motion.dev/examples/js-split-text-languages",
+   "motion.dev"
+  ],
+  [
+   "Lista con planos de Motion",
+   "espacio",
+   "Filas en profundidad",
+   "Reduce la escala de las filas lejanas y conserva el elemento seleccionado a tamaño completo mientras avanzas.",
+   "https://motion.dev/examples/js-fx-deep-list",
+   "motion.dev"
+  ],
+  [
+   "Baraja de Motion",
+   "espacio",
+   "Profundidad por orden",
+   "Ordena las fichas por distancia a la cámara y ajusta el espaciado para que se vean los cantos posteriores.",
+   "https://motion.dev/examples/js-fx-depth-deck",
+   "motion.dev"
+  ],
+  [
+   "Reorganización de Motion",
+   "cambio",
+   "Cambio de posiciones",
+   "Mide las cajas antes y después de reordenar y anima la diferencia sin romper el flujo del documento.",
+   "https://motion.dev/examples/js-fx-layout-shuffle",
+   "motion.dev"
+  ],
+  [
+   "Relevo de foco",
+   "cambio",
+   "Cambio de plano focal",
+   "Transfiere el foco entre dos planos manteniendo quietos los textos. En móviles modestos usa opacidad como alternativa.",
+   "https://motion.dev/examples/js-fx-rack-focus",
+   "motion.dev"
+  ],
+  [
+   "Rotación con dos dedos",
+   "producto",
+   "Ángulo relativo",
+   "Mide el ángulo entre contactos desde el inicio del gesto y suma la diferencia a la rotación previa.",
+   "https://motion.dev/examples/js-pinch-rotate",
+   "motion.dev"
+  ],
+  [
+   "Confirmación por pulsación",
+   "cursor",
+   "Acción sostenida",
+   "Comunica cuánto falta para confirmar y cancela el progreso si el dedo sale del área antes de tiempo.",
+   "https://motion.dev/examples/js-press-hold",
+   "motion.dev"
+  ],
+  [
+   "Suspense con salida coordinada",
+   "cambio",
+   "Entrega de estado",
+   "Espera el cierre de la vista anterior para mostrar la siguiente y conserva el contenedor estable durante la descarga.",
+   "https://motion.dev/examples/react-animate-suspense-wait",
+   "motion.dev"
+  ],
+  [
+   "Galería de planos focales",
+   "galeria",
+   "Nitidez selectiva",
+   "Enfoca una imagen cada vez y atenúa las contiguas. Usa miniaturas ya preparadas si el desenfoque resulta costoso.",
+   "https://motion.dev/examples/react-gallery-depth-of-field",
+   "motion.dev"
+  ],
+  [
+   "Gesto con bloqueo de eje",
+   "nav",
+   "Intención de arrastre",
+   "Decide el eje dominante tras unos píxeles de movimiento y conserva el desplazamiento vertical cuando predomine ese sentido.",
+   "https://motion.dev/examples/js-drag-lock-direction",
+   "motion.dev"
+  ],
+  [
+   "Seguimiento con resortes",
+   "cursor",
+   "Retardo por capas",
+   "Usa un único destino para varios seguidores y cambia la amortiguación por capa para separar sus trayectorias.",
+   "https://motion.dev/examples/js-multifollow-pointer-with-spring",
+   "motion.dev"
+  ],
+  [
+   "Lenis con Motion",
+   "scroll",
+   "Tiempo compartido",
+   "Sincroniza el progreso con un único reloj y restablece el desplazamiento nativo para quienes prefieren movimiento reducido.",
+   "https://motion.dev/examples/js-lenis-smooth-scroll",
+   "motion.dev"
+  ],
+  [
+   "Secuencia de fotogramas",
+   "galeria",
+   "Tira cinematográfica",
+   "Mantén una ventanilla de tamaño constante y desplaza la tira por detrás para recorrer imágenes consecutivas.",
+   "https://motion.dev/examples/react-gallery-film",
+   "motion.dev"
+  ],
+  [
+   "Galería helicoidal",
+   "espacio",
+   "Espiral en profundidad",
+   "Distribuye las miniaturas alrededor de un eje y cambia también su altura para evitar que las vueltas se superpongan.",
+   "https://motion.dev/examples/react-gallery-helix",
+   "motion.dev"
+  ],
+  [
+   "Anillo fotográfico de Motion",
+   "galeria",
+   "Galería circular",
+   "Calcula el radio a partir del número de piezas y alinea la imagen elegida de frente al detener el giro.",
+   "https://motion.dev/examples/react-gallery-ring",
+   "motion.dev"
+  ],
+  [
+   "Carga con Vue y Motion",
+   "entrada",
+   "De marcador a ficha",
+   "Mantén la misma geometría de título e imagen durante la espera y cambia cada bloque cuando estén listos sus datos.",
+   "https://motion.dev/examples/vue-animate-view-skeleton",
+   "motion.dev"
+  ],
+  [
+   "Rutas con dirección en Vue",
+   "cambio",
+   "Avance y regreso",
+   "Distingue el avance del retroceso con sentidos opuestos y recupera el foco en el encabezado de destino.",
+   "https://motion.dev/examples/vue-animate-view-types",
+   "motion.dev"
+  ],
+  [
+   "Topografía con Three.js",
+   "espacio",
+   "Relieve procedural",
+   "Deriva altura y color del mismo campo de ruido para que las curvas de nivel coincidan con el relieve.",
+   "https://motion.dev/examples/js-three-shader-topography",
+   "motion.dev"
+  ],
+  [
+   "Siluetas de partículas TSL",
+   "cambio",
+   "Correspondencia de puntos",
+   "Asigna a cada partícula una posición inicial y otra final. Mezcla ambas en el shader sin reconstruir la geometría.",
+   "https://motion.dev/examples/js-three-tsl",
+   "motion.dev"
+  ],
+  [
+   "Órbita de cámara con Motion",
+   "espacio",
+   "Exploración alrededor de un objeto",
+   "Limita distancia y elevación para mantener el objeto dentro del encuadre e incluye un acceso para recuperar la vista frontal.",
+   "https://motion.dev/examples/js-three-orbit",
+   "motion.dev"
+  ],
+  [
+   "Logotipo tridimensional con scroll",
+   "scroll",
+   "Giro ligado al recorrido",
+   "Mapea el progreso a un ángulo acotado y detén el renderizado al abandonar la sección del logotipo.",
+   "https://motion.dev/examples/js-three-scroll",
+   "motion.dev"
+  ],
+  [
+   "Montaje con Three.js",
+   "entrada",
+   "Secuencia de mallas",
+   "Introduce las piezas según su relación espacial y retrasa los detalles pequeños hasta que se vea la estructura principal.",
+   "https://motion.dev/examples/js-three-sequence",
+   "motion.dev"
+  ],
+  [
+   "Lente de shader de Motion",
+   "cursor",
+   "Refracción local",
+   "Pasa las coordenadas normalizadas del cursor al shader y desvanece la distorsión antes de alcanzar el borde de la lente.",
+   "https://motion.dev/examples/js-three-uniforms",
+   "motion.dev"
+  ],
+  [
+   "Cuadrícula reordenable con Vue",
+   "galeria",
+   "Reubicación por arrastre",
+   "Marca el hueco reservado durante el arrastre y ofrece botones de desplazamiento para cambiar el orden con teclado.",
+   "https://motion.dev/examples/vue-reorder-grid",
+   "motion.dev"
+  ],
+  [
+   "Menú contextual con Vue",
+   "nav",
+   "Posición inteligente",
+   "Abre el menú junto al punto de interacción y cambia su orientación si un extremo queda fuera de la pantalla.",
+   "https://motion.dev/examples/vue-context-menu",
+   "motion.dev"
+  ],
+  [
+   "Acción flotante desplegable",
+   "nav",
+   "Acciones secundarias",
+   "Expande las acciones desde un botón fijo y conserva la posición del disparador para poder cerrar en el mismo lugar.",
+   "https://motion.dev/examples/vue-floating-action-button",
+   "motion.dev"
+  ],
+  [
+   "Tendencia numérica en Vue",
+   "datos",
+   "Comparación de valores",
+   "Alinea las cifras por unidades y acompaña el cambio con la diferencia y el intervalo temporal comparado.",
+   "https://motion.dev/examples/vue-number-trend",
+   "motion.dev"
+  ],
+  [
+   "Menú radial con Vue",
+   "nav",
+   "Opciones equidistantes",
+   "Distribuye los accesos en un arco libre de obstáculos y ofrece una lista lineal para navegación por teclado.",
+   "https://motion.dev/examples/vue-radial-menu",
+   "motion.dev"
+  ],
+  [
+   "Descifrado desde el centro",
+   "tipografia",
+   "Cascada simétrica",
+   "Ordena los caracteres según su distancia al centro y estabiliza primero los más cercanos al punto de lectura.",
+   "https://motion.dev/examples/vue-scramble-text-stagger-center",
+   "motion.dev"
+  ],
   [
    "Vídeo aéreo de OnsenSpa Niseko",
    "hero",
@@ -1987,6 +3491,10 @@
   "onepagelove.com": "One Page Love",
   "landingfolio.com": "Landingfolio",
   "footer.design": "Footer Design",
-  "designfuel.com": "DesignFuel"
- }
+  "designfuel.com": "DesignFuel",
+  "spline.design": "Spline",
+  "promptmotionsite.com": "Prompt Motion Site",
+  "demos.gsap.com": "GSAP"
+ },
+ "nuevos": 158
 }

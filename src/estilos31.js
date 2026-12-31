@@ -11,8 +11,9 @@ const aTema31=(k,txt)=>'<a href="#estilos/'+k+'">'+html(txt)+'</a>';
 const selector31=(id,name,items,current)=>'<label class="choice31"><span class="sr">'+name+'</span><select id="'+id+'" aria-label="'+name+'">'+items.map(([v,l])=>'<option value="'+html(v)+'" '+(v===current?'selected':'')+'>'+html(l)+'</option>').join('')+'</select>'+icon('down',14)+'</label>';
 function receta31(r){
  const spec=temas31[r.topic],goal=methods[spec.demo].goal;
- const motion=['hero','galeria','nav','producto','tipografia','scroll','footer'].includes(r.topic);
- return 'Diseña el bloque «'+spec.name+'» para mi sitio. Usa «'+r.name+'» como referencia de '+r.style.toLowerCase()+' ('+r.url+'). Emplea contenido propio. '+r.tip+' Como ejercicio de Trama, '+goal.charAt(0).toLowerCase()+goal.slice(1)+' '+
+ const cues={entrada:'Prepara una entrada breve que se ejecute una sola vez, sin bloquear la navegación. Muestra el contenido aunque falle un recurso.',espacio:'Define un eje de giro y un límite de profundidad. Admite arrastre y ofrece una vista estática para equipos modestos.',cursor:'Convierte la posición del puntero en coordenadas locales, con respuesta equivalente por toque y teclado. Conserva el scroll vertical.',cambio:'Prepara el destino antes de retirar la vista anterior. Restaura el foco y la posición de lectura al volver.'};
+ const motion=['cursor','espacio','entrada','cambio','hero','galeria','nav','producto','tipografia','scroll','footer'].includes(r.topic);
+ return 'Diseña el bloque «'+spec.name+'» para mi sitio. Usa «'+r.name+'» como referencia de '+r.style.toLowerCase()+' ('+r.url+'). Emplea contenido propio. '+r.tip+' '+(cues[r.topic]||'Como ejercicio de Trama, '+goal.charAt(0).toLowerCase()+goal.slice(1))+' '+
  (motion?'Usa una línea de tiempo de GSAP con entrada, pausa y salida. Si el efecto depende del recorrido, sincroniza ScrollTrigger con el scroll suave y conserva el desplazamiento nativo en móvil.':'Mantén los datos legibles durante el cambio de estado. Si ya usas GSAP, anima solo opacidad y transformación, con una transición CSS de respaldo.')+
  ' Entrega HTML, CSS y JavaScript reutilizables. Conserva el foco visible, el teclado, el uso táctil y una versión estática con prefers-reduced-motion. Prueba 320, 390 y 1366 px y pausa los efectos fuera de pantalla.';
 }
@@ -29,21 +30,22 @@ function panel31(spec){
 function renderStyles31(){
  const root=$('#inspire22'),cases=$('#cases31'),key=state.source;
  const topic=owns(temas31,key)?temas31[key]:null,terms=fold(state.query).split(' ').filter(Boolean);
- const overview=!topic&&key!=='todos'&&!terms.length;
- const set=topic?porTema31(key):lista31,host=state.host31||'';
+ const recent=key==='nuevos';
+ const overview=!recent&&!topic&&key!=='todos'&&!terms.length;
+ const set=recent?lista31.slice(0,atlas31.nuevos):topic?porTema31(key):lista31,host=state.host31||'';
  const hits=set.filter(c=>(!host||c.host===host)&&terms.every(t=>c.terms.includes(t)));
- const active=topic?key:overview?'':'todos';
- const title=overview?'Estilos por sección':topic?.name||'Todos los estilos';
+ const active=recent?'nuevos':topic?key:overview?'':'todos';
+ const title=recent?'Recién añadidos':overview?'Estilos por sección':topic?.name||'Todos los estilos';
  document.title=title+' · Trama';$('#title').textContent=title;
  $('#count').textContent=(overview?lista31.length:hits.length)+' '+(!overview&&hits.length===1?'caso':'casos');
  $('#count').title='Referencias externas seleccionadas';
  $('#actions').hidden=$('#filterLine').hidden=filters.hidden=$('#intro').hidden=$('#goNext').hidden=$('#empty').hidden=true;
  q.placeholder=topic?'Buscar en la sección…':'Buscar estilos…';q.setAttribute('aria-label','Buscar estilos');$('#clear').hidden=!state.query;$('kbd').hidden=!!state.query;
  root.dataset.key='estilos31';root.onclick=null;
- const cats=[['','Por sección'],['todos','Todos los estilos'],...Object.entries(temas31).map(([k,t])=>[k,t.name])];
+ const cats=[['','Por sección'],['todos','Todos los estilos'],['nuevos','Recién añadidos'],...Object.entries(temas31).map(([k,t])=>[k,t.name])];
  const sites=[...new Set(set.map(r=>r.host))].sort((a,b)=>fuentes31[a].localeCompare(fuentes31[b],'es'));
  const choices=selector31('topic31','Elegir sección',cats,active)+(!overview?selector31('host31','Filtrar por sitio',[['','Todos los sitios'],...sites.map(h=>[h,fuentes31[h]])],host):'');
- root.innerHTML=toggle24('estilos')+'<div class="bar31"><div class="pick31">'+choices+'</div>'+(overview?'<a class="all31" href="#estilos/todos">Ver todos los casos</a>':'<a class="all31" href="#estilos">Ver las '+Object.keys(temas31).length+' secciones</a>')+'</div>';
+ root.innerHTML=toggle24('estilos')+'<div class="bar31"><div class="pick31">'+choices+'</div>'+(overview?'<div class="moreStyles32"><a class="fresh32" href="#estilos/nuevos">'+atlas31.nuevos+' nuevos</a><a class="all31" href="#estilos/todos">Ver todos los casos</a></div>':'<a class="all31" href="#estilos">Ver las '+Object.keys(temas31).length+' secciones</a>')+'</div>';
  $('#topic31').onchange=e=>{
   const dest='#estilos'+(e.target.value?'/'+e.target.value:'');
   if(location.hash===dest)route();else location.hash=dest;

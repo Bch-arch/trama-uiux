@@ -194,7 +194,7 @@ function verify({strict=false}={}){
     const ver=read(file).match(new RegExp(key+'@\\d+\\.\\d+\\.\\d+/dist/'))?.[0];
     assert(ver&&index.includes('https://cdn.jsdelivr.net/npm/'+ver),'Revisar versión de '+key+' en '+file);
   }
-  const {totales,fichas,colecciones,cursos,referencias,github,inspiracion,sitiosReferencia,estilos}=JSON.parse(read('catalogo.json'));
+  const {totales,fichas,colecciones,cursos,referencias,github,inspiracion,sitiosReferencia,estilos,descubrir}=JSON.parse(read('catalogo.json'));
   const ids=new Set(fichas.map(f=>f.id));
   const entries24=Object.values(sitiosReferencia).flat();
   const safe24=url=>{const u=new URL(url);assert(u.protocol==='https:'&&!u.username&&!u.password,'URL externa inválida');return u.href.replace(/\/$/,'')};
@@ -234,6 +234,23 @@ function verify({strict=false}={}){
     checkURL31(url,host)
   }
   console.log('Estilos',demos31.size,'demos,',titles31.size,'casos,',seen31.size,'destinos en ambos módulos');
+  const grupos33=Object.keys(descubrir.secciones);
+  assert.deepEqual(grupos33.slice(0,14),'trending websites posts herramientas recursos ofertas plantillas apps iconos logos og hero cta footer'.split(' '));
+  const unicos33=new Set([...seen31,...github.map(canonical31)].map(u=>u.toLowerCase()));
+  const nombres33=new Set();
+  for(const [group,name,url,tip,tech] of descubrir.casos){
+    const key=canonical31(url).toLowerCase(),title=name.toLowerCase().trim();
+    assert(!unicos33.has(key)&&!nombres33.has(title)&&!tips31.has(tip),'Duplicado en Descubrir '+name);
+    assert(grupos33.slice(1,14).includes(group)&&grupos33.slice(14).includes(tech)&&tip.length>35,name);
+    unicos33.add(key);seen31.add(key);nombres33.add(title);tips31.add(tip);
+  }
+  for(const [key,[name,desc,demos]] of Object.entries(descubrir.secciones)){
+    assert(name&&desc&&demos.length===3&&new Set(demos).size===3&&demos.every(id=>ids.has(id)),key);
+    assert(key==='trending'||descubrir.casos.some(r=>r[0]===key||r[4]===key),key);
+  }
+  assert.equal(new Set(descubrir.appsExistentes).size,descubrir.appsExistentes.length);
+  for(const n of descubrir.appsExistentes)assert(!nombres33.has(n.toLowerCase())&&estilos.casos.some(r=>r[0]===n&&r[5]==='godly.design'),n);
+  console.log('Descubrir',grupos33.length,'secciones,',nombres33.size,'nuevas referencias,',seen31.size,'destinos únicos en los tres módulos');
   const featured=inspiracion.flatMap(s=>s.ids);
   const directories=inspiracion.flatMap(s=>s.links.map(l=>l.url));
   assert.equal(new Set(inspiracion.map(s=>s.id)).size,inspiracion.length);

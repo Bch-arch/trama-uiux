@@ -139,12 +139,15 @@ function getList(){
 }
 const trendNote='Estimaciones mensuales globales de Google para una selección de términos en inglés. Las cifras corresponden a las consultas, que también pueden usarse en otros contextos. No son datos en vivo ni exclusivos de Latinoamérica.';
 function render(){
+ $('#scope34').hidden=true;
+ if(state.page!=='descubrir')$('#discover33').replaceChildren();
+ if(state.page!=='estilos')$('#cases31').replaceChildren();
  document.body.dataset.area=state.page;
  $('#lessons').hidden=true;$('#lessons').replaceChildren();
  const isCollections=state.page==='colecciones'&&!state.collection, group=collections[state.collection],stats=state.collection==='buscados'||state.sort==='pop';
  const heading=state.page==='inspiracion'?'Inspiración':group?.[0]||(isCollections?'Colecciones':state.page==='guardados'?'Guardados':state.page==='web'?'Animaciones web':'Métodos de UI/UX');
  $('#title').textContent=heading;document.title=heading+' · Trama';
- $$('.menu a,.quick a').forEach(a=>{const active=a.hash==='#'+state.page;if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $$('.menu a,.quick a').forEach(a=>{const active=a.hash==='#'+state.page||a.hash==='#descubrir'&&state.page==='inspiracion';if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('#backrow').hidden=!group;$('#current').textContent=heading;
  q.setAttribute('aria-label',state.page==='inspiracion'&&inDirectory24()?'Buscar sitios':'Buscar métodos');
  $('#siteGate24').hidden=state.page!=='web'||state.cat!=='sites';
@@ -158,7 +161,7 @@ function render(){
  $('#actions').hidden=$('#filterLine').hidden=filters.hidden=isCollections||emptySaved;
  $('#filterLine').hidden=filters.hidden=!['web','general'].includes(state.page);
  const noFilters=isCollections||emptySaved||state.page==='inspiracion';
- if(state.page==='inspiracion')inspire22();
+ if(state.page==='inspiracion'){$('#actions').hidden=true;inspire22()}
  const intro=stats&&!isCollections&&!emptySaved?trendNote+' '+ref('trend'):group?group[1]+(group[3]?ref(group[3]):''):state.page==='guardados'&&!emptySaved?'Tus métodos se guardan en este navegador.':isCollections?'Explora los métodos según lo que quieres conseguir.':'';
  $('#intro').hidden=!intro;$('#intro').innerHTML=intro+relatedBar(state.collection);
  const total=state.page==='web'&&state.cat!=='all'&&owns(broadGroups,state.cat)&&!state.query;
@@ -362,6 +365,7 @@ function closeDetail(){
  else{history.replaceState(null,'',webFx[current]?'#web/'+broadPath[webGroup(current)]:'#general');route()}
 }
 function route(){
+ $('.other34').open=false;
  if($('#cinema').open)$('#cinema').close();
  sortOpen(false);setMenu(false);
  const [page,key]=location.hash.slice(1).split('/');
@@ -395,7 +399,7 @@ function route(){
   const where=location.hash;
   Promise.all([acquireChunk('inspiracion'),page==='estilos'?acquireChunk('estilos31'):page==='descubrir'?acquireChunk('descubrir33'):null]).then(()=>{
    if(location.hash!==where)return;
-   state.page=page;state.source=key;state.host31='';state.limit31=12;state.collection='';resetFilters();searchOpen(false);
+   state.page=page;state.source=key;state.demos34=false;state.host31='';state.limit31=12;state.collection='';resetFilters();searchOpen(false);
    render();window.scrollTo(0,0)
   },()=>{
    if(location.hash!==where)return;
@@ -459,6 +463,8 @@ function openByLink(id){
 document.addEventListener('click',e=>{
  const el=e.target.closest('button,a');
  if(!e.target.closest('#sorting'))sortOpen(false);
+ const extra=$('.other34');if(!e.target.closest('.other34')||e.target.closest('.other34 a'))extra.open=false;
+ if(e.target.closest('.other34 summary'))return;
  if(!e.composedPath().includes($('#toggleMenu'))&&$('#navigation').classList.contains('open'))setMenu(false);
  if((e.target===info||e.target===detail)){
   const rect=e.target.getBoundingClientRect();
@@ -492,6 +498,7 @@ info.onclose=()=>{document.body.append(messageEl);info.replaceChildren();if(['#g
 detail.oncancel=e=>{e.preventDefault();closeDetail()};
 document.addEventListener('keydown',e=>{
  if(detail.open||info.open||$('#cinema').open||$('#aperturaTrama'))return;
+ if(e.key==='Escape'&&$('.other34').open){$('.other34').open=false;$('.other34 summary').focus();return}
  if(state.page!=='cursos'&&state.page!=='panel'&&(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')||(e.key==='/'&&e.target!==q))){e.preventDefault();searchOpen(true);return}
  if(e.key==='Escape'){
   if(!$('#options').hidden){sortOpen(false);$('#sort').focus()}

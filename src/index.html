@@ -49,7 +49,7 @@ window.presentacion=aperturaTrama(document.getElementById('tramaSala').href);</s
 <a class="brand" href="#web" aria-label="Trama, ir al inicio"><img src="marca.svg" alt="" width="36" height="36">Trama</a>
 <div class="quick"><a href="#web">Web</a><a href="#descubrir">Descubrir</a><a href="#general">General</a></div>
 <nav class="menu" aria-label="Principal" id="navigation">
-<a href="#web">Web</a><a href="#descubrir">Descubrir</a><a href="#estilos" class="styleNav31">Estilos</a><a href="#general">General</a><a href="#cursos">Cursos</a><a href="#panel" class="panelNav">Panel</a><a href="#recursos" class="gitLink">Recursos</a><a href="#guardados" class="booklink"><span data-icon="save"></span>Guardados<span id="savedNo"></span></a>
+<a href="#web">Web</a><a href="#descubrir">Descubrir</a><a href="#estilos" class="styleNav31">Estilos</a><a href="#general">General</a><a href="#cursos">Cursos</a><details class="other34"><summary>Más <span data-icon="down"></span></summary><div><a href="#inspiracion/sitios">Sitios de referencia</a><a href="#inspiracion">Inspiración</a><a href="#colecciones">Colecciones</a><a href="#panel">Panel</a><a href="#recursos">Recursos</a><a href="#github">GitHub</a></div></details><a href="#guardados" class="booklink" aria-label="Guardados" title="Guardados"><span data-icon="save"></span><span class="bookText34">Guardados</span><span id="savedNo"></span></a>
 </nav>
 <div id="searchWrap" role="search"><span data-icon="search"></span><input type="search" placeholder="Buscar métodos..." aria-label="Buscar métodos" id="q" autocomplete="off" spellcheck="false"><kbd>Ctrl K</kbd><button type="button" id="clear" aria-label="Borrar búsqueda" hidden data-icon="close"></button></div>
 <button class="iconBtn searchMobile" id="mobileSearch" aria-label="Buscar métodos" data-icon="search"></button>
@@ -60,6 +60,7 @@ window.presentacion=aperturaTrama(document.getElementById('tramaSala').href);</s
 <div id="backrow" hidden><a href="#colecciones">Colecciones</a><span>/</span><span id="current"></span></div>
 <div class="heading">
   <div class="titleRow"><h1 id="title">Animaciones web</h1><span id="count" aria-live="polite">{{totalWeb}} ejemplos</span></div>
+  <div id="scope34" hidden></div>
   <div id="actions"><button id="lite" aria-label="Modo ligero" aria-pressed="false" title="Modo ligero"><svg width="19" height="19" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" fill="none"><path d="M20 3C16 6 5 2 4 13c-1 8 9 10 14 3 3-4 3-10 2-13ZM3 21 15 10"/></svg></button><button id="animate"></button>
     <div id="sorting">
      <button id="sort" aria-expanded="false" aria-controls="options"><span data-icon="sort"></span><span id="sortName">Destacados</span><span data-icon="down"></span></button>

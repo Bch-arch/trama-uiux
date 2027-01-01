@@ -194,7 +194,7 @@ function verify({strict=false}={}){
     const ver=read(file).match(new RegExp(key+'@\\d+\\.\\d+\\.\\d+/dist/'))?.[0];
     assert(ver&&index.includes('https://cdn.jsdelivr.net/npm/'+ver),'Revisar versión de '+key+' en '+file);
   }
-  const {totales,fichas,colecciones,cursos,referencias,github,inspiracion,sitiosReferencia,estilos,descubrir}=JSON.parse(read('catalogo.json'));
+  const {totales,fichas,colecciones,cursos,referencias,github,inspiracion,sitiosReferencia,estilos,descubrir,vistas}=JSON.parse(read('catalogo.json'));
   const ids=new Set(fichas.map(f=>f.id));
   const entries24=Object.values(sitiosReferencia).flat();
   const safe24=url=>{const u=new URL(url);assert(u.protocol==='https:'&&!u.username&&!u.password,'URL externa inválida');return u.href.replace(/\/$/,'')};
@@ -212,6 +212,24 @@ function verify({strict=false}={}){
   assert(sitiosReferencia.proyectos.filter(s=>s.links.some(l=>l.url.startsWith('https://godly.design/website/'))).length>=12);
   console.log('Referencias únicas',entries24.length);
   const canonical31=u=>safe24(u).split('#')[0].replace('https://www.','https://').replace(/\/$/,'');
+  const targets34=new Set([...entries24.map(s=>s.url),...estilos.casos.map(row=>row[4]),...descubrir.casos.map(r=>r[2])]);
+  const seen34=new Set();
+  assert.deepEqual(vistas,JSON.parse(read('src/vistas34.json')));
+  for(const [url,host,kind] of vistas){
+    const id=canonical31(url).toLowerCase();
+    assert(targets34.has(url)&&!seen34.has(id),'Miniatura fuera del catálogo o repetida '+url);
+    assert(/^[a-z0-9.-]+[.][a-z]{2,}$/.test(host)&&Number.isInteger(kind)&&kind>=0&&kind<6,url);
+    seen34.add(id)
+  }
+  for(const item of entries24)assert(seen34.has(canonical31(item.url).toLowerCase()),'Falta vista del directorio '+item.name);
+  const count34=Math.ceil(vistas.length/8);
+  assert.equal(fs.readdirSync('dist').filter(n=>/^vistas34-[0-9]+\.webp$/.test(n)).length,count34);
+  for(let i=0;i<count34;i++){
+    const file='dist/vistas34-'+i+'.webp';has(file);
+    const b=fs.readFileSync(file);
+    assert(b.toString('ascii',8,16)==='WEBPVP8 '&&b.readUInt16LE(26)===2496&&b.readUInt16LE(28)===780,'Revisa el formato WebP y el tamaño de '+file);
+  }
+  console.log('Vistas previas',seen34.size,'de',targets34.size,'referencias en',count34,'láminas');
   const seen31=new Set(entries24.flatMap(r=>[r.url,...(r.links||[]).map(l=>l.url)]).map(canonical31));
   const checkURL31=(url,host)=>{
     const norm=canonical31(url);

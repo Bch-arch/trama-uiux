@@ -14,11 +14,15 @@ Las puertas se abren hacia una sala con 15 monitores. Cada pantalla usa fotogram
 
 ## Mirá la galería
 
-[![Vista de Trama con una hamburguesa por capas, una campaña en scroll horizontal y un panel de montaña translúcido.](galeria.jpg)](https://trama-uiux.rarefoal32.chatgpt.site/#web)
+[![Tendencias en Trama, con una selección de sitios web y accesos a las categorías.](galeria.jpg)](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir)
 
 ## [Descubrir](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir)
 
-Probá las 14 demos de la versión 13.6.0. Podés comparar [portadas](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/hero), [llamadas a la acción](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/cta) y [pies de página](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/footer), ver [código en GitHub](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/recursos) o estudiar [interacciones 3D](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/3d).
+Desde la versión 13.7.0 podés recorrer las referencias por imagen. Elegí una categoría en el lateral o tocá **Secciones** en el teléfono. Tocá una imagen para ampliarla y ver la idea, el prompt y el código de práctica cuando estén disponibles. La flecha abre la fuente directamente.
+
+De las **640 referencias principales**, 558 tienen una captura, una imagen del ejemplo o una portada de la fuente. Las otras 82 están en **Enlaces sin vista previa**. Las tarjetas se muestran de a 12. Los enlaces complementarios y las demos se cuentan por separado.
+
+Usá **Ver 14 demos** para probar la selección de Tendencias. Podés comparar [portadas](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/hero), [llamadas a la acción](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/cta) y [pies de página](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/footer), ver [código en GitHub](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/recursos) o estudiar [interacciones 3D](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/3d).
 
 Las 23 secciones siguen las 14 categorías de [Godly](https://godly.design/) y añaden nueve filtros por técnica. La selección editorial combina 216 referencias nuevas con diez casos que ya estaban en Estilos. Cada enlace abre su fuente original. El prompt y el código de práctica son de Trama. Las ocho fotografías ilustrativas de estas demos se generaron para esta edición. Las tendencias se eligen manualmente y las condiciones de las ofertas dependen del proveedor.
 
@@ -71,7 +75,7 @@ El directorio, Estilos y Descubrir suman **828 destinos externos distintos**. Al
 | [21 premiados](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/premiados) | La ficha del premio y un ejemplo de la técnica en Trama. |
 | [28 bibliotecas](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/herramientas) | Herramientas de diseño y animación con sus colecciones de ejemplos. |
 
-Tocá la portada de una galería para abrir su sitio. Las imágenes de portada son ilustrativas y se sirven desde Trama. Las páginas externas se abren en otra pestaña.
+Las 80 fichas del directorio incluyen una imagen de referencia. Son vistas estáticas que se sirven desde Trama y pueden diferir del sitio actual. Las páginas externas se abren en otra pestaña.
 
 ## Inspiración
 

@@ -109,7 +109,8 @@ const inspos22=Object.fromEntries(inspirationIds.map(id=>[id,sources[methods[id]
 assert.deepEqual([...directory.seleccion22].sort(),[...inspirationIds].sort());
 assert.deepEqual([...inspirationIds].sort(),Object.keys(webFx).filter(k=>k.endsWith('22')).sort());
 for(const s of directory.bases22)for(const id of s.ids)methods[id].terms+=' '+s.name+' inspiracion';
-chunk('inspiracion',js('fuentes22')+decl({inspos22,referencesCSS24:read('directorio24.css')})+js('directorio24')+js('explorar24')+js('inspiracion22'));
+const previews34=JSON.parse(read('vistas34.json'));
+chunk('inspiracion',js('fuentes22')+decl({inspos22,previews34,referencesCSS24:read('directorio24.css')})+js('vistas34')+js('directorio24')+js('explorar24')+js('inspiracion22'));
 chunk('estilos31',decl({atlas31,stylesCSS31:read('estilos31.css')})+js('estilos31'));
 const descubrir=JSON.parse(read('descubrir33.json'));
 const apps33=descubrir.appsExistentes.map(n=>{
@@ -223,7 +224,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelector("main h
    sitios:fichas.filter(f=>f.grupo==='sites').length,secciones:fichas.filter(f=>f.grupo==='blocks').length,
    efectos:fichas.filter(f=>f.grupo==='fx').length,cursos:agenda.lessonOrder.length},
   cursos:agenda.lessonOrder.map(id=>({id,ruta:'#curso/'+id,...agenda.lessonsData[id]})),
-  estilos:atlas31,descubrir,
+  estilos:atlas31,descubrir,vistas:previews34,
   sitiosReferencia:vm.runInNewContext(js('directorio24')+';makeIndex24(bases22,librariesUI,sources,awardList)',{bases22:directory.bases22,librariesUI:detail.librariesUI,sources,awardList:detail.awardList}),
   inspiracion:directory.bases22,fichas,colecciones:Object.entries(catalog.collections).map(([id,[nombre,objetivo,ids]])=>({id,nombre,objetivo,ids})),
   referencias,github:projects.map(k=>'https://github.com/'+k)

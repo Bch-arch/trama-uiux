@@ -12,7 +12,7 @@ Trama es una biblioteca en español de ejemplos de UI, UX y movimiento para gent
 
 ## Estado de la entrega del 31 de diciembre de 2026
 
-La versión `13.6.0` reúne 339 fichas, 321 web y 18 generales. Hay 132 secciones web, incluidas 16 demos de Estilos. Se incorporaron entradas, cursor y tacto, escenas 3D y transiciones de página. El catálogo de Estilos tiene 344 casos y 103 colecciones de 20 fuentes. El directorio, Estilos y Descubrir suman 828 destinos distintos. La ruta [Recién añadidos](https://trama-uiux.rarefoal32.chatgpt.site/#estilos/nuevos) muestra los primeros 158 casos.
+La versión `13.7.0` reúne 339 fichas, 321 web y 18 generales. Hay 132 secciones web, incluidas 16 demos de Estilos. Se incorporaron entradas, cursor y tacto, escenas 3D y transiciones de página. El catálogo de Estilos tiene 344 casos y 103 colecciones de 20 fuentes. El directorio, Estilos y Descubrir suman 828 destinos distintos. La ruta [Recién añadidos](https://trama-uiux.rarefoal32.chatgpt.site/#estilos/nuevos) muestra los primeros 158 casos.
 
 Al incorporar otra selección, anteponé los nuevos casos y actualizá `nuevos`. Para mantener el crédito de cada demo, anotá en `origen` la URL del ejemplo inspirador de su sección antes de cambiar el orden. Sin ese dato se toma el primero de la sección. Verificá las colecciones por separado y evitá duplicar una referencia a través de otra dirección. Las demos de esta serie usan recursos locales ya incluidos en la web.
 
@@ -22,7 +22,7 @@ La versión `13.4.0` publicó [Estilos](https://trama-uiux.rarefoal32.chatgpt.si
 
 - `src/estilos31.json` contiene `temas`, `casos` y `fuentes`. Cada caso lleva nombre, clave de sección, estilo, consejo original, URL y dominio sin www. El campo `origen` de cada tema mantiene estable el crédito de la demo.
 - `src/secciones31.js` crea el HTML, las interacciones y las animaciones. Usa `add` con un identificador único de sección, tres pasos y una imagen local. Los identificadores de esta serie acaban en `31`. Las fuentes se leen del mismo catálogo al compilar. Prueba los tres controles con ratón, teclado y pantalla táctil. La hora del ejercicio de contacto se calcula para un instante fijo de muestra.
-- `src/estilos31.js` y `src/estilos31.css` se cargan al entrar en `#estilos`, `#estilos/todos` o `#estilos/<sección>`. Sirve solo `dist/`. No añadas reproductores externos al inicio. Revisa la carga por lotes, el filtro de origen, la vuelta desde el inspector y los enlaces del prompt. La colección de casos contiene textos propios y enlaces, sin copiar código o imágenes de las webs enlazadas.
+- `src/estilos31.js` y `src/estilos31.css` se cargan al entrar en `#estilos`, `#estilos/todos` o `#estilos/<sección>`. Sirve solo `dist/`. No añadas reproductores externos al inicio. Revisa la carga por lotes, el filtro de origen, la vuelta desde el inspector y los enlaces del prompt. El código de los ejercicios es propio. Atribuí las imágenes de referencia y conservá el vínculo a la página original.
 - `npm test` compara los destinos de ambos módulos sin contar variantes con www, barra final o fragmento y valida los enlaces internos. Las comprobaciones no requieren red. Las páginas externas pueden cambiar o limitar el acceso automatizado. En cualquier revisión conserva las URL verificables y señala cualquier restricción que impida su comprobación.
 
 ### Entrega del 29 de diciembre
@@ -61,7 +61,7 @@ En la versión grande, el canal central proyecta tres fotos de `coleccion12.webp
 
 Abrí `#descubrir` y usá el selector de 23 secciones. En `src/descubrir33.json` mantené las primeras 14 categorías alineadas con `bases22[0].links` de Godly. Las nueve siguientes filtran por técnica. Cada fila de `casos` guarda grupo, título, URL HTTPS, consejo y técnica. Las diez apps preexistentes se resuelven por nombre en la compilación. Nunca dupliques esas URL. Actualizá las tendencias a mano y comprobá los destinos antes de incorporarlos.
 
-`src/descubrir33.js` presenta tres demos y doce enlaces por tanda. El resto se monta a pedido. Las 14 escenas de `src/escenas33.js` usan dos láminas WebP locales de 2 × 2 y estilos compartidos. Conservá el inspector, el teclado, el arrastre y la atribución. Las demos deben tener una composición propia y diferenciar el ejemplo didáctico de la obra externa. Validá la copia de los prompts y el HTML descargado.
+`src/descubrir33.js` alterna entre la galería de referencias y las demos. Las imágenes aparecen en tandas de doce. El resto se monta a pedido. Las 14 escenas de `src/escenas33.js` usan dos láminas WebP locales de 2 × 2 y estilos compartidos. Conservá el inspector, el teclado, el arrastre y la atribución. Las demos deben tener una composición propia y diferenciar el ejemplo didáctico de la obra externa. Validá la copia de los prompts y el HTML descargado.
 
 ### Comprobaciones de esta copia
 
@@ -92,6 +92,13 @@ La edición actual tiene 339 fichas activas y tres cursos. El recuento posterior
 | Entrada y cabecera | `src/sala16.js`, `src/turno16.js`, `src/apertura11.js`, `src/orbita13.js`, `src/umbral9.js`, `src/limpio9.css` |
 
 El compilador concatena módulos en orden, prepara el índice y separa grupos de carga diferida. `src/index.html` contiene marcadores que se sustituyen en `build.cjs`. Edita las fuentes y recompila. Los módulos compilados con hash cambian de nombre. Conserva los originales binarios en `dist/` y la licencia de la fuente. El repositorio contiene también trabajo histórico filtrado mediante `src/seleccion12.json`. Nunca restaures fichas retiradas para llegar a un número.
+
+### Mantener las vistas previas
+
+- `src/vistas34.js` comparte el menú y las fichas entre Descubrir, Estilos y el directorio. Conservá los enlaces directos. Las primeras 16 filas de `src/vistas34.json` ordenan la selección de Tendencias. La carga de los módulos es paralela. Comprobá el acceso directo con caché vacía.
+- El índice identifica la URL original, el dominio del recurso y el tipo de vista. Los tipos de 0 a 5 son portada, sitio, ejemplo, icono, identidad y proyecto. Las 558 vistas corresponden a 193 de Descubrir, 285 de Estilos y las 80 del directorio. Diez aplicaciones se enlazan desde dos secciones y solo se cuentan una vez. Los 82 casos sin imagen siguen en una lista plegable. Si falta una portada auténtica, mantené el enlace en esa lista.
+- Cada `dist/vistas34-N.webp` mide 2496 × 780 px y guarda ocho recortes de 624 × 390 en dos filas de cuatro, de izquierda a derecha. La posición `i` en el índice, desde cero, da la lámina `Math.floor(i/8)` y la celda `i % 8`. Para añadir una ficha, colocá la imagen en la primera celda libre y agregá su fila al índice. Exportá en WebP estático con pérdida y sin metadatos. Verificá que no queden láminas sobrantes.
+- Usá únicamente recursos que se puedan mostrar y conservá la atribución del autor. No incorpores credenciales, direcciones firmadas ni rastreadores. Al abrir el sitio se debe cargar solo la galería activa. Probá el selector móvil, la flecha externa, la ficha, el código y el regreso al mismo punto de la galería. Corré `npm test` antes de exportar.
 
 ### Mantener los sitios de referencia
 

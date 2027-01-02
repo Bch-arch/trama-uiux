@@ -6,7 +6,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const required = [
-  'portada.jpg','galeria.jpg','CLOUDFLARE.md','CONTRIBUTING.md','wrangler.jsonc','.node-version','README.md','AGENTS.md','SECURITY.md','.gitignore','package.json',
+  'portada.jpg','galeria.jpg','ejercicios.jpg','CLOUDFLARE.md','CONTRIBUTING.md','wrangler.jsonc','.node-version','README.md','AGENTS.md','SECURITY.md','.gitignore','package.json',
   'build.cjs','catalogo.json','scripts/verificar.cjs','scripts/exportar.cjs'
 ];
 const patterns = [
@@ -60,7 +60,7 @@ function verify({strict=false}={}){
       }
     }
   }
-  for (const image of ['portada.jpg','galeria.jpg']) {
+  for (const image of ['portada.jpg','galeria.jpg','ejercicios.jpg']) {
     const data=fs.readFileSync(image);
     assert(data[0]===255&&data[1]===216&&data[2]===255,'Falta la imagen de '+image);
     assert(read('README.md').includes('('+image+')]('),'Verificar el enlace de '+image);
@@ -218,10 +218,34 @@ function verify({strict=false}={}){
   for(const [url,host,kind] of vistas){
     const id=canonical31(url).toLowerCase();
     assert(targets34.has(url)&&!seen34.has(id),'Miniatura fuera del catálogo o repetida '+url);
-    assert(/^[a-z0-9.-]+[.][a-z]{2,}$/.test(host)&&Number.isInteger(kind)&&kind>=0&&kind<6,url);
+    assert(/^[a-z0-9.-]+[.][a-z]{2,}$/.test(host)&&Number.isInteger(kind)&&kind>=0&&kind<7,url);
     seen34.add(id)
   }
   for(const item of entries24)assert(seen34.has(canonical31(item.url).toLowerCase()),'Falta vista del directorio '+item.name);
+  assert.equal(seen34.size,targets34.size,'Faltan vistas previas');
+  const labs35=JSON.parse(read('src/practicas35.json'));
+  const fotos35=JSON.parse(read('src/fotos35.json'));
+  const docs35=vm.runInNewContext(read('src/documento35.js')+'\ndocumento35');
+  const exercises=JSON.parse(read('catalogo.json')).ejercicios;
+  assert.deepEqual(Object.keys(labs35),exercises.map(r=>r[0]));
+  assert.deepEqual(new Set(Object.keys(labs35)),new Set(vistas.filter(r=>r[2]===6).map(r=>r[0])));
+  const labels35=new Set(),distinct35=new Set(),used35=new Set();
+  for(const [url,data] of Object.entries(labs35)){
+    const [title,markup,css,js]=data;
+    assert(title&&!labels35.has(title)&&!distinct35.has(markup+css+js),'Ejercicio repetido '+url);
+    labels35.add(title);distinct35.add(markup+css+js);
+    for(const [,key] of css.matchAll(/@(\w+)@/g)){
+      assert(/^data:image\/webp;base64,[A-Za-z0-9+/]+=*$/.test(fotos35[key]),'Foto sin incluir '+key);
+      used35.add(key)
+    }
+    const code=docs35(data,fotos35);
+    assert(code.includes("default-src 'none'")&&code.includes('prefers-reduced-motion'),'Revisa '+url);
+    assert(!/(?:https?:\/\/(?!www\.w3\.org\/2000\/svg)|<iframe\b|<form\b|\b(?:fetch|eval|WebSocket|XMLHttpRequest|localStorage|sessionStorage)\b)/i.test(code),'Dependencia inesperada '+url);
+    assert.equal(code.split('<script>').length,2);
+    new vm.Script(code.split('<script>')[1].split('</script>')[0],{filename:title});
+  }
+  assert.equal(used35.size,Object.keys(fotos35).length,'Sobran fotos en los ejercicios');
+  console.log('Ejercicios autónomos con código',distinct35.size);
   const count34=Math.ceil(vistas.length/8);
   assert.equal(fs.readdirSync('dist').filter(n=>/^vistas34-[0-9]+\.webp$/.test(n)).length,count34);
   for(let i=0;i<count34;i++){

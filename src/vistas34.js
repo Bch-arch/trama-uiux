@@ -1,7 +1,7 @@
 'use strict';
 // Las láminas se sirven desde Trama. La URL externa sólo se abre por decisión de la persona.
 const imageIndex34=new Map(previews34.map(([url,,type],i)=>[url,{i,type}]));
-const labels34=['Portada de la fuente','Vista del sitio','Vista del ejemplo','Icono','Identidad visual','Vista del proyecto'];
+const labels34=['Portada de la fuente','Vista del sitio','Vista del ejemplo','Icono','Identidad visual','Vista del proyecto','Ejercicio de Trama'];
 const arrow34='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg>';
 const pict34={
  trending:'M2 18 10 10l4 4 8-9m-7 0h7v7',
@@ -32,6 +32,7 @@ function photo34(r,large=false){
  return `<span class="frame34" role="img" aria-label="${labels34[pic.type]} · ${html(r.name)}"><span class="crop34"><img src="vistas34-${Math.floor(pic.i/8)}.webp" width="2496" height="780" loading="${large?'eager':'lazy'}" decoding="async" alt="" style="--left:${-100*(slot%4)}%;--top:${-100*Math.floor(slot/4)}%"></span></span>`
 }
 function inspect34(r){
+ if(byURL35.has(r.url))return abrir35(r);
  const pic=imageIndex34.get(r.url),title=r.sub||new URL(r.url).hostname.replace(/^www\./,'');
  const links=(r.links||[]).map(x=>link34(x.url,x.label)).join('');
  info.innerHTML=`<div class="inspect34"><div class="dialogTop"><div><small>${html(title)}</small><h2 id="aboutTitle">${html(r.name)}</h2></div>
@@ -54,9 +55,10 @@ function inspect34(r){
  info.append(messageEl);info.showModal();info.scrollTop=0
 }
 function tile34(r,cls=''){
- const label=html(r.name),tag=html(r.sub||new URL(r.url).hostname.replace(/^www\./,''));
+ const lab=byURL35.get(r.url);
+ const label=html(r.title||r.name),tag=html(r.sub||new URL(r.url).hostname.replace(/^www\./,''));
  return `<article class="tile34 ${cls}"><button type="button" class="tileMain34" aria-haspopup="dialog" aria-label="Ver detalles de ${label}">${photo34(r)}
- <span class="name34"><strong>${label}</strong><span>${tag}</span></span></button>
+ <span class="name34"><strong>${lab?icon('play',13):''}${label}</strong><span>${lab&&!r.title?'Ejercicio de Trama':tag}</span></span></button>
  <a href="${html(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visitar ${label}" title="Abrir en otra pestaña">${arrow34}</a></article>`
 }
 function print34(target,rows,cls,emptyText='Prueba otro término o cambia de sección.'){
@@ -72,6 +74,12 @@ function print34(target,rows,cls,emptyText='Prueba otro término o cambia de sec
    parent.insertAdjacentHTML('beforeend',tile34(item,cls));
    const tile=parent.lastElementChild;
    $('button',tile).onclick=()=>inspect34(item);
+   if(byURL35.has(item.url)){
+    const frame=$('.frame34',tile);frame.dataset.study=item.url;observe35.observe(frame);
+    const main=$('button',tile);
+    main.onpointerenter=e=>{if(e.pointerType==='mouse')prioritize35(frame)};
+    main.onfocus=()=>prioritize35(frame)
+   }
    const img=$('img',tile);if(img)img.onerror=()=>{const frame=img.closest('.frame34');frame.classList.add('failed34');frame.textContent='Vista previa no disponible'}
   }
  };

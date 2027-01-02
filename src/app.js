@@ -139,6 +139,7 @@ function getList(){
 }
 const trendNote='Estimaciones mensuales globales de Google para una selección de términos en inglés. Las cifras corresponden a las consultas, que también pueden usarse en otros contextos. No son datos en vivo ni exclusivos de Latinoamérica.';
 function render(){
+ if(typeof reset35==='function')reset35();
  $('#scope34').hidden=true;
  if(state.page!=='descubrir')$('#discover33').replaceChildren();
  if(state.page!=='estilos')$('#cases31').replaceChildren();
@@ -494,7 +495,7 @@ document.addEventListener('click',e=>{
  if(el.hasAttribute('data-close'))closeDetail();
  if(el.hasAttribute('data-dismiss'))info.close();
 });
-info.onclose=()=>{document.body.append(messageEl);info.replaceChildren();if(['#github','#recursos','#integrar'].includes(location.hash)){history.replaceState(null,'','#web');if(state.page!=='web'||!grid.childElementCount)route()}};
+info.onclose=()=>{if(info.open)return;document.body.append(messageEl);info.replaceChildren();if(['#github','#recursos','#integrar'].includes(location.hash)){history.replaceState(null,'','#web');if(state.page!=='web'||!grid.childElementCount)route()}};
 detail.oncancel=e=>{e.preventDefault();closeDetail()};
 document.addEventListener('keydown',e=>{
  if(detail.open||info.open||$('#cinema').open||$('#aperturaTrama'))return;

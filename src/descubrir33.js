@@ -45,11 +45,13 @@ function renderDiscover33(){
  const demos=pool.filter(id=>{const m=methods[id];return match(fold([m.title,m.terms,m.goal].join(' ')))});
  const mode=!!state.demos34;
  const channel=k=>[discoverView33(k),({cta:'Botones y CTA',og:'Imágenes OG'})[k]||sections33[k][0],k];
- intro34(name,mode?demos.length:hits.length,mode?'Buscar demos…':front?'Buscar referencias…':'Buscar en esta sección…');
- $('#count').title=mode?'Demos de Trama':'Referencias, incluidos los enlaces sin portada';
- const sections=[['',keys33.slice(0,3).map(channel)],['',keys33.slice(3,10).map(channel)],['',keys33.slice(10,14).map(channel)],['Por técnica',motion34,true],['',[[library34[0][0],'Más sitios','grid'],['#inspiracion','Inspiración','layers']]]];
+ const lab=state.source==='ejercicios',practices=lab?studies35.filter(r=>match(r.terms)):[];
+ intro34(lab?'Ejercicios':name,lab?practices.length:mode?demos.length:hits.length,lab?'Buscar ejercicios…':mode?'Buscar demos…':front?'Buscar referencias…':'Buscar en esta sección…');
+ $('#count').title=lab?'Ejercicios con código':mode?'Demos de Trama':'Referencias';
+ const sections=[['',[...keys33.slice(0,3).map(channel),['#descubrir/ejercicios','Ejercicios','play']]],['',keys33.slice(3,10).map(channel)],['',keys33.slice(10,14).map(channel)],['Por técnica',motion34,true],['',[[library34[0][0],'Más sitios','grid'],['#inspiracion','Inspiración','layers']]]];
  const ctl='<button class="switch34" id="showDemo34" aria-pressed="'+mode+'">'+icon(mode?'grid':'play',16)+(mode?'Ver referencias':'Ver '+pool.length+' demos')+'</button>';
- menu34(sections,discoverView33(key),ctl);
+ menu34(sections,lab?'#descubrir/ejercicios':discoverView33(key),lab?'':ctl);
+ if(lab){print34(results,practices,'entry33');return}
  if(index<14){
   const s=bases22[0].links[index];
   $('.rail34',$('#inspire22')).insertAdjacentHTML('beforeend','<div>'+link34(s.url,'Ver en Godly','source34')+'</div>');

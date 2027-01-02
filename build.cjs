@@ -109,10 +109,19 @@ const inspos22=Object.fromEntries(inspirationIds.map(id=>[id,sources[methods[id]
 assert.deepEqual([...directory.seleccion22].sort(),[...inspirationIds].sort());
 assert.deepEqual([...inspirationIds].sort(),Object.keys(webFx).filter(k=>k.endsWith('22')).sort());
 for(const s of directory.bases22)for(const id of s.ids)methods[id].terms+=' '+s.name+' inspiracion';
-const previews34=JSON.parse(read('vistas34.json'));
-chunk('inspiracion',js('fuentes22')+decl({inspos22,previews34,referencesCSS24:read('directorio24.css')})+js('vistas34')+js('directorio24')+js('explorar24')+js('inspiracion22'));
-chunk('estilos31',decl({atlas31,stylesCSS31:read('estilos31.css')})+js('estilos31'));
 const descubrir=JSON.parse(read('descubrir33.json'));
+const practicas35=JSON.parse(read('practicas35.json'));
+const fuentes35=Object.entries(practicas35).map(([url,[title]])=>{
+ const ref=descubrir.casos.find(r=>r[2]===url);
+ const style=atlas31.casos.find(r=>r[4]===url);
+ assert(ref||style,'Ejercicio sin referencia '+url);
+ return [url,title,ref?ref[1]:style[0],(ref||style)[3]]
+});
+chunk('ejercicios35',decl({practicas35})+js('documento35'));
+chunk('fotos35',decl({fotos35:JSON.parse(read('fotos35.json'))}));
+const previews34=JSON.parse(read('vistas34.json'));
+chunk('inspiracion',js('fuentes22')+decl({inspos22,previews34,fuentes35,referencesCSS24:read('directorio24.css')})+js('vistas34')+js('estudios35')+js('directorio24')+js('explorar24')+js('inspiracion22'));
+chunk('estilos31',decl({atlas31,stylesCSS31:read('estilos31.css')})+js('estilos31'));
 const apps33=descubrir.appsExistentes.map(n=>{
  const [name,key,,tip,url]=atlas31.casos.find(r=>r[0]===n&&r[5]==='godly.design');
  return ['apps',name,url,tip,({espacio:'3d',galeria:'fotos',tipografia:'texto',nav:'menu',producto:'fotos',prueba:'entrada',precios:'datos',contacto:'menu',faq:'menu',footer:'texto',hero:'entrada'})[key]||key]
@@ -224,7 +233,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelector("main h
    sitios:fichas.filter(f=>f.grupo==='sites').length,secciones:fichas.filter(f=>f.grupo==='blocks').length,
    efectos:fichas.filter(f=>f.grupo==='fx').length,cursos:agenda.lessonOrder.length},
   cursos:agenda.lessonOrder.map(id=>({id,ruta:'#curso/'+id,...agenda.lessonsData[id]})),
-  estilos:atlas31,descubrir,vistas:previews34,
+  estilos:atlas31,descubrir,vistas:previews34,ejercicios:fuentes35,
   sitiosReferencia:vm.runInNewContext(js('directorio24')+';makeIndex24(bases22,librariesUI,sources,awardList)',{bases22:directory.bases22,librariesUI:detail.librariesUI,sources,awardList:detail.awardList}),
   inspiracion:directory.bases22,fichas,colecciones:Object.entries(catalog.collections).map(([id,[nombre,objetivo,ids]])=>({id,nombre,objetivo,ids})),
   referencias,github:projects.map(k=>'https://github.com/'+k)

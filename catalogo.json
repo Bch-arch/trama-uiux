@@ -4564,7 +4564,7 @@
       [
         "logos",
         "The Gift Gallery",
-        "https://logopond.com/madebypat/showcase/detail/233144",
+        "https://logopond.com/BrandonBarnard/showcase/detail/32247",
         "Observa cómo pequeñas formas repetidas construyen una silueta mayor y adapta la lógica modular a tus recursos visuales.",
         "cambio"
       ],
@@ -8158,6 +8158,634 @@
       "https://originkit.dev/components/draggable-grid",
       "cdn.originkit.dev",
       2
+    ],
+    [
+      "https://macosicons.com/icon/figma-BU7MbqzBZE",
+      "macosicons.com",
+      3
+    ],
+    [
+      "https://macosicons.com/icon/macos-ventura-4YL5Mk2WUM",
+      "macosicons.com",
+      3
+    ],
+    [
+      "https://macosicons.com/apps/notion",
+      "macosicons.com",
+      3
+    ],
+    [
+      "https://macosicons.com/apps/chatgpt",
+      "macosicons.com",
+      3
+    ],
+    [
+      "https://logopond.com/BrandonBarnard/showcase/detail/32247",
+      "logopond.com",
+      4
+    ],
+    [
+      "https://logopond.com/felro/showcase/detail/90526",
+      "logopond.com",
+      4
+    ],
+    [
+      "https://www.autodesk.com/education/home",
+      "autodesk.com",
+      1
+    ],
+    [
+      "https://spline.design/examples/hasselblad-500-el",
+      "spline.design",
+      2
+    ],
+    [
+      "https://spline.design/examples/water-disturbed",
+      "spline.design",
+      2
+    ],
+    [
+      "https://promptmotionsite.com/ui-kit/folder-fan-showcase",
+      "promptmotionsite.com",
+      2
+    ],
+    [
+      "https://promptmotionsite.com/ui-kit/feature-bento-grid",
+      "promptmotionsite.com",
+      2
+    ],
+    [
+      "https://promptmotionsite.com/ui-kit/split-flap-hero",
+      "promptmotionsite.com",
+      2
+    ],
+    [
+      "https://promptmotionsite.com/ui-kit/spotlight-reveal-hero",
+      "promptmotionsite.com",
+      2
+    ],
+    [
+      "https://promptmotionsite.com/ui-kit/depth-parallax-hero",
+      "promptmotionsite.com",
+      2
+    ],
+    [
+      "https://promptmotionsite.com/ui-kit/grain-gradient-field",
+      "promptmotionsite.com",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/components/cursor-follow",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/components/dither-image",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/components/infinite-slider",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/components/floating-navbar",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/components/interactive-image-selector",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/components/kinetic-type-scroll",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/components/liquid-metal",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/components/mask-reveal-up",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://shadcnspace.com/blocks/marketing/contact-section#:~:text=Video%20Banner%20With%20Office%20Tabs%20And%20Form",
+      "shadcnspace.com",
+      2
+    ],
+    [
+      "https://shadcnspace.com/blocks/marketing/pricing-section#:~:text=Single%20Plan%20With%20Add-ons",
+      "shadcnspace.com",
+      2
+    ],
+    [
+      "https://shadcnspace.com/blocks/marketing/faq-section#:~:text=FAQ%20with%20Help%20Card",
+      "shadcnspace.com",
+      2
+    ],
+    [
+      "https://shadcnspace.com/blocks/marketing/footer-section#:~:text=Pizza%20Restaurant%20Footer",
+      "shadcnspace.com",
+      2
+    ],
+    [
+      "https://smoothui.dev/blocks/preview/faq-3",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/blocks/preview/footer-3",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/blocks/preview/footer-4",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/blocks/preview/pricing-1",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/blocks/preview/pricing-2",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/blocks/preview/testimonials-1",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/components/inline-testimonials",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/blocks/preview/stats-2",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/components/product-card",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/components/animated-file-upload",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/components/hover-image-list",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/components/linked-columns",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/charts/waterfall-chart",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/charts/funnel-chart",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/charts/gantt-chart",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/charts/sankey-chart",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://smoothui.dev/docs/charts/heatmap-chart",
+      "smoothui.dev",
+      2
+    ],
+    [
+      "https://recent.design/i/9o8elw9-pond-website-redesign",
+      "recent.design",
+      2
+    ],
+    [
+      "https://motion.dev/examples/vue-scroll-text-lines",
+      "motion.dev",
+      2
+    ],
+    [
+      "https://www.originkit.dev/components/fluid-image-reveal",
+      "originkit.dev",
+      6
+    ],
+    [
+      "https://designspells.com/spells/skeuomorphic-passport-with-flippable-pages-in-flighty",
+      "designspells.com",
+      6
+    ],
+    [
+      "https://github.com/Srv99x/NOCTIS",
+      "github.com",
+      6
+    ],
+    [
+      "https://componentry.dev/docs/components/sticky-scroll-cards",
+      "componentry.dev",
+      6
+    ],
+    [
+      "https://github.com/npanium/SVG-LED-Shader",
+      "github.com",
+      6
+    ],
+    [
+      "https://www.originkit.dev/components/popcorn-text",
+      "originkit.dev",
+      6
+    ],
+    [
+      "https://www.visily.ai/",
+      "visily.ai",
+      6
+    ],
+    [
+      "https://designspells.com/spells/smooth-transitions-when-browsing-looks-on-doji",
+      "designspells.com",
+      6
+    ],
+    [
+      "https://smoothui.dev/docs/components/depth-parallax-words",
+      "smoothui.dev",
+      6
+    ],
+    [
+      "https://designspells.com/spells/effort-picker-animations-in-gentler-streak",
+      "designspells.com",
+      6
+    ],
+    [
+      "https://github.com/antonbobrov/r3f-rapier-ball-of-glass",
+      "github.com",
+      6
+    ],
+    [
+      "https://motion.dev/examples/vue-scroll-hide-header",
+      "motion.dev",
+      6
+    ],
+    [
+      "https://www.behance.net/gallery/109305899/STR-Rebranding",
+      "behance.net",
+      6
+    ],
+    [
+      "https://github.com/brylie/motion-graphics-studio",
+      "github.com",
+      6
+    ],
+    [
+      "https://designspells.com/spells/orb-picker-in-elevenlabs",
+      "designspells.com",
+      6
+    ],
+    [
+      "https://tympanus.net/codrops/2024/03/13/grid-item-reveal-animation-on-hover/",
+      "tympanus.net",
+      6
+    ],
+    [
+      "https://designspells.com/spells/day-highlight-morphs-into-the-search-bar-in-one-year",
+      "designspells.com",
+      6
+    ],
+    [
+      "https://designspells.com/spells/super-like-animation-when-holding-down-the-like-button-on-instagram",
+      "designspells.com",
+      6
+    ],
+    [
+      "https://www.behance.net/gallery/252747853/AULS-Case-Study-Naming-Identity-for-Aulika",
+      "behance.net",
+      6
+    ],
+    [
+      "https://componentry.dev/docs/components/flipping-word-swap",
+      "componentry.dev",
+      6
+    ],
+    [
+      "https://github.com/tgcnzn/Interactive-Particles-Music-Visualizer",
+      "github.com",
+      6
+    ],
+    [
+      "https://aws.amazon.com/startups/credits/",
+      "aws.amazon.com",
+      6
+    ],
+    [
+      "https://designspells.com/spells/ghost-pass-animation-on-aave",
+      "designspells.com",
+      6
+    ],
+    [
+      "https://tympanus.net/codrops/2024/02/28/exploring-3d-effects-with-2d-optical-illusions/",
+      "tympanus.net",
+      6
+    ],
+    [
+      "https://github.com/codrops/InteractiveColoringConcept",
+      "github.com",
+      6
+    ],
+    [
+      "https://github.com/eduardfossas/codrops-generative-artwork-three",
+      "github.com",
+      6
+    ],
+    [
+      "https://github.com/SOCR/SocrMotionChartsHTML5",
+      "github.com",
+      6
+    ],
+    [
+      "https://github.com/bfowle/rive-samples",
+      "github.com",
+      6
+    ],
+    [
+      "https://github.com/atopdev/interactive-data-visualization",
+      "github.com",
+      6
+    ],
+    [
+      "https://componentry.dev/docs/components/text-morph",
+      "componentry.dev",
+      6
+    ],
+    [
+      "https://designspells.com/spells/christmas-easter-egg-when-hovering-on-mobbin-s-logo",
+      "designspells.com",
+      6
+    ],
+    [
+      "https://designspells.com/spells/what-s-new-flow-in-notion-calendar",
+      "designspells.com",
+      6
+    ],
+    [
+      "https://designspells.com/spells/fully-functional-ipod-on-apple-music-s-404-page",
+      "designspells.com",
+      6
+    ],
+    [
+      "https://smoothui.dev/docs/components/drawing-cursor",
+      "smoothui.dev",
+      6
+    ],
+    [
+      "https://smoothui.dev/docs/components/magnetic-field",
+      "smoothui.dev",
+      6
+    ],
+    [
+      "https://designspells.com/spells/contributors-carousel-in-spotify-songdna",
+      "designspells.com",
+      6
+    ]
+  ],
+  "ejercicios": [
+    [
+      "https://www.originkit.dev/components/fluid-image-reveal",
+      "Retrato en expansión",
+      "Retrato revelado por máscara fluida",
+      "Muestra el retrato completo con movimiento reducido y limita la expansión de la máscara al área de la imagen."
+    ],
+    [
+      "https://designspells.com/spells/skeuomorphic-passport-with-flippable-pages-in-flighty",
+      "Páginas al lomo",
+      "Pasaporte de Flighty",
+      "Sitúa el origen del giro en el lomo y pinta un reverso independiente para que los sellos nunca aparezcan invertidos."
+    ],
+    [
+      "https://github.com/Srv99x/NOCTIS",
+      "Panel de luz",
+      "Laboratorio visual NOCTIS",
+      "Conecta controles de interfaz, audio y shaders a estados compartidos para que el lienzo responda coherentemente a distintas entradas."
+    ],
+    [
+      "https://componentry.dev/docs/components/sticky-scroll-cards",
+      "Fichas apiladas",
+      "Tarjetas pegajosas",
+      "Define un alto de sección suficiente y libera el apilamiento en pantallas bajas para evitar contenido atrapado."
+    ],
+    [
+      "https://github.com/npanium/SVG-LED-Shader",
+      "Ruta luminosa",
+      "Partículas que recorren rutas SVG",
+      "Convierte trazados SVG en rutas para partículas y ajusta velocidad, forma y repetición desde controles de previsualización."
+    ],
+    [
+      "https://www.originkit.dev/components/popcorn-text",
+      "Rebote por carácter",
+      "Letras con rebote irregular",
+      "Varía ligeramente la rotación de las letras al entrar y agrupa su lectura bajo un solo encabezado accesible."
+    ],
+    [
+      "https://www.behance.net/gallery/252747853/AULS-Case-Study-Naming-Identity-for-Aulika",
+      "Inicial en construcción",
+      "AULS Identity",
+      "Sigue cómo lápiz, inicial y crecimiento se sintetizan en una marca flexible y compara sus variantes sobre distintos fondos."
+    ],
+    [
+      "https://designspells.com/spells/smooth-transitions-when-browsing-looks-on-doji",
+      "Cambio de colección",
+      "Pase de estilismos en Doji",
+      "Comparte el encuadre de origen y destino al pasar de un estilismo al siguiente para facilitar la comparación."
+    ],
+    [
+      "https://smoothui.dev/docs/components/depth-parallax-words",
+      "Palabras en perspectiva",
+      "Parallax tipográfico",
+      "Mueve capas tipográficas con amplitud mínima y conserva un orden de lectura idéntico en el DOM."
+    ],
+    [
+      "https://designspells.com/spells/effort-picker-animations-in-gentler-streak",
+      "Escala de esfuerzo",
+      "Esfuerzo en Gentler Streak",
+      "Asocia la posición del selector a una etiqueta textual y una variación de forma para evitar depender del color."
+    ],
+    [
+      "https://github.com/antonbobrov/r3f-rapier-ball-of-glass",
+      "Esfera suspendida",
+      "Esfera de vidrio con física",
+      "Combina Rapier con materiales de vidrio y una fuerza de atracción para que el objeto responda físicamente a la interacción."
+    ],
+    [
+      "https://motion.dev/examples/vue-scroll-hide-header",
+      "Barra que regresa",
+      "Cabecera que vuelve al subir",
+      "Acumula unos píxeles de desplazamiento antes de ocultar la cabecera y hazla volver al invertir la dirección."
+    ],
+    [
+      "https://www.behance.net/gallery/109305899/STR-Rebranding",
+      "Contraste de marca",
+      "STR Rebranding",
+      "Observa cómo símbolo, nombre y piezas impresas forman un sistema, luego define reglas de escala antes de diseñar aplicaciones."
+    ],
+    [
+      "https://github.com/brylie/motion-graphics-studio",
+      "Curvas de tiempo",
+      "Editor de shaders con línea de tiempo",
+      "Organiza clips y automatizaciones en pistas SVG, y permite arrastrar fotogramas clave para ajustar curvas mientras observas la composición."
+    ],
+    [
+      "https://designspells.com/spells/orb-picker-in-elevenlabs",
+      "Ritmos de voz",
+      "Voces de ElevenLabs",
+      "Asigna a cada opción un ritmo visual distinto y conserva una etiqueta legible cuando el movimiento está desactivado."
+    ],
+    [
+      "https://tympanus.net/codrops/2024/03/13/grid-item-reveal-animation-on-hover/",
+      "Vista al paso",
+      "Revelado de tarjeta al hover",
+      "Coloca la vista previa sobre la cuadrícula y coordina su entrada con el movimiento del puntero y una transición de opacidad."
+    ],
+    [
+      "https://designspells.com/spells/day-highlight-morphs-into-the-search-bar-in-one-year",
+      "Día a campo de búsqueda",
+      "Día que se convierte en buscador",
+      "Anima el contorno del día destacado hasta la posición del buscador y enfoca el campo cuando esté listo para escribir."
+    ],
+    [
+      "https://designspells.com/spells/super-like-animation-when-holding-down-the-like-button-on-instagram",
+      "Pulso sostenido",
+      "Reacción prolongada de Instagram",
+      "Da una primera respuesta al tocar y anticipa con una escala gradual cuándo se activará la segunda acción."
+    ],
+    [
+      "https://www.visily.ai/",
+      "Del boceto al producto",
+      "Visily",
+      "Observa cómo transforma ideas iniciales en wireframes modificables y reserva controles accesibles para iterar sin reiniciar el flujo."
+    ],
+    [
+      "https://componentry.dev/docs/components/flipping-word-swap",
+      "Palabras en tránsito",
+      "Palabra cambiante",
+      "Usa frases de longitud parecida y fija el ancho del contenedor para impedir saltos de línea durante el cambio."
+    ],
+    [
+      "https://github.com/tgcnzn/Interactive-Particles-Music-Visualizer",
+      "Pulso de partículas",
+      "Visualizador musical de partículas",
+      "Analiza frecuencias de audio y asigna amplitud a escala y movimiento de partículas para sincronizar la escena con el ritmo."
+    ],
+    [
+      "https://aws.amazon.com/startups/credits/",
+      "Comparador de beneficios",
+      "AWS Activate",
+      "Observa los requisitos de cada ruta de aplicación y distingue créditos promocionales de servicios que generan cargos."
+    ],
+    [
+      "https://designspells.com/spells/ghost-pass-animation-on-aave",
+      "Pase de luz",
+      "Pase digital de Aave",
+      "Revela primero la silueta del pase y después la información legible. Detén el brillo al terminar la presentación."
+    ],
+    [
+      "https://tympanus.net/codrops/2024/02/28/exploring-3d-effects-with-2d-optical-illusions/",
+      "Órbita plana",
+      "Ilusión de volumen en 2D",
+      "Apila círculos con perspectiva, alterna escala y color mediante stagger para producir una ola espacial sin geometría tridimensional."
+    ],
+    [
+      "https://github.com/codrops/InteractiveColoringConcept",
+      "Pigmento en movimiento",
+      "Paleta de color arrastrable",
+      "Implementa arrastre desde la paleta y asigna el color soltado al área detectada, separa el estado cromático de la animación."
+    ],
+    [
+      "https://github.com/eduardfossas/codrops-generative-artwork-three",
+      "Órbita de pétalos",
+      "Arte generativo con controles",
+      "Expón parámetros de geometría y paleta en controles vivos para explorar composiciones generativas Three.js sin recompilar la escena."
+    ],
+    [
+      "https://github.com/SOCR/SocrMotionChartsHTML5",
+      "Mapa de variables",
+      "Gráfico de movimiento multivariable",
+      "Relaciona variables con posición, tamaño y color de burbujas, y permite cambiar entre gráfica y datos para comparar tendencias."
+    ],
+    [
+      "https://github.com/bfowle/rive-samples",
+      "Estado cambiante",
+      "Muestras interactivas de Rive",
+      "Asocia entradas booleanas y numéricas a máquinas de estado Rive para convertir controles de interfaz en respuestas animadas reutilizables."
+    ],
+    [
+      "https://github.com/atopdev/interactive-data-visualization",
+      "Lectura en capas",
+      "Estudios de visualización interactiva",
+      "Compara bibliotecas de motion sobre datos vivos y conserva instantáneas locales para revisar estados aun cuando falle la red."
+    ],
+    [
+      "https://componentry.dev/docs/components/text-morph",
+      "Sentido cambiante",
+      "Texto morph",
+      "Fija una caja de altura estable y limita las palabras a una misma función semántica durante la transformación."
+    ],
+    [
+      "https://designspells.com/spells/christmas-easter-egg-when-hovering-on-mobbin-s-logo",
+      "Destello de temporada",
+      "Firma estacional de Mobbin",
+      "Anima solo un detalle del logotipo al señalarlo y conserva tanto su zona de toque como la dirección del enlace."
+    ],
+    [
+      "https://designspells.com/spells/what-s-new-flow-in-notion-calendar",
+      "Novedad en recorrido",
+      "Novedades de Notion Calendar",
+      "Señala el cambio junto al control real, permite avanzar con teclado y devuelve el foco al terminar la visita."
+    ],
+    [
+      "https://designspells.com/spells/fully-functional-ipod-on-apple-music-s-404-page",
+      "Rueda de destinos",
+      "Página perdida de Apple Music",
+      "Convierte el control circular en una forma alternativa de recorrer destinos y deja accesible la salida hacia el inicio."
+    ],
+    [
+      "https://smoothui.dev/docs/components/drawing-cursor",
+      "Dibujo en vivo",
+      "Cursor dibujante",
+      "Limita el trazo a la zona de demostración y añade botón para limpiar el lienzo."
+    ],
+    [
+      "https://smoothui.dev/docs/components/magnetic-field",
+      "Campo de atracción",
+      "Campo magnético",
+      "Aplica la fuerza solo a iconos decorativos y evita mover etiquetas o elementos con texto largo."
+    ],
+    [
+      "https://designspells.com/spells/contributors-carousel-in-spotify-songdna",
+      "Créditos en carrusel",
+      "Créditos musicales en carrusel",
+      "Agrupa nombre y contribución en cada tarjeta y deja ver el inicio de la siguiente para indicar que hay más créditos."
     ]
   ],
   "sitiosReferencia": {

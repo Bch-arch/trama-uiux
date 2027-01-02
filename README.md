@@ -1,6 +1,6 @@
 [![Trama · Biblioteca interactiva de UI, UX y animación web. Abrir los 339 ejemplos.](portada.jpg)](https://trama-uiux.rarefoal32.chatgpt.site/)
 
-**[Entrar a Trama](https://trama-uiux.rarefoal32.chatgpt.site/)**　·　[Descubrir](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir)　·　[Estilos](https://trama-uiux.rarefoal32.chatgpt.site/#estilos)　·　[Inspiración](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion)　·　[Sitios de referencia](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/sitios)　·　[Sitios](https://trama-uiux.rarefoal32.chatgpt.site/#web/sitios)　·　[Secciones](https://trama-uiux.rarefoal32.chatgpt.site/#web/secciones)　·　[Efectos](https://trama-uiux.rarefoal32.chatgpt.site/#web/efectos)　·　[General](https://trama-uiux.rarefoal32.chatgpt.site/#general)　·　[Panel](https://trama-uiux.rarefoal32.chatgpt.site/#panel)　·　[Cursos](https://trama-uiux.rarefoal32.chatgpt.site/#cursos)
+**[Entrar a Trama](https://trama-uiux.rarefoal32.chatgpt.site/)**　·　[Descubrir](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir)　·　[Ejercicios](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/ejercicios)　·　[Estilos](https://trama-uiux.rarefoal32.chatgpt.site/#estilos)　·　[Inspiración](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion)　·　[Sitios de referencia](https://trama-uiux.rarefoal32.chatgpt.site/#inspiracion/sitios)　·　[Sitios](https://trama-uiux.rarefoal32.chatgpt.site/#web/sitios)　·　[Secciones](https://trama-uiux.rarefoal32.chatgpt.site/#web/secciones)　·　[Efectos](https://trama-uiux.rarefoal32.chatgpt.site/#web/efectos)　·　[General](https://trama-uiux.rarefoal32.chatgpt.site/#general)　·　[Panel](https://trama-uiux.rarefoal32.chatgpt.site/#panel)　·　[Cursos](https://trama-uiux.rarefoal32.chatgpt.site/#cursos)
 
 Trama reúne ejemplos de diseño y animación web en español. Tocá una escena para reproducirla. En **Inspeccionar** podés ver cómo funciona, copiar el código y adaptar el prompt. Las guías de UX incluyen plantillas para trabajar con datos reales.
 
@@ -18,13 +18,19 @@ Las puertas se abren hacia una sala con 15 monitores. Cada pantalla usa fotogram
 
 ## [Descubrir](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir)
 
-Desde la versión 13.7.0 podés recorrer las referencias por imagen. Elegí una categoría en el lateral o tocá **Secciones** en el teléfono. Tocá una imagen para ampliarla y ver la idea, el prompt y el código de práctica cuando estén disponibles. La flecha abre la fuente directamente.
+Elegí una categoría en el lateral o tocá **Secciones** en el teléfono. Tocá una imagen para ampliarla y ver la idea, el prompt y el código de práctica cuando estén disponibles. La flecha abre la fuente directamente.
 
-De las **640 referencias principales**, 558 tienen una captura, una imagen del ejemplo o una portada de la fuente. Las otras 82 están en **Enlaces sin vista previa**. Las tarjetas se muestran de a 12. Los enlaces complementarios y las demos se cuentan por separado.
+Las **640 referencias principales** tienen vista previa. En 604 fichas se ve una imagen de la fuente, el proyecto o el ejemplo. El símbolo ▶ identifica las otras 36, que muestran una interpretación interactiva hecha en Trama. Las tarjetas se cargan en grupos de doce.
 
 Usá **Ver 14 demos** para probar la selección de Tendencias. Podés comparar [portadas](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/hero), [llamadas a la acción](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/cta) y [pies de página](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/footer), ver [código en GitHub](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/recursos) o estudiar [interacciones 3D](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/3d).
 
 Las 23 secciones siguen las 14 categorías de [Godly](https://godly.design/) y añaden nueve filtros por técnica. La selección editorial combina 216 referencias nuevas con diez casos que ya estaban en Estilos. Cada enlace abre su fuente original. El prompt y el código de práctica son de Trama. Las ocho fotografías ilustrativas de estas demos se generaron para esta edición. Las tendencias se eligen manualmente y las condiciones de las ofertas dependen del proveedor.
+
+## [36 ejercicios con código](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/ejercicios)
+
+[![Ejercicios de Trama. Retrato en expansión, páginas que giran sobre el lomo, una ruta de luz y tipografía en movimiento.](ejercicios.jpg)](https://trama-uiux.rarefoal32.chatgpt.site/#descubrir/ejercicios)
+
+Tocá un ejercicio y probalo. En **Código** podés copiar o descargar el mismo HTML que se ejecuta en la ficha, con imágenes, estilos y JavaScript incluidos. Abrilo en un navegador sin instalar nada. **Prompt** te permite adaptar el efecto a tu proyecto. **Ver original** te lleva a la referencia que inspiró el ejercicio.
 
 ## Qué incluye esta versión
 
